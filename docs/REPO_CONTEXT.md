@@ -31,9 +31,11 @@ Flutter-пакет дизайн-системы). Это контекст пак�
 - `test/theme/**`, `test/widgets/**` — unit/widget-тесты перенесённые из
   FinanseApp (`flutter test`).
 - `example/` — gallery-приложение: кастомный seed, секции, `AppNavigationBar` с
-  произвольными иконками/`selectedIcon`; отдельный `pubspec.yaml`.
+  произвольными иконками/`selectedIcon`; отдельный `pubspec.yaml` и smoke-тест
+  `example/test/`.
 - `doc/*.md` — контракты компонентов и правила дизайн-системы (источник истины
-  для API и визуальных правил; `doc/README.md` — карта).
+  для API и визуальных правил; `doc/README.md` — карта, `doc/guide.md` —
+  человекочитаемый гайд для пользователей пакета).
 - `README.md` — quickstart для потребителей, `CHANGELOG.md` — история версий.
 - `.agents/` — `rules/FLUTTER.md`, `agents/*.md` (субагенты), `skills/`
   (общие Dart/Flutter/impeccable скиллы). Процессные `docs/` в публикацию не
@@ -63,9 +65,10 @@ Flutter-пакет дизайн-системы). Это контекст пак�
 
 ```sh
 flutter pub get
-dart format --output=none --set-exit-if-changed lib test example/lib
+dart format --output=none --set-exit-if-changed lib test example/lib example/test
 flutter analyze --fatal-infos
 (cd example && flutter pub get && flutter analyze --fatal-infos)
+(cd example && flutter test)
 flutter test
 dart pub publish --dry-run
 ```

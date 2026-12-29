@@ -12,7 +12,7 @@
 - `lib/glfuikit.dart` — единственный публичный вход (`package:glfuikit/glfuikit.dart`).
 - `lib/src/theme/` — токены и темы (`AppShadcnTheme`, `AppTheme`, `AppColorScheme`, `AppSemanticColors`, spacing/shapes/text/chart tokens).
 - `lib/src/widgets/` — компоненты с префиксом `App*`; `lib/src/l10n/` — `UIKitStrings` (русские дефолты + delegate).
-- `doc/` — контракты компонентов и правила дизайн-системы; `example/` — gallery-приложение с кастомным seed и `AppNavigationBar`.
+- `doc/` — контракты компонентов и правила дизайн-системы; `doc/guide.md` — человекочитаемый гайд для пользователей пакета; `example/` — gallery-приложение с кастомным seed и `AppNavigationBar`.
 - `.agents/`: `rules/FLUTTER.md` (стиль/state/API), `skills/` (скиллы, в т.ч. `impeccable` для design-reviewer и проектные `glfuikit-component`, `glfuikit-dartdoc`), `agents/` (субагенты).
 - `.agents/rules/FLUTTER.md` соблюдать: виджеты immutable/const, тема только через токены, `ValueNotifier`/`ChangeNotifier`/`StatefulWidget`, **без Riverpod/Bloc/GetX**, публичные API документированы, без зависимостей от FinanseApp.
 
@@ -20,15 +20,16 @@
 
 ```sh
 flutter pub get
-dart format --output=none --set-exit-if-changed lib test example/lib
+dart format --output=none --set-exit-if-changed lib test example/lib example/test
 flutter analyze --fatal-infos
 (cd example && flutter pub get && flutter analyze --fatal-infos)
+(cd example && flutter test)
 flutter test
 dart pub publish --dry-run
 ```
 
 - Single test: `flutter test test/<path>_test.dart`.
-- Пакет — библиотека: Android-сборки, APK и emulator-тестов нет; `example/` проверяется `flutter analyze`, при желании запускается как обычное Flutter-приложение.
+- Пакет — библиотека: Android-сборки, APK и emulator-тестов нет; `example/` проверяется `flutter analyze` и smoke-тестом (`example/test/`), при желании запускается как обычное Flutter-приложение.
 - Stack: Flutter/Dart stable (без пина), `shadcn_flutter`, `fl_chart`, `flutter_lints`; тесты — `flutter_test`. Окружение и подводные камни — `docs/AGENTS_DETAILS.md`.
 
 ## Workflow & conventions

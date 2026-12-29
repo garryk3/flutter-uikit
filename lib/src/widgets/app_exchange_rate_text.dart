@@ -30,30 +30,32 @@ class AppExchangeRateText extends StatelessWidget {
     final scheme = AppTheme.of(context).colorScheme;
     return Semantics(
       label: '$formattedRate, $sourceLabel, $dateText',
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          if (manual) ...<Widget>[
-            Icon(
-              LucideIcons.pencil,
-              size: 14,
-              color: scheme.onSurfaceVariant,
-              semanticLabel: null,
-            ),
-            const SizedBox(width: AppSpacing.xxs),
-          ],
-          Flexible(
-            child: AppText(
-              '$formattedRate · $sourceLabel · $dateText',
-              style: textTheme.bodySmall.copyWith(
+      child: ExcludeSemantics(
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            if (manual) ...<Widget>[
+              Icon(
+                LucideIcons.pencil,
+                size: 14,
                 color: scheme.onSurfaceVariant,
+                semanticLabel: null,
               ),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              softWrap: true,
+              const SizedBox(width: AppSpacing.xxs),
+            ],
+            Flexible(
+              child: AppText(
+                '$formattedRate · $sourceLabel · $dateText',
+                style: textTheme.bodySmall.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                softWrap: true,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

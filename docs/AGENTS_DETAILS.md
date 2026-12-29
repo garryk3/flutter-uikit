@@ -12,8 +12,9 @@ opencode.
 - Все команды пакета — из корня репозитория (`flutter pub get`,
   `flutter analyze`, `flutter test`). Команды example — из `example/`.
 - Пакет не собирает Android/iOS-приложение и не имеет integration/e2e-тестов;
-  `example/` — gallery-приложение, проверяется `flutter analyze` и при желании
-  запускается как обычное Flutter-приложение (`cd example && flutter run -d linux`).
+  `example/` — gallery-приложение, проверяется `flutter analyze` и smoke-тестом
+  (`example/test/`) и при желании запускается как обычное Flutter-приложение
+  (`cd example && flutter run -d linux`).
 - Публикация:
   - `dart pub publish --dry-run` — обязательная проверка (0 warnings; hint про
     null-safety допустим).
@@ -23,15 +24,16 @@ opencode.
     `AGENTS.md`, `opencode.json`, `skills-lock.json`.
 - `pubspec.lock`/`example/pubspec.lock` — локальные артефакты (gitignored).
 - `example/` — отдельный пакет (`flutter pub get` из `example/`); CI
-  анализирует его отдельным шагом.
+  анализирует его и запускает `flutter test` отдельными шагами.
 
 ## Проверки перед PR (локально; CI — источник истины)
 
 ```sh
 flutter pub get
-dart format --output=none --set-exit-if-changed lib test example/lib
+dart format --output=none --set-exit-if-changed lib test example/lib example/test
 flutter analyze --fatal-infos
 (cd example && flutter pub get && flutter analyze --fatal-infos)
+(cd example && flutter test)
 flutter test
 dart pub publish --dry-run
 ```

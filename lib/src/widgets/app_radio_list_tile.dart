@@ -68,10 +68,21 @@ class AppRadioListTile<T> extends StatelessWidget {
         ),
       ),
     );
-    if (enabled) return tile;
-    return Semantics(
-      enabled: false,
-      child: IgnorePointer(child: Opacity(opacity: 0.6, child: tile)),
+    final Widget content = enabled
+        ? tile
+        : IgnorePointer(child: Opacity(opacity: 0.6, child: tile));
+    return MergeSemantics(
+      child: Semantics(
+        checked: value == groupValue,
+        inMutuallyExclusiveGroup: true,
+        enabled: enabled,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minHeight: AppSpacing.minTouchTarget,
+          ),
+          child: content,
+        ),
+      ),
     );
   }
 }

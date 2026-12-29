@@ -76,10 +76,12 @@ class AppCurrencySelect extends StatelessWidget {
           const SizedBox(height: AppSpacing.xxs),
           Semantics(
             label: disabledReason,
-            child: AppText(
-              disabledReason!,
-              style: textTheme.bodySmall.copyWith(
-                color: scheme.onSurfaceVariant,
+            child: ExcludeSemantics(
+              child: AppText(
+                disabledReason!,
+                style: textTheme.bodySmall.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
             ),
           ),
