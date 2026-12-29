@@ -1,0 +1,19 @@
+name: flutter_uikit
+description: Reusable Flutter design system with theming, primitives, inputs, charts and finance widgets.
+version: 0.1.0
+repository: https://github.com/garryk3/flutter-uikit
+homepage: https://github.com/garryk3/flutter-uikit
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shadcn_flutter: ^0.0.55
+  fl_chart: ^1.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

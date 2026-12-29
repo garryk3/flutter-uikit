@@ -1,0 +1,24 @@
+# Flutter/Dart
+.dart_tool/
+pubspec.lock
+example/pubspec.lock
+.packages
+build/
+.pub-cache/
+.pub/
+*.iml
+.idea/
+.vscode/
+.DS_Store
+
+# Example app generated
+example/.dart_tool/
+example/build/
+example/.flutter-plugins
+example/.flutter-plugins-dependencies
+example/linux/flutter/ephemeral/
+example/macos/Flutter/ephemeral/
+example/windows/flutter/ephemeral/
+example/ios/Flutter/ephemeral/
+example/android/.gradle/
+example/android/local.properties

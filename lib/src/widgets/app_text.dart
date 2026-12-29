@@ -1,0 +1,41 @@
+// ignore_for_file: type=lint
+// flutter_uikit: единственное место, где разрешены сырые виджеты дизайн-системы
+// (см. doc/README.md).
+import 'package:shadcn_flutter/shadcn_flutter.dart';
+
+/// Базовый текст приложения. Стили — только из темы (роли M3, см. doc/foundations.md).
+///
+/// Экраны: все экраны приложения — любые подписи, заголовки и значения.
+class AppText extends StatelessWidget {
+  const AppText(
+    this.data, {
+    super.key,
+    this.style,
+    this.textAlign,
+    this.maxLines,
+    this.overflow,
+    this.softWrap,
+    this.semanticsLabel,
+  });
+
+  final String data;
+  final TextStyle? style;
+  final TextAlign? textAlign;
+  final int? maxLines;
+  final TextOverflow? overflow;
+  final bool? softWrap;
+  final String? semanticsLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      data,
+      style: style,
+      textAlign: textAlign,
+      maxLines: maxLines,
+      overflow: overflow,
+      softWrap: softWrap,
+      semanticsLabel: semanticsLabel,
+    );
+  }
+}

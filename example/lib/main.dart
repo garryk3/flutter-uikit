@@ -1,0 +1,300 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_uikit/flutter_uikit.dart';
+import 'package:shadcn_flutter/shadcn_flutter.dart' as shadcn;
+
+void main() => runApp(const GalleryApp());
+
+const Color _seedColor = Color(0xFF2563EB);
+
+class GalleryApp extends StatefulWidget {
+  const GalleryApp({super.key});
+
+  @override
+  State<GalleryApp> createState() => _GalleryAppState();
+}
+
+class _GalleryAppState extends State<GalleryApp> {
+  bool _dark = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return shadcn.ShadcnApp(
+      title: 'flutter_uikit gallery',
+      theme: AppShadcnTheme.light(seedColor: _seedColor),
+      darkTheme: AppShadcnTheme.dark(seedColor: _seedColor),
+      themeMode: _dark ? shadcn.ThemeMode.dark : shadcn.ThemeMode.light,
+      localizationsDelegates: const [UIKitStrings.delegate],
+      supportedLocales: const [Locale('ru')],
+      home: GalleryScreen(
+        dark: _dark,
+        onThemeChanged: (value) => setState(() => _dark = value),
+      ),
+    );
+  }
+}
+
+class GalleryScreen extends StatefulWidget {
+  const GalleryScreen({
+    super.key,
+    required this.dark,
+    required this.onThemeChanged,
+  });
+
+  final bool dark;
+  final ValueChanged<bool> onThemeChanged;
+
+  @override
+  State<GalleryScreen> createState() => _GalleryScreenState();
+}
+
+class _GalleryScreenState extends State<GalleryScreen> {
+  int _selectedIndex = 0;
+  bool _notifications = true;
+  String _currency = 'RUB';
+
+  static const _titles = <String>[
+    'Компоненты',
+    'Списки',
+    'Финансы',
+    'Настройки',
+  ];
+
+  static const _destinations = <AppNavigationDestination>[
+    AppNavigationDestination(
+      label: 'Компоненты',
+      icon: shadcn.LucideIcons.layoutDashboard,
+      selectedIcon: shadcn.LucideIcons.star,
+    ),
+    AppNavigationDestination(
+      label: 'Списки',
+      icon: shadcn.LucideIcons.receiptText,
+      selectedIcon: shadcn.LucideIcons.flag,
+    ),
+    AppNavigationDestination(
+      label: 'Финансы',
+      icon: shadcn.LucideIcons.chartLine,
+      selectedIcon: shadcn.LucideIcons.trendingUp,
+    ),
+    AppNavigationDestination(
+      label: 'Настройки',
+      icon: shadcn.LucideIcons.settings,
+      selectedIcon: shadcn.LucideIcons.circleCheck,
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return AppScaffold(
+      title: _titles[_selectedIndex],
+      body: AppListView(
+        padding: const EdgeInsets.only(bottom: AppSpacing.xl),
+        children: _buildBody(),
+      ),
+      bottomNavigationBar: AppNavigationBar(
+        destinations: _destinations,
+        selectedIndex: _selectedIndex,
+        onDestinationSelected: (index) =>
+            setState(() => _selectedIndex = index),
+      ),
+    );
+  }
+
+  List<Widget> _buildBody() => switch (_selectedIndex) {
+    0 => _componentsTab(),
+    1 => _listsTab(),
+    2 => _financeTab(),
+    _ => _settingsTab(),
+  };
+
+  void _toast(String message) => showAppSnackBar(context, message: message);
+
+  List<Widget> _componentsTab() => [
+    AppSection(
+      header: 'Кнопки',
+      child: Wrap(
+        spacing: AppSpacing.xs,
+        runSpacing: AppSpacing.xs,
+        children: [
+          AppButton(
+            label: 'Сохранить',
+            icon: shadcn.LucideIcons.circleCheck,
+            onPressed: () => _toast('Сохранено'),
+          ),
+          AppButton(
+            label: 'Вторичное',
+            variant: AppButtonVariant.tonal,
+            onPressed: () => _toast('Вторичное действие'),
+          ),
+          AppButton(
+            label: 'Удалить',
+            variant: AppButtonVariant.destructive,
+            onPressed: () => _toast('Удаление'),
+          ),
+        ],
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
+      header: 'Карточка и деньги',
+      child: AppCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const AppText('Сводка месяца'),
+            const SizedBox(height: AppSpacing.xs),
+            const AppMoneyText('12 500,00 ₽', tone: AppMoneyTone.income),
+            AppMoneyDelta(
+              formattedDelta: '1 250,00 ₽',
+              directionLabel: 'увеличение',
+              tone: AppMoneyTone.income,
+            ),
+          ],
+        ),
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
+      header: 'Поля',
+      child: Column(
+        children: [
+          AppTextField(
+            label: 'Название',
+            hint: 'Например, вклад',
+            onChanged: (_) {},
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          AppSelect<String>(
+            label: 'Валюта',
+            value: _currency,
+            onChanged: (value) => setState(() => _currency = value),
+            items: const [
+              AppSelectItem(value: 'RUB', label: 'Российский рубль'),
+              AppSelectItem(value: 'USD', label: 'Доллар США'),
+              AppSelectItem(value: 'EUR', label: 'Евро'),
+            ],
+          ),
+        ],
+      ),
+    ),
+  ];
+
+  List<Widget> _listsTab() => [
+    AppSection(
+      header: 'Строки',
+      child: Column(
+        children: [
+          AppListTile(
+            title: 'Банковский счёт',
+            subtitle: 'Основной · RUB',
+            leading: const AppIcon(
+              shadcn.LucideIcons.landmark,
+              color: Color(0xFF2563EB),
+            ),
+            trailing: const AppMoneyText('100 000,00 ₽'),
+            onTap: () => _toast('Открыт счёт'),
+          ),
+          AppListTile(
+            title: 'Наличные',
+            subtitle: 'Кошелёк',
+            leading: const AppIcon(shadcn.LucideIcons.wallet),
+            trailing: const AppMoneyText('5 000,00 ₽'),
+            onTap: () => _toast('Открыты наличные'),
+          ),
+        ],
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
+      header: 'Пустое состояние',
+      child: AppEmptyState(
+        title: 'Пока пусто',
+        message: 'Добавьте первую запись, чтобы увидеть её в списке.',
+        icon: shadcn.LucideIcons.receiptText,
+        actionLabel: 'Добавить',
+        onAction: () => _toast('Добавление'),
+      ),
+    ),
+  ];
+
+  List<Widget> _financeTab() => [
+    AppSection(
+      header: 'Доходы и расходы',
+      child: const AppCashflowSummary(
+        incomeText: '120 000,00 ₽',
+        expenseText: '80 500,00 ₽',
+        netText: '39 500,00 ₽',
+        periodLabel: 'Ноябрь',
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
+      header: 'Метрики',
+      child: AppAdaptiveGrid(
+        maxColumns: 2,
+        children: const [
+          AppMetric(
+            label: 'Капитал',
+            value: '1 250 000,00 ₽',
+            caption: 'на сегодня',
+          ),
+          AppMetric(
+            label: 'Доход',
+            value: '120 000,00 ₽',
+            tone: AppMoneyTone.income,
+          ),
+          AppMetric(
+            label: 'Расход',
+            value: '80 500,00 ₽',
+            tone: AppMoneyTone.expense,
+          ),
+        ],
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
+      header: 'Прогресс цели',
+      child: AppGoalCard(
+        name: 'Подушка безопасности',
+        progressText: '300 000,00 ₽',
+        targetText: '600 000,00 ₽',
+        ratio: 0.5,
+        onTap: () => _toast('Открыта цель'),
+      ),
+    ),
+  ];
+
+  List<Widget> _settingsTab() => [
+    AppSection(
+      header: 'Оформление',
+      child: Column(
+        children: [
+          AppSwitch(
+            label: 'Тёмная тема',
+            value: widget.dark,
+            onChanged: widget.onThemeChanged,
+          ),
+          AppSwitch(
+            label: 'Уведомления',
+            value: _notifications,
+            onChanged: (value) => setState(() => _notifications = value),
+          ),
+        ],
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
+      header: 'Навигация',
+      child: AppCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: const [
+            AppText(
+              'AppNavigationBar принимает произвольные destinations, иконки, '
+              'selectedIcon и callback — без встроенных маршрутов.',
+            ),
+          ],
+        ),
+      ),
+    ),
+  ];
+}
