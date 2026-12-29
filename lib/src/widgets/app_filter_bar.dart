@@ -7,6 +7,7 @@ import 'package:shadcn_flutter/shadcn_flutter.dart';
 import 'package:glfuikit/src/theme/app_spacing.dart';
 import 'package:glfuikit/src/theme/app_shadcn_theme.dart';
 import 'package:glfuikit/src/theme/app_theme.dart';
+import 'package:glfuikit/src/theme/app_theme_palette.dart';
 import 'package:glfuikit/src/widgets/app_button.dart';
 import 'package:glfuikit/src/widgets/app_filter_chip.dart';
 
@@ -117,6 +118,12 @@ class _AppFilterBarState extends State<AppFilterBar> {
   Widget build(BuildContext context) {
     final showReset = widget.onReset != null && widget.activeCount > 0;
     final scheme = AppTheme.of(context).colorScheme;
+    final inheritedTheme = context
+        .dependOnInheritedWidgetOfExactType<Theme>()
+        ?.data;
+    final localTheme =
+        inheritedTheme ??
+        AppShadcnTheme.of(context, palette: AppThemePaletteScope.of(context));
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -125,10 +132,11 @@ class _AppFilterBarState extends State<AppFilterBar> {
           height: AppSpacing.controlHeight,
           child: Stack(
             children: [
-              // shadcn Scrollbar читает shadcn-тему; в dual-режиме выше
-              // может стоять только material-тема (тесты) — локальный скоуп.
+              // shadcn Scrollbar читает shadcn-тему; при наличии host-темы
+              // (ShadcnApp/AppShadcnThemeScope) сохраняем её seed/палитру,
+              // в dual-режиме тестов ставим локальный fallback.
               Theme(
-                data: AppShadcnTheme.of(context),
+                data: localTheme,
                 child: Scrollbar(
                   controller: _controller,
                   thumbVisibility: true,

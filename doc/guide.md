@@ -11,8 +11,9 @@ signatures and design rules see the contract files linked from
 [`shadcn_flutter`](https://pub.dev/packages/shadcn_flutter). It provides:
 
 - **Theming** — `AppShadcnTheme.light()` / `.dark()` with a configurable brand
-  `seedColor`, plus semantic color, spacing, shape, typography and chart
-  tokens read through `AppTheme.of(context)`.
+  `seedColor` and built-in `AppThemePalette`s (`classic`, `cheerful`), plus
+  semantic color, spacing, shape, typography and chart tokens read through
+  `AppTheme.of(context)`.
 - **70+ widgets** prefixed with `App*` — layout and scaffolding, lists,
   buttons, inputs and selects, overlays, loading/empty/error states, charts
   and finance presentation widgets.
@@ -34,7 +35,7 @@ passes ready-to-render strings, values and callbacks.
 
 ```yaml
 dependencies:
-  glfuikit: ^0.2.1
+  glfuikit: ^0.3.0
   shadcn_flutter: ^0.0.55
 ```
 
@@ -113,6 +114,35 @@ final tokens = AppTheme.of(context);
 final scheme = tokens.colorScheme; // AppColorScheme
 final text = tokens.textTheme;     // AppTextTheme
 ```
+
+#### Palettes
+
+- `AppThemePalette.classic` (default) — restrained green accents with Zinc
+  neutrals.
+- `AppThemePalette.cheerful` — warm palette: cream surfaces, orange primary,
+  teal secondary, berry tertiary; light and dark variants pass WCAG AA.
+
+Pass the palette to the theme builders and put `AppThemePaletteScope` above
+`ShadcnApp` (or use `AppShadcnThemeScope`, which installs both together).
+Without a matching scope, `AppTheme.of(context)` falls back to `classic`
+semantic accents while shadcn widgets use the supplied `cheerful` theme,
+mixing roles:
+
+```dart
+AppThemePaletteScope(
+  palette: AppThemePalette.cheerful,
+  child: ShadcnApp(
+    theme: AppShadcnTheme.light(palette: AppThemePalette.cheerful),
+    darkTheme: AppShadcnTheme.dark(palette: AppThemePalette.cheerful),
+    // localizationsDelegates, supportedLocales, home ...
+  ),
+)
+```
+
+An explicit `seedColor` overrides the palette's `primary` (the foreground is
+chosen for contrast). `AppShadcnLocalTheme` for isolated subtrees accepts an
+optional `palette:` argument; it applies only when that widget installs the
+theme (no shadcn `Theme` above).
 
 - `AppColorScheme` — semantic roles in familiar names (`primary`,
   `onSurface`, `surfaceContainerHighest`, `error`, `outline`, ...).

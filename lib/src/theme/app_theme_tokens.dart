@@ -5,6 +5,7 @@ import 'package:shadcn_flutter/shadcn_flutter.dart' as shadcn;
 import 'package:glfuikit/src/theme/app_color_scheme.dart';
 import 'package:glfuikit/src/theme/app_shadcn_theme.dart';
 import 'package:glfuikit/src/theme/app_text_theme.dart';
+import 'package:glfuikit/src/theme/app_theme_palette.dart';
 
 /// Тема приложения для uikit/feature-кода: цветовые роли и текстовые роли.
 ///
@@ -14,8 +15,16 @@ import 'package:glfuikit/src/theme/app_text_theme.dart';
 class AppThemeTokens {
   const AppThemeTokens({required this.colorScheme, required this.textTheme});
 
-  factory AppThemeTokens.fromShadcn(shadcn.ThemeData data) => AppThemeTokens(
-    colorScheme: AppColorScheme.fromShadcn(data.colorScheme),
+  /// Creates tokens from a shadcn [shadcn.ThemeData].
+  ///
+  /// [palette] defaults to [AppThemePalette.classic] and must match the
+  /// palette used to build [data]; `AppTheme.of` resolves both from the
+  /// nearest [AppThemePaletteScope] and shadcn theme.
+  factory AppThemeTokens.fromShadcn(
+    shadcn.ThemeData data, {
+    AppThemePalette palette = AppThemePalette.classic,
+  }) => AppThemeTokens(
+    colorScheme: AppColorScheme.fromShadcn(data.colorScheme, palette: palette),
     textTheme: AppTextTheme.fromShadcn(data.typography),
   );
 
@@ -28,6 +37,10 @@ class AppThemeTokens {
     final shadcn.ThemeData? scoped = context
         .dependOnInheritedWidgetOfExactType<shadcn.Theme>()
         ?.data;
-    return AppThemeTokens.fromShadcn(scoped ?? AppShadcnTheme.of(context));
+    final palette = AppThemePaletteScope.of(context);
+    return AppThemeTokens.fromShadcn(
+      scoped ?? AppShadcnTheme.of(context, palette: palette),
+      palette: palette,
+    );
   }
 }

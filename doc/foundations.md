@@ -8,6 +8,20 @@
 свой seed при вызове `AppShadcnTheme.light/dark(seedColor: ...)` и передаёт его
 же в `AppShadcnThemeScope`/`AppShadcnLocalTheme`. Полные hex/OKLCH палитры не
 копировать и не записывать вручную.
+
+`AppThemePalette` задаёт готовую палитру темы: `classic` (по умолчанию) и
+`cheerful` (тёплые кремовые поверхности, оранжевый primary, бирюзовый secondary,
+ягодный tertiary; обе яркости проходят WCAG AA). Потребитель выбирает её в
+`AppShadcnTheme.light/dark(palette: ...)` и оборачивает дерево в
+`AppThemePaletteScope(palette: ...)` (или использует `AppShadcnThemeScope`,
+который наследует палитру из внешнего scope, если `palette` не передан), чтобы
+`AppThemeTokens.of`/`AppTheme.of` собрали те же роли. Scope и тема `ShadcnApp`
+должны использовать одну палитру; иначе акценты `AppTheme.of` падают в `classic`
+при cheerful-поверхностях. При `palette: cheerful` без явного `seedColor`
+primary берётся из палитры (оранжевый); явный `seedColor` переопределяет его в
+обеих палитрах (как и в `classic`), а цвет контента на primary выбирается по
+контрасту. `AppShadcnLocalTheme(palette:)` применяет палитру только когда сам
+ставит shadcn-тему (выше нет `Theme`).
 Единая точка чтения темы — `AppTheme.of(context)` → `AppThemeTokens`:
 `AppColorScheme` (нейтрали — из shadcn `ColorScheme`, акценты — палитра приложения
 в `app_color_scheme.dart`) и `AppTextTheme` (роли прежних M3-имён поверх shadcn
@@ -182,5 +196,7 @@ Grid/axis — outlineVariant/onSurfaceVariant. Конкретные raw chart co
   36dp (`controlHeight`), визуальная высота AppButton — 36dp при хит-зоне 48dp;
   font scale 1.3 не меняет tokens.
 - Seed (в `AppTheme.defaultSeedColor` или переданный потребителем) остаётся
-  единственным literal brand color вне chart/test fixtures и палитры
-  `app_color_scheme.dart`.
+  единственным literal brand color в feature-коде; встроенные палитры пакета
+  (`classic` в `app_color_scheme.dart`, `cheerful` в
+  `app_theme_palette_tokens.dart`) — единственные места hex-литералов темы
+  помимо chart/test fixtures.

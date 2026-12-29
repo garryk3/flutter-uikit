@@ -10,6 +10,7 @@ export 'package:glfuikit/src/theme/app_shapes.dart';
 export 'package:glfuikit/src/theme/app_spacing.dart';
 export 'package:glfuikit/src/theme/app_text_theme.dart';
 export 'package:glfuikit/src/theme/app_theme.dart';
+export 'package:glfuikit/src/theme/app_theme_palette.dart';
 export 'package:glfuikit/src/theme/app_theme_tokens.dart';
 export 'package:glfuikit/src/theme/chart_series_colors.dart';
 export 'package:glfuikit/src/widgets/app_adaptive_grid.dart';

@@ -35,17 +35,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Оформление'), findsOneWidget);
     expect(find.text('Тёмная тема'), findsOneWidget);
+    expect(find.text('Весёлая палитра'), findsOneWidget);
 
     final context = tester.element(find.byType(AppScaffold));
     expect(AppTheme.of(context).colorScheme.brightness, Brightness.light);
 
+    await tester.tap(find.text('Весёлая палитра'));
+    await tester.pumpAndSettle();
+    var scheme = AppTheme.of(tester.element(find.byType(AppScaffold)))
+        .colorScheme;
+    expect(scheme.primary, const Color(0xFFB45309));
+    expect(scheme.surface, const Color(0xFFFFF7EC));
+
     await tester.tap(find.text('Тёмная тема'));
     await tester.pumpAndSettle();
-    expect(
-      AppTheme.of(tester.element(find.byType(AppScaffold)))
-          .colorScheme
-          .brightness,
-      Brightness.dark,
-    );
+    scheme = AppTheme.of(tester.element(find.byType(AppScaffold))).colorScheme;
+    expect(scheme.brightness, Brightness.dark);
+    expect(scheme.primary, const Color(0xFFFFC857));
+    expect(scheme.surface, const Color(0xFF1B1410));
   });
 }

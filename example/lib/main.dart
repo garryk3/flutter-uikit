@@ -15,19 +15,28 @@ class GalleryApp extends StatefulWidget {
 
 class _GalleryAppState extends State<GalleryApp> {
   bool _dark = false;
+  AppThemePalette _palette = AppThemePalette.classic;
 
   @override
   Widget build(BuildContext context) {
-    return shadcn.ShadcnApp(
-      title: 'glfuikit gallery',
-      theme: AppShadcnTheme.light(seedColor: _seedColor),
-      darkTheme: AppShadcnTheme.dark(seedColor: _seedColor),
-      themeMode: _dark ? shadcn.ThemeMode.dark : shadcn.ThemeMode.light,
-      localizationsDelegates: const [UIKitStrings.delegate],
-      supportedLocales: const [Locale('ru')],
-      home: GalleryScreen(
-        dark: _dark,
-        onThemeChanged: (value) => setState(() => _dark = value),
+    final Color? seedColor = _palette == AppThemePalette.classic
+        ? _seedColor
+        : null;
+    return AppThemePaletteScope(
+      palette: _palette,
+      child: shadcn.ShadcnApp(
+        title: 'glfuikit gallery',
+        theme: AppShadcnTheme.light(seedColor: seedColor, palette: _palette),
+        darkTheme: AppShadcnTheme.dark(seedColor: seedColor, palette: _palette),
+        themeMode: _dark ? shadcn.ThemeMode.dark : shadcn.ThemeMode.light,
+        localizationsDelegates: const [UIKitStrings.delegate],
+        supportedLocales: const [Locale('ru')],
+        home: GalleryScreen(
+          dark: _dark,
+          palette: _palette,
+          onThemeChanged: (value) => setState(() => _dark = value),
+          onPaletteChanged: (palette) => setState(() => _palette = palette),
+        ),
       ),
     );
   }
@@ -37,11 +46,15 @@ class GalleryScreen extends StatefulWidget {
   const GalleryScreen({
     super.key,
     required this.dark,
+    required this.palette,
     required this.onThemeChanged,
+    required this.onPaletteChanged,
   });
 
   final bool dark;
+  final AppThemePalette palette;
   final ValueChanged<bool> onThemeChanged;
+  final ValueChanged<AppThemePalette> onPaletteChanged;
 
   @override
   State<GalleryScreen> createState() => _GalleryScreenState();
@@ -272,6 +285,13 @@ class _GalleryScreenState extends State<GalleryScreen> {
             label: 'Тёмная тема',
             value: widget.dark,
             onChanged: widget.onThemeChanged,
+          ),
+          AppSwitch(
+            label: 'Весёлая палитра',
+            value: widget.palette == AppThemePalette.cheerful,
+            onChanged: (value) => widget.onPaletteChanged(
+              value ? AppThemePalette.cheerful : AppThemePalette.classic,
+            ),
           ),
           AppSwitch(
             label: 'Уведомления',

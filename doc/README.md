@@ -14,13 +14,13 @@ API и дизайн-правила для разработчиков пакет�
 
 ## Порядок чтения
 
-0. `guide.md` — обзор пакета, настройка, рецепты и каталог компонентов.
-1. `foundations.md` — токены темы (`AppTheme.of`, `AppColorScheme`), spacing, shapes, semantic colors, типографика.
-2. `primitives.md` — базовые обёртки, layout, кнопки, навигация, feedback.
-3. `inputs.md` — поля, select, filters и form sections.
-4. `finance.md` — деньги, активы, операции, цели и summary.
-5. `charts.md` — presentation models, line/cashflow charts и доступная альтернатива.
-6. `patterns.md` — empty/error/confirm и обязательные widget-тесты.
+1. `guide.md` — обзор пакета, настройка, рецепты и каталог компонентов.
+2. `foundations.md` — токены темы (`AppTheme.of`, `AppColorScheme`), палитры `AppThemePalette`/`AppThemePaletteScope`, spacing, shapes, semantic colors, типографика.
+3. `primitives.md` — базовые обёртки, layout, кнопки, навигация, feedback.
+4. `inputs.md` — поля, select, filters и form sections.
+5. `finance.md` — деньги, активы, операции, цели и summary.
+6. `charts.md` — presentation models, line/cashflow charts и доступная альтернатива.
+7. `patterns.md` — empty/error/confirm и обязательные widget-тесты.
 
 ## Обязательные правила
 

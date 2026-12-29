@@ -25,7 +25,7 @@ accessibility built into the components.
 
 ```yaml
 dependencies:
-  glfuikit: ^0.2.1
+  glfuikit: ^0.3.0
   shadcn_flutter: ^0.0.55
 ```
 
@@ -106,9 +106,39 @@ final text = tokens.textTheme;     // AppTextTheme
   `resolveStatusToneColor`. Expenses use the tertiary role, never `error`.
 - `AppSpacing` (`minTouchTarget = 48`, `controlHeight = 36`, 4/8/12/16/24/32/48
   scale), `AppRadii` / `AppShapes`, `ChartSeriesColors`.
+- `AppThemePalette` — built-in palettes: `classic` (default: Zinc neutrals
+  with green accents) and `cheerful` (warm cream surfaces with orange, teal
+  and berry accents). Both light and dark variants pass WCAG AA contrast
+  checks.
 
 Both light and dark themes are supported. Components read theme values from
 `lib/src/theme/`; do not hard-code colors, radii, spacing or text styles.
+
+### Choosing a palette
+
+Pass `palette:` to the theme builders and wrap the tree in
+`AppThemePaletteScope` (or wrap the app in `AppShadcnThemeScope`, which
+installs the theme, palette scope and semantic colors together):
+
+```dart
+AppThemePaletteScope(
+  palette: AppThemePalette.cheerful,
+  child: ShadcnApp(
+    theme: AppShadcnTheme.light(palette: AppThemePalette.cheerful),
+    darkTheme: AppShadcnTheme.dark(palette: AppThemePalette.cheerful),
+    // localizationsDelegates, supportedLocales, home ...
+  ),
+)
+```
+
+- Without a palette argument the `classic` palette and the default seed are
+  used, so existing apps keep their colors.
+- An explicit `seedColor` still overrides the palette's `primary` (in both
+  palettes; the foreground is chosen for contrast).
+- `AppThemePaletteScope` and the theme passed to `ShadcnApp` must use the same
+  palette. Without a matching scope, `AppTheme.of(context)` falls back to
+  `classic` accent roles while shadcn controls use the supplied theme, which
+  mixes roles; `AppShadcnThemeScope(palette: ...)` avoids the mismatch.
 
 ### Universal bottom navigation
 
