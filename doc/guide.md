@@ -30,13 +30,14 @@ passes ready-to-render strings, values and callbacks.
 ## 2. Requirements and installation
 
 - Flutter stable, Dart `^3.14.0`.
-- Add `shadcn_flutter` `^0.0.55` to your app as well: it provides
-  `ShadcnApp`, `LucideIcons` and the underlying primitives you use directly.
+- No separate dependency on the underlying implementation package is needed:
+  `package:glfuikit/glfuikit.dart` re-exports the host and theme symbols used
+  by this guide (`ShadcnApp`, `ThemeMode`, `LucideIcons`, `ThemeData`,
+  `ColorScheme`, `Typography`).
 
 ```yaml
 dependencies:
-  glfuikit: ^0.3.0
-  shadcn_flutter: ^0.0.55
+  glfuikit: ^0.3.1
 ```
 
 ## 3. First run
@@ -47,7 +48,6 @@ Wrap your app in `ShadcnApp`, wire the theme and register
 ```dart
 import 'package:flutter/widgets.dart';
 import 'package:glfuikit/glfuikit.dart';
-import 'package:shadcn_flutter/shadcn_flutter.dart';
 
 const seedColor = Color(0xFF2563EB);
 

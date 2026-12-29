@@ -1446,13 +1446,71 @@ void main() {
       final errors = <FlutterErrorDetails>[];
       final oldOnError = FlutterError.onError;
       FlutterError.onError = errors.add;
-      await tester.tap(find.byType(AppDatePickerField));
+      await tester.tap(find.text('13.12.2026'));
       await tester.pumpAndSettle();
       FlutterError.onError = oldOnError;
 
       expect(errors, isEmpty);
+      expect(find.byType(shadcn.DatePickerDialog), findsOneWidget);
       expect(find.textContaining('2026'), findsWidgets);
     });
+
+    for (final width in <double>[360, 320]) {
+      testWidgets(
+        'узкий Android-портрет ${width.toInt()}dp: календарь влезает в диалог, правый столбец кликабелен',
+        (tester) async {
+          debugDefaultTargetPlatformOverride = TargetPlatform.android;
+          addTearDown(() => debugDefaultTargetPlatformOverride = null);
+          tester.view.physicalSize = Size(width, 800);
+          tester.view.devicePixelRatio = 1;
+          addTearDown(tester.view.reset);
+
+          DateTime? picked;
+          await tester.pumpWidget(
+            testApp(
+              AppDatePickerField(
+                label: 'Дата',
+                valueText: '13.12.2026',
+                firstDate: DateTime(2000),
+                lastDate: DateTime(2100),
+                onChanged: (date) => picked = date,
+              ),
+            ),
+          );
+          await tester.tap(find.text('13.12.2026'));
+          await tester.pumpAndSettle();
+          expect(find.byType(shadcn.DatePickerDialog), findsOneWidget);
+
+          final grid = tester.getRect(find.byType(shadcn.CalendarGrid));
+          final items = find.byType(shadcn.CalendarItem);
+          expect(items, findsWidgets);
+          Rect? rightmost;
+          for (final element in items.evaluate()) {
+            final box = element.renderObject! as RenderBox;
+            final rect = box.localToGlobal(Offset.zero) & box.size;
+            expect(rect.left, greaterThanOrEqualTo(grid.left - 0.5));
+            expect(rect.right, lessThanOrEqualTo(grid.right + 0.5));
+            if (rightmost == null || rect.right > rightmost.right) {
+              rightmost = rect;
+            }
+          }
+          expect(rightmost, isNotNull);
+
+          await tester.tapAt(rightmost!.center);
+          await tester.pump();
+          await tester.tap(
+            find
+                .descendant(
+                  of: find.byType(shadcn.AlertDialog),
+                  matching: find.byType(shadcn.PrimaryButton),
+                )
+                .last,
+          );
+          await tester.pumpAndSettle();
+          expect(picked, isNotNull);
+        },
+      );
+    }
   });
 }
 

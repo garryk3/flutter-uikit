@@ -1,6 +1,8 @@
 // ignore_for_file: type=lint
 // glfuikit: единственное место, где разрешены сырые виджеты дизайн-системы
 // (см. doc/README.md).
+import 'dart:math' as math;
+
 import 'package:shadcn_flutter/shadcn_flutter.dart';
 import 'package:glfuikit/src/theme/app_shadcn_theme.dart';
 import 'package:glfuikit/src/theme/app_spacing.dart';
@@ -63,22 +65,27 @@ class AppDatePickerField extends StatelessWidget {
                   vertical: AppSpacing.xxs,
                 ),
               ),
-              child: DatePicker(
-                value: null,
-                enabled: enabled,
-                placeholder: AppText(
-                  valueText,
-                  style: textTheme.bodyLarge,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+              child: Builder(
+                builder: (context) => Theme(
+                  data: _datePickerDialogTheme(context),
+                  child: DatePicker(
+                    value: null,
+                    enabled: enabled,
+                    placeholder: AppText(
+                      valueText,
+                      style: textTheme.bodyLarge,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    stateBuilder: (DateTime date) =>
+                        (date.isBefore(firstDate) || date.isAfter(lastDate))
+                        ? DateState.disabled
+                        : DateState.enabled,
+                    onChanged: (DateTime? picked) {
+                      if (picked != null) onChanged(picked);
+                    },
+                  ),
                 ),
-                stateBuilder: (DateTime date) =>
-                    (date.isBefore(firstDate) || date.isAfter(lastDate))
-                    ? DateState.disabled
-                    : DateState.enabled,
-                onChanged: (DateTime? picked) {
-                  if (picked != null) onChanged(picked);
-                },
               ),
             ),
           ),
@@ -97,4 +104,44 @@ class AppDatePickerField extends StatelessWidget {
       ),
     );
   }
+}
+
+// shadcn CalendarGrid: 7 columns of 32·scaling; DialogRoute outer + AlertDialog
+// inner padding = 5·baseContainerPadding·scaling, plus a 1dp border on each
+// side of the modal container. On mobile (scaling 1.25) the default
+// (226 + 5·16)·1.25 = 382.5dp footprint overflows 360/320dp portrait screens,
+// shifting the calendar right and pushing the last weekday column outside the
+// grid's hit-test bounds. Shrink dialog padding first, then scaling only when
+// the padding floor is not enough.
+const double _calendarBaseWidth = 7 * 32 + 2;
+const double _dialogChromePaddingFactor = 5;
+
+ThemeData _datePickerDialogTheme(BuildContext context) {
+  final theme = Theme.of(context);
+  final media = MediaQueryData.fromView(View.of(context));
+  final availableWidth = media.size.width - media.padding.horizontal;
+  if (availableWidth <= 0) return theme;
+
+  final density = theme.density;
+  final minPadding = math.min(density.baseContainerPadding, AppSpacing.xs);
+  final maxPaddingAtCurrentScaling =
+      (availableWidth / theme.scaling - _calendarBaseWidth) /
+      _dialogChromePaddingFactor;
+  if (maxPaddingAtCurrentScaling >= minPadding) {
+    return theme.copyWith(
+      density: () => density.copyWith(
+        baseContainerPadding: () =>
+            math.min(density.baseContainerPadding, maxPaddingAtCurrentScaling),
+      ),
+    );
+  }
+  final scaling = math.min(
+    theme.scaling,
+    availableWidth /
+        (_calendarBaseWidth + _dialogChromePaddingFactor * minPadding),
+  );
+  return theme.copyWith(
+    scaling: () => scaling,
+    density: () => density.copyWith(baseContainerPadding: () => minPadding),
+  );
 }

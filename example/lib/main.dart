@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:glfuikit/glfuikit.dart';
-import 'package:shadcn_flutter/shadcn_flutter.dart' as shadcn;
 
 void main() => runApp(const GalleryApp());
 
@@ -24,11 +23,11 @@ class _GalleryAppState extends State<GalleryApp> {
         : null;
     return AppThemePaletteScope(
       palette: _palette,
-      child: shadcn.ShadcnApp(
+      child: ShadcnApp(
         title: 'glfuikit gallery',
         theme: AppShadcnTheme.light(seedColor: seedColor, palette: _palette),
         darkTheme: AppShadcnTheme.dark(seedColor: seedColor, palette: _palette),
-        themeMode: _dark ? shadcn.ThemeMode.dark : shadcn.ThemeMode.light,
+        themeMode: _dark ? ThemeMode.dark : ThemeMode.light,
         localizationsDelegates: const [UIKitStrings.delegate],
         supportedLocales: const [Locale('ru')],
         home: GalleryScreen(
@@ -75,23 +74,23 @@ class _GalleryScreenState extends State<GalleryScreen> {
   static const _destinations = <AppNavigationDestination>[
     AppNavigationDestination(
       label: 'Компоненты',
-      icon: shadcn.LucideIcons.layoutDashboard,
-      selectedIcon: shadcn.LucideIcons.star,
+      icon: LucideIcons.layoutDashboard,
+      selectedIcon: LucideIcons.star,
     ),
     AppNavigationDestination(
       label: 'Списки',
-      icon: shadcn.LucideIcons.receiptText,
-      selectedIcon: shadcn.LucideIcons.flag,
+      icon: LucideIcons.receiptText,
+      selectedIcon: LucideIcons.flag,
     ),
     AppNavigationDestination(
       label: 'Финансы',
-      icon: shadcn.LucideIcons.chartLine,
-      selectedIcon: shadcn.LucideIcons.trendingUp,
+      icon: LucideIcons.chartLine,
+      selectedIcon: LucideIcons.trendingUp,
     ),
     AppNavigationDestination(
       label: 'Настройки',
-      icon: shadcn.LucideIcons.settings,
-      selectedIcon: shadcn.LucideIcons.circleCheck,
+      icon: LucideIcons.settings,
+      selectedIcon: LucideIcons.circleCheck,
     ),
   ];
 
@@ -130,7 +129,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
         children: [
           AppButton(
             label: 'Сохранить',
-            icon: shadcn.LucideIcons.circleCheck,
+            icon: LucideIcons.circleCheck,
             onPressed: () => _toast('Сохранено'),
           ),
           AppButton(
@@ -200,7 +199,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
             title: 'Банковский счёт',
             subtitle: 'Основной · RUB',
             leading: const AppIcon(
-              shadcn.LucideIcons.landmark,
+              LucideIcons.landmark,
               color: Color(0xFF2563EB),
             ),
             trailing: const AppMoneyText('100 000,00 ₽'),
@@ -209,7 +208,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
           AppListTile(
             title: 'Наличные',
             subtitle: 'Кошелёк',
-            leading: const AppIcon(shadcn.LucideIcons.wallet),
+            leading: const AppIcon(LucideIcons.wallet),
             trailing: const AppMoneyText('5 000,00 ₽'),
             onTap: () => _toast('Открыты наличные'),
           ),
@@ -222,7 +221,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
       child: AppEmptyState(
         title: 'Пока пусто',
         message: 'Добавьте первую запись, чтобы увидеть её в списке.',
-        icon: shadcn.LucideIcons.receiptText,
+        icon: LucideIcons.receiptText,
         actionLabel: 'Добавить',
         onAction: () => _toast('Добавление'),
       ),

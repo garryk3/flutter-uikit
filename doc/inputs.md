@@ -143,6 +143,9 @@ Date picker (shadcn `DatePicker` внутри `AppDatePickerField`) возвра
 бизнес-конвертации; ViewModel преобразует LocalDate. Диапазон `firstDate..lastDate`
 кладётся в `stateBuilder` календаря: вне диапазона даты disabled. Поле read-only,
 отображаемое значение — готовый `valueText` из feature (placeholder-подпись).
+На узком портретном экране диалог календаря подгоняется под доступную ширину
+(сначала сокращается padding диалога, затем scaling), чтобы все 7 столбцов дат
+оставались в границах `CalendarGrid` и правый столбец был кликабелен.
 
 Generic select — композиция поверх shadcn `Select` (`AppSelectControl`: триггер,
 попап `SelectItemButton` без `follow` — трекинг якоря ломает `pumpAndSettle` в тестах;

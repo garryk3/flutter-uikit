@@ -25,11 +25,13 @@ accessibility built into the components.
 
 ```yaml
 dependencies:
-  glfuikit: ^0.3.0
-  shadcn_flutter: ^0.0.55
+  glfuikit: ^0.3.1
 ```
 
-Requires Flutter stable and Dart `^3.14.0`.
+Requires Flutter stable and Dart `^3.14.0`. `glfuikit` re-exports the
+app-root and theme types its API exposes (`ShadcnApp`, `ThemeMode`,
+`LucideIcons`, `ThemeData`, `ColorScheme`, `Typography`), so applications do
+not need a direct dependency on the underlying implementation package.
 
 ## Quick start
 
@@ -39,7 +41,6 @@ Wrap your app in `ShadcnApp`, apply the theme and register
 ```dart
 import 'package:flutter/widgets.dart';
 import 'package:glfuikit/glfuikit.dart';
-import 'package:shadcn_flutter/shadcn_flutter.dart';
 
 const seedColor = Color(0xFF2563EB);
 

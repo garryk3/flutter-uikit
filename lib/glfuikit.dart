@@ -2,6 +2,11 @@
 /// and finance widgets.
 library;
 
+// Consumer-facing re-exports from shadcn_flutter: apps depend only on glfuikit
+// and do not import the underlying design-system package directly.
+export 'package:shadcn_flutter/shadcn_flutter.dart'
+    show ColorScheme, LucideIcons, ShadcnApp, ThemeData, ThemeMode, Typography;
+
 export 'package:glfuikit/src/l10n/uikit_strings.dart';
 export 'package:glfuikit/src/theme/app_color_scheme.dart';
 export 'package:glfuikit/src/theme/app_semantic_colors.dart';

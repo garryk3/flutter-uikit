@@ -1,3 +1,17 @@
+## 0.3.1
+
+- `AppDatePickerField`: fixed the date picker dialog overflowing narrow mobile
+  portrait screens (e.g. Android at 360dp/320dp with shadcn's 1.25 mobile
+  scaling): the calendar was shifted right and its last weekday column fell
+  outside the grid's hit-test bounds. Dialog padding/scaling now adapts to the
+  available width so all seven columns stay visible and tappable.
+- Consumers no longer need a direct `shadcn_flutter` dependency or import:
+  `package:glfuikit/glfuikit.dart` now selectively re-exports the
+  consumer-facing symbols from the implementation package (`ShadcnApp`,
+  `ThemeMode`, `LucideIcons`, `ThemeData`, `ColorScheme`, `Typography`).
+  The example app, README and developer guide use only `glfuikit` and Flutter
+  imports.
+
 ## 0.3.0
 
 - Added `AppThemePalette` (`classic`, `cheerful`) and `AppThemePaletteScope`.
