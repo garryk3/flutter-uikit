@@ -1,11 +1,12 @@
-## Unreleased
+## 0.2.1
 
-- `AppRadioListTile` теперь даёт touch target ≥48dp и объявляет
-  `checked`/`inMutuallyExclusiveGroup` в Semantics.
-- `AppCurrencySelect` и `AppExchangeRateText` больше не дублируют
-  текстовую подпись в Semantics.
-- Расширено тестовое покрытие (виджеты, тема, smoke-тест example и
-  приложения).
+- `AppRadioListTile`: 48dp minimum touch target and semantics (`checked`,
+  `inMutuallyExclusiveGroup`, `enabled`).
+- `AppExchangeRateText`: manual rate is announced in semantics via
+  `manualLabel` / `UIKitStrings.manualRate`; no duplicated text in semantics.
+- `AppCurrencySelect`: `disabledReason` is announced once via semantics.
+- Added developer guide (`doc/guide.md`) and expanded tests (widgets, theme
+  contracts, app smoke test and example smoke test).
 
 ## 0.2.0
 

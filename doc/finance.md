@@ -45,11 +45,18 @@ class AppMoneyDelta extends StatelessWidget {
 class AppExchangeRateText extends StatelessWidget {
   const AppExchangeRateText({
     super.key, required this.formattedRate, required this.sourceLabel,
-    required this.dateText, this.manual = false,
+    required this.dateText, this.manual = false, this.manualLabel,
   });
   final String formattedRate, sourceLabel, dateText;
   final bool manual;
+  final String? manualLabel;
 }
+```
+
+Ручной курс (`manual: true`) показывает иконку карандаша и добавляет в Semantics
+подпись `manualLabel` (по умолчанию `UIKitStrings.manualRate` → «Вручную»), чтобы
+пометка ручного курса была доступна TalkBack; визуальный текст при этом не
+дублируется в Semantics.
 
 class AppMetric extends StatelessWidget {
   const AppMetric({
@@ -215,6 +222,9 @@ Ratio clamp 0…1 для indicator; фактический процент >100 �
   с semantics «Нет данных» осознанно.
 - Base equivalent скрывается, если равен original currency и не нужен; unavailable курс
   отображается текстом «Курс недоступен», не нулём.
+- Ручной курс в `AppExchangeRateText` помечается иконкой и семантической подписью
+  `manualLabel` (дефолт `UIKitStrings.manualRate` → «Вручную»), чтобы отличие от
+  рыночного было доступно TalkBack.
 - Архивный/удалённый стиль использует onSurfaceVariant + badge; disabled != deleted.
 - Touchable tile целиком ≥56dp, trailing popup имеет отдельный 48dp target и label.
 

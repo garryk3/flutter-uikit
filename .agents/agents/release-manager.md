@@ -34,10 +34,11 @@ permission:
 - Сообщения коммитов: `task/NN.NN: <краткое описание>`,
   `release: поднять версию до vX.Y.Z`, `chore: <описание>`.
 - Не коммитьте секреты, не форсируйте push, не меняйте git-конфиг.
-- **Перед публикацией тега/в pub.dev спросите владельца** о готовности и
-  способе распространения (публичный git-тег vs `dart pub publish`). Молча не
-  публиковать; без авторизации pub.dev публикация недоступна — используйте
-  публичный git-тег и зафиксируйте решение в отчёте.
+- **Перед пушем релизного тега спросите владельца** о готовности: тег `vX.Y.Z`
+  запускает автопубликацию в pub.dev через `.github/workflows/publish.yml`
+  (OIDC, `environment: pub.dev`). Молча не публиковать; ручной
+  `dart pub publish` — только если автопубликация отключена/недоступна и
+  владелец явно решил.
 - Никаких `release: поднять версию` без явного решения владельца о semver
   (major/minor/patch) для релиза.
 - Работайте строго в порядке шагов, не пропускайте проверки.
@@ -45,10 +46,11 @@ permission:
 ## Терминология и контекст
 
 - CI — `.github/workflows/ci.yml` (format, `flutter analyze --fatal-infos`,
-  analyze example, `flutter test`, `dart pub publish --dry-run`).
-- Распространение сейчас: публичный git-репозиторий
-  `https://github.com/garryk3/flutter-uikit`, теги `vX.Y.Z`; pub.dev — только
-  по явному решению владельца.
+  analyze example, `flutter test` пакета и example, `dart pub publish --dry-run`).
+- Распространение: публичный git-репозиторий
+  `https://github.com/garryk3/flutter-uikit`, теги `vX.Y.Z`; пуш тега запускает
+  автопубликацию в pub.dev через `.github/workflows/publish.yml` (OIDC,
+  `environment: pub.dev`) — только по явному решению владельца до пуша тега.
 - `.agents/**`, `docs/**`, `AGENTS.md`, `opencode.json`, `skills-lock.json`
   исключены из pub-архива через `.pubignore`; проверьте, что
   `dart pub publish --dry-run` не включает процессные файлы.
@@ -123,10 +125,10 @@ permission:
   Строка `version` обязана содержать новую версию; subject тега —
   `release: поднять версию до vX.Y.Z` (тег на bump-коммите, не на
   предшествующем merge).
-- Публикация в pub.dev (`dart pub publish`) — только по явному запросу
-  владельца и при наличии авторизации; после публикации проверьте
-  `dart pub publish --dry-run` и статус пакета. Если публикация не запрошена —
-  достаточно публичного git-тега.
+- После пуша тега проверьте workflow `Publish to pub.dev` и наличие версии на
+  pub.dev (`https://pub.dev/packages/glfuikit`). Ручной `dart pub publish` —
+  только если автопубликация отключена/недоступна и владелец явно решил; после
+  публикации проверьте `dart pub publish --dry-run` и статус пакета.
 
 ### 6. Подтверждение
 - Проверьте `gh run list`/`gh release list` (если настроен release workflow):
@@ -153,7 +155,7 @@ permission:
 - [x] Ревью-гейты (task-reviewer/design-reviewer/plan-review)
 - [x] Слияние в main (CI зелёный)
 - [x] Тег vX.Y.Z запушен
-- [x] Публикация (git-тег / pub.dev)
+- [x] Публикация в pub.dev (workflow по тегу / ручной fallback)
 
 ## Результат
 - Версия: vX.Y.Z

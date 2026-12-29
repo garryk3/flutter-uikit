@@ -29,12 +29,12 @@ passes ready-to-render strings, values and callbacks.
 ## 2. Requirements and installation
 
 - Flutter stable, Dart `^3.14.0`.
-- `shadcn_flutter` `^0.0.55` is a peer dependency you add to your app (it hosts
-  `ShadcnApp`, `LucideIcons` and the underlying primitives).
+- Add `shadcn_flutter` `^0.0.55` to your app as well: it provides
+  `ShadcnApp`, `LucideIcons` and the underlying primitives you use directly.
 
 ```yaml
 dependencies:
-  glfuikit: ^0.2.0
+  glfuikit: ^0.2.1
   shadcn_flutter: ^0.0.55
 ```
 
@@ -117,9 +117,12 @@ final text = tokens.textTheme;     // AppTextTheme
 - `AppColorScheme` — semantic roles in familiar names (`primary`,
   `onSurface`, `surfaceContainerHighest`, `error`, `outline`, ...).
 - `AppSemanticColors` — money/status roles via `AppSemanticColors.of(context)`:
-  `income`, `expense`, `transfer`, `success`, `archived` and their containers;
-  helpers `resolveMoneyToneColor` / `resolveStatusToneColor`. Expenses use the
-  tertiary role, not `error`.
+  `income`, `expense`, `transfer`, `success`, `archived`; `income` and `expense`
+  also have `*Container`/`on*Container` roles, while `transfer`, `success` and
+  `archived` are flat pairs (`transfer`/`onTransfer`, `success`/`onSuccess`,
+  `archived`/`onArchived`). Helpers `resolveMoneyToneColor` /
+  `resolveStatusToneColor` resolve tone colors. Expenses use the tertiary role,
+  not `error`.
 - `AppSpacing` — 4/8/12/16/24/32/48 scale plus layout constants
   (`minTouchTarget = 48`, `controlHeight = 36`, `contentMaxWidth`, ...).
 - `AppRadii` and `AppShapes` — corner radii and `RoundedRectangleBorder`
@@ -177,8 +180,10 @@ subtree in `AppNavigationBackScope(onBack: ...)` and read it via
 ### 4.4 Localization
 
 - Strings the component renders by itself (back tooltip, dialog barrier
-  label, cancel/done, default color name, period labels) come from
-  `UIKitStrings.of(context)`. Defaults are Russian (`RuUIKitStrings`).
+  label, cancel/done, default color name, period labels, and the manual-rate
+  semantic label `manualRate`) come from `UIKitStrings.of(context)`. Defaults
+  are Russian (`RuUIKitStrings`). `AppExchangeRateText.manualLabel` can
+  override the manual-rate label for a single widget.
 - Override by registering a custom `UIKitStrings` subclass and a
   `LocalizationsDelegate<UIKitStrings>` in your app.
 - All business strings (`label`, `title`, `placeholder`, `semanticLabel`,
@@ -299,7 +304,8 @@ AppCategorySelect(
 
 Archived items remain visible as the current historical value but cannot be
 selected. `AppCurrencySelect` shows a `disabledReason` when locked;
-`AppAssetSelect` offers search and archived-item filtering.
+`AppAssetSelect` offers search and archived-item handling: archived options stay
+visible but disabled and show `archivedLabel`.
 
 ### 6.3 Loading → empty → data → error
 
@@ -328,7 +334,7 @@ switch (state) {
     );
   case Data(:final items):
     return AppListView(
-      children: [for (final item in items) ...],
+      children: [for (final item in items) AppText(item)],
     );
 }
 ```
@@ -386,8 +392,12 @@ primitives, inputs, lists, finance widgets and the universal navigation bar:
 ```sh
 cd example
 flutter pub get
-flutter run -d linux   # or any Flutter device
+flutter create --platforms=linux .   # add the platform runner if it is missing
+flutter run -d linux
 ```
+
+Replace `linux` with another platform (for example `android`, `ios`, `macos`,
+`windows`, `web`) if needed.
 
 `example/test/` contains a smoke test of the gallery app.
 

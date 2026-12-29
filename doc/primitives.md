@@ -559,7 +559,9 @@ class AppRefreshIndicator extends StatelessWidget {
 ```
 
 Switch/Checkbox/Radio label кликабелен как одна target ≥48dp, disabled сохраняет readable
-label. Radio group сообщает Semantics selected value и не требует цвета для выбора.
+label. Radio group сообщает Semantics выбранное состояние через `checked` +
+`inMutuallyExclusiveGroup` (плюс `enabled` для disabled) и не требует цвета для выбора;
+`MergeSemantics` объединяет label/subtitle с состоянием.
 Popup не содержит destructive default без AppConfirmDialog. Refresh доступен поверх
 lazy list и не используется как замена первичному skeleton.
 
@@ -569,6 +571,10 @@ lazy list и не используется как замена первично�
 Color? parseEntityHexColor(String? colorKey);
 Color resolveEntityColor(BuildContext context, String? colorKey);
 Color resolveCategoryColor(BuildContext context, String? colorKey);
+Color contrastOnEntityColor(Color background);
+Color resolveCategoryPaletteColor(
+  BuildContext context, String? colorKey, int index,
+);
 
 class AppColorPicker extends StatelessWidget {
   const AppColorPicker({
@@ -586,7 +592,12 @@ class AppColorPicker extends StatelessWidget {
 важен, пробелы по краям игнорируются) или legacy allowlist-ключ
 (`primary|secondary|tertiary|surfaceContainerHighest`). Неизвестный/пустой key —
 нейтральный `onSurfaceVariant`, не exception. `resolveCategoryColor` — алиас
-`resolveEntityColor` для категорий. `AppColorPicker` показывает текущий цвет
+`resolveEntityColor` для категорий. `contrastOnEntityColor` выбирает чёрный или
+белый контент поверх заливки по порогу luminance 0.179 (равный контраст чёрного и
+белого по WCAG). `resolveCategoryPaletteColor(context, colorKey, index)` возвращает
+цвет по явному `colorKey` (hex/legacy), а при его отсутствии — элемент
+`ChartSeriesColors.categoryPalette(context)` с циклическим индексом `index % length`.
+`AppColorPicker` показывает текущий цвет
 свотчем и hex (`colorToHex`), открывает `AppDialog` с shadcn `ColorPicker`
 (`showAlpha: false`, без history), подтверждение возвращает `#RRGGBB`; отмена
 не меняет значение. Новые hex в feature-коде не пишутся: цвет приходит из
@@ -613,5 +624,7 @@ class AppColorPicker extends StatelessWidget {
   доступный deleteTooltip проходит в Semantics.
 - `parseEntityHexColor`: `#RRGGBB` (любой регистр, trim), отклонение невалидных
   значений и legacy-ключей; `resolveEntityColor`: hex, allowlist, fallback
-  onSurfaceVariant; `AppColorPicker` показывает текущий hex, открывает палитру и
+  onSurfaceVariant; `resolveCategoryColor` — алиас; `contrastOnEntityColor`:
+  чёрный/белый по luminance; `resolveCategoryPaletteColor`: явный key или палитра
+  с `index % length`; `AppColorPicker` показывает текущий hex, открывает палитру и
   возвращает выбранный цвет.

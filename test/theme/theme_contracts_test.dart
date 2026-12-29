@@ -364,6 +364,7 @@ void main() {
       expect(strings.periodMonth, 'Месяц');
       expect(strings.periodYear, 'Год');
       expect(strings.periodAll, 'Всё время');
+      expect(strings.manualRate, 'Вручную');
       expect(delegate.shouldReload(delegate), isFalse);
     });
 

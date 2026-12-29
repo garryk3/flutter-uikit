@@ -227,7 +227,7 @@ class AppAssetSelect extends StatelessWidget {
   const AppAssetSelect({
     super.key, required this.label, required this.items,
     required this.onChanged, this.valueId, this.errorText,
-    this.enabled = true, this.searchable = true,
+    this.enabled = true, this.searchable = true, this.archivedLabel,
   });
   final String label;
   final List<AppAssetOption> items;
@@ -235,12 +235,17 @@ class AppAssetSelect extends StatelessWidget {
   final int? valueId;
   final String? errorText;
   final bool enabled, searchable;
+  final String? archivedLabel;
 }
 ```
 
 Options архивных объектов допустимы только для historical current value; onChanged для
-archived не вызывается. Длинный список searchable фильтрует по name/code без сети.
-`disabledReason` доступен Semantics и визуально под currency lock.
+archived не вызывается, а сами архивные опции остаются видимыми и disabled в попапе.
+`archivedLabel` — подпись для архивных опций в попапе (если `null`, показывается без
+подписи; закрытые акцентом подписи остаются на усмотрение вызывающего кода).
+Длинный список searchable фильтрует по name/code без сети.
+`disabledReason` доступен Semantics и визуально под currency lock ровно одной
+семантической подписью (без дублирования текста).
 
 ## 4. Segments и filters
 

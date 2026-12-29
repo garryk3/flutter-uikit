@@ -14,12 +14,17 @@ opencode.
 - Пакет не собирает Android/iOS-приложение и не имеет integration/e2e-тестов;
   `example/` — gallery-приложение, проверяется `flutter analyze` и smoke-тестом
   (`example/test/`) и при желании запускается как обычное Flutter-приложение
-  (`cd example && flutter run -d linux`).
+  (`cd example && flutter create --platforms=linux . && flutter run -d linux`).
 - Публикация:
+  - Релизный тег `vX.Y.Z`, запушенный в
+    `https://github.com/garryk3/flutter-uikit`, запускает
+    `.github/workflows/publish.yml` (OIDC, `environment: pub.dev`) и
+    автоматически публикует версию в pub.dev; решение владельца требуется
+    **до пуша тега**.
   - `dart pub publish --dry-run` — обязательная проверка (0 warnings; hint про
     null-safety допустим).
-  - `dart pub publish` — только по явному решению владельца и при наличии
-    авторизации pub.dev; без неё распространение через публичный git-тег.
+  - Ручной `dart pub publish` — только если автопубликация отключена/недоступна
+    и владелец явно решил (нужна авторизация pub.dev).
   - `.pubignore` исключает из архива `.agents/`, `.opencode/`, `docs/`,
     `AGENTS.md`, `opencode.json`, `skills-lock.json`.
 - `pubspec.lock`/`example/pubspec.lock` — локальные артефакты (gitignored).
@@ -83,7 +88,8 @@ ln -sf ../../.agents/agents/release-manager.md .opencode/agents/release-manager.
   `PASS` / `WARNINGS` / `BLOCKING`. Запускается перед релизом.
 - **`release-manager`** — публикация релиза: проверки, гейты ревью, merge
   `release/<version>` → `main`, версия в `pubspec.yaml`/`CHANGELOG.md`, тег
-  `vX.Y.Z`, проверка tags, публикация в pub.dev только по решению владельца.
+  `vX.Y.Z`, проверка tags; пуш тега запускает автопубликацию в pub.dev
+  (решение владельца — до пуша тега).
 
 ### Как запускать
 
@@ -104,9 +110,10 @@ ln -sf ../../.agents/agents/release-manager.md .opencode/agents/release-manager.
 
 - Версия — semver в `pubspec.yaml` + `CHANGELOG.md`; тег `vX.Y.Z` — на
   bump-коммите в `main` (`release: поднять версию до vX.Y.Z`), запушен **до**
-  публикации. Проверка перед пушем:
-  `git show vX.Y.Z:pubspec.yaml | grep 'version:'`.
+  публикации. Пуш тега запускает workflow `Publish to pub.dev`. Проверка перед
+  пушем: `git show vX.Y.Z:pubspec.yaml | grep 'version:'`.
 - Уровень подъёма (major/minor/patch) определяет владелец при создании
   `release/<version>`; `release-manager` фиксирует решение в отчёте.
-- Публикация в pub.dev — только по явному решению владельца; после неё
-  проверьте `dart pub publish --dry-run` на чистом дереве и статус CI.
+- Публикация в pub.dev — только по явному решению владельца **до пуша тега**;
+  после пуша проверьте workflow `Publish to pub.dev`, `dart pub publish --dry-run`
+  на чистом дереве, статус CI и наличие версии на pub.dev.

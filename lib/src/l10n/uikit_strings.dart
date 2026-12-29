@@ -21,6 +21,9 @@ abstract class UIKitStrings {
   String get periodYear;
   String get periodAll;
 
+  /// Подпись ручного курса для семантики `AppExchangeRateText`.
+  String get manualRate => 'Вручную';
+
   /// Строки из дерева локализации; вне делегата — [RuUIKitStrings].
   static UIKitStrings of(BuildContext context) =>
       Localizations.of<UIKitStrings>(context, UIKitStrings) ??
@@ -52,6 +55,8 @@ final class RuUIKitStrings extends UIKitStrings {
   String get periodYear => 'Год';
   @override
   String get periodAll => 'Всё время';
+  @override
+  String get manualRate => 'Вручную';
 }
 
 class _UIKitStringsDelegate extends LocalizationsDelegate<UIKitStrings> {

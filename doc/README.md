@@ -82,7 +82,7 @@ API и дизайн-правила для разработчиков пакет�
 | `AppTextField`, `AppSearchField`, `AppAmountField`, `AppDatePickerField` | Поля ввода и даты |
 | `AppSelect`, `AppMultiSelect`, `AppSelectField` | Универсальные селекты и мультиселекты |
 | `AppCurrencySelect`, `AppCategorySelect`, `AppAssetSelect` | Финансовые presentation-селекты |
-| `AppColorPicker`, `resolveEntityColor`, `parseEntityHexColor` | Выбор цвета сущностей |
+| `AppColorPicker`, `parseEntityHexColor`, `resolveEntityColor`, `resolveCategoryColor`, `contrastOnEntityColor`, `resolveCategoryPaletteColor` | Выбор цвета сущностей и производные цвета |
 | `AppFilterChip`, `AppFilterBar`, `AppFilterField` | Фильтры |
 | `AppMoneyText`, `AppMoneyDelta`, `AppExchangeRateText`, `AppAmountBlur`, `AppMoneyVisibility` | Денежные presentation-виджеты |
 | `AppMetric`, `AppSummaryCard`, `AppCashflowSummary` | Метрики и сводки |

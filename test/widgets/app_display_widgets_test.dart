@@ -144,21 +144,44 @@ void main() {
       handle.dispose();
     });
 
-    testWidgets('manual=true добавляет иконку карандаша', (tester) async {
-      await tester.pumpWidget(
-        testApp(
-          const AppExchangeRateText(
-            formattedRate: '12,50 ₽',
-            sourceLabel: 'Вручную',
-            dateText: '15.11.2026',
-            manual: true,
+    testWidgets(
+      'manual=true добавляет иконку и пометку «Вручную» в Semantics',
+      (tester) async {
+        await tester.pumpWidget(
+          testApp(
+            const AppExchangeRateText(
+              formattedRate: '12,50 ₽',
+              sourceLabel: 'ЦБ РФ',
+              dateText: '15.11.2026',
+              manual: true,
+            ),
           ),
-        ),
-      );
+        );
 
-      expect(find.byIcon(shadcn.LucideIcons.pencil), findsOneWidget);
-      expect(find.textContaining('Вручную'), findsOneWidget);
-    });
+        expect(find.byIcon(shadcn.LucideIcons.pencil), findsOneWidget);
+        expect(find.textContaining('ЦБ РФ'), findsOneWidget);
+        expect(
+          find.bySemanticsLabel('12,50 ₽, ЦБ РФ, 15.11.2026, Вручную'),
+          findsOneWidget,
+        );
+
+        await tester.pumpWidget(
+          testApp(
+            const AppExchangeRateText(
+              formattedRate: '12,50 ₽',
+              sourceLabel: 'ЦБ РФ',
+              dateText: '15.11.2026',
+              manual: true,
+              manualLabel: 'Ручной курс',
+            ),
+          ),
+        );
+        expect(
+          find.bySemanticsLabel('12,50 ₽, ЦБ РФ, 15.11.2026, Ручной курс'),
+          findsOneWidget,
+        );
+      },
+    );
 
     testWidgets('320dp/1.3: длинные строки без overflow', (tester) async {
       setTestSurface(tester, const Size(320, 640));

@@ -25,7 +25,7 @@ accessibility built into the components.
 
 ```yaml
 dependencies:
-  glfuikit: ^0.2.0
+  glfuikit: ^0.2.1
   shadcn_flutter: ^0.0.55
 ```
 
@@ -104,7 +104,7 @@ final text = tokens.textTheme;     // AppTextTheme
 - `AppSemanticColors.of(context)` — `income` / `expense` / `transfer` /
   `success` / `archived` roles plus `resolveMoneyToneColor` and
   `resolveStatusToneColor`. Expenses use the tertiary role, never `error`.
-- `AppSpacing` (`minTouchTarget = 48`, `controlHeight = 36`, 4/8/12/16/24
+- `AppSpacing` (`minTouchTarget = 48`, `controlHeight = 36`, 4/8/12/16/24/32/48
   scale), `AppRadii` / `AppShapes`, `ChartSeriesColors`.
 
 Both light and dark themes are supported. Components read theme values from
@@ -177,8 +177,12 @@ primitives, inputs, lists, finance widgets and `AppNavigationBar`:
 ```sh
 cd example
 flutter pub get
-flutter run -d linux   # or another Flutter device
+flutter create --platforms=linux .   # add the platform runner if it is missing
+flutter run -d linux
 ```
+
+Replace `linux` with another platform (for example `android`, `ios`, `macos`,
+`windows`, `web`) if needed.
 
 `example/test/` contains a smoke test of the gallery.
 

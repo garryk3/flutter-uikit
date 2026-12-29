@@ -2,13 +2,15 @@
 // glfuikit: единственное место, где разрешены сырые виджеты дизайн-системы
 // (см. doc/README.md).
 import 'package:shadcn_flutter/shadcn_flutter.dart';
+import 'package:glfuikit/src/l10n/uikit_strings.dart';
 import 'package:glfuikit/src/theme/app_theme.dart';
 import 'package:glfuikit/src/theme/app_spacing.dart';
 import 'package:glfuikit/src/widgets/app_text.dart';
 
-/// Строка курса: значение, источник и дата; ручной курс помечается
-/// иконкой/подписью [manual]. Недоступный курс отображает View текстом
-/// «Курс недоступен», не нулём (finance.md §4).
+/// Строка курса: значение, источник и дата. Ручной курс ([manual]) помечается
+/// иконкой карандаша, а в Semantics — подписью [manualLabel] (по умолчанию
+/// `UIKitStrings.manualRate`, русское «Вручную»). Недоступный курс View
+/// отображает текстом «Курс недоступен», не нулём (finance.md §4).
 ///
 /// Экраны: TransactionDetails, CashflowDetails (курс операции),
 /// ValuationForm (ручной курс), CurrencyForm, курсовая секция Настроек.
@@ -19,17 +21,30 @@ class AppExchangeRateText extends StatelessWidget {
     required this.sourceLabel,
     required this.dateText,
     this.manual = false,
+    this.manualLabel,
   });
 
   final String formattedRate, sourceLabel, dateText;
   final bool manual;
 
+  /// Семантическая пометка ручного курса; null — `UIKitStrings.manualRate`.
+  final String? manualLabel;
+
   @override
   Widget build(BuildContext context) {
     final textTheme = AppTheme.of(context).textTheme;
     final scheme = AppTheme.of(context).colorScheme;
+    final String? manualText = manual
+        ? (manualLabel ?? UIKitStrings.of(context).manualRate)
+        : null;
+    final String semanticsLabel = <String>[
+      formattedRate,
+      sourceLabel,
+      dateText,
+      if (manualText != null) manualText,
+    ].join(', ');
     return Semantics(
-      label: '$formattedRate, $sourceLabel, $dateText',
+      label: semanticsLabel,
       child: ExcludeSemantics(
         child: Row(
           mainAxisSize: MainAxisSize.min,
