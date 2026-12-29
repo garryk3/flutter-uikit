@@ -13,7 +13,7 @@
 - `lib/src/theme/` — токены и темы (`AppShadcnTheme`, `AppTheme`, `AppColorScheme`, `AppSemanticColors`, spacing/shapes/text/chart tokens).
 - `lib/src/widgets/` — компоненты с префиксом `App*`; `lib/src/l10n/` — `UIKitStrings` (русские дефолты + delegate).
 - `doc/` — контракты компонентов и правила дизайн-системы; `example/` — gallery-приложение с кастомным seed и `AppNavigationBar`.
-- `.agents/`: `rules/FLUTTER.md` (стиль/state/API), `skills/` (скиллы, в т.ч. `impeccable` для design-reviewer), `agents/` (субагенты).
+- `.agents/`: `rules/FLUTTER.md` (стиль/state/API), `skills/` (скиллы, в т.ч. `impeccable` для design-reviewer и проектные `glfuikit-component`, `glfuikit-dartdoc`), `agents/` (субагенты).
 - `.agents/rules/FLUTTER.md` соблюдать: виджеты immutable/const, тема только через токены, `ValueNotifier`/`ChangeNotifier`/`StatefulWidget`, **без Riverpod/Bloc/GetX**, публичные API документированы, без зависимостей от FinanseApp.
 
 ## Commands (CI in `.github/workflows/ci.yml` is the source of truth)
