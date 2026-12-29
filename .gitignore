@@ -11,6 +11,9 @@ build/
 .vscode/
 .DS_Store
 
+# Local agent tooling (opencode agents are symlinks to .agents/agents)
+.opencode/
+
 # Example app generated
 example/.dart_tool/
 example/build/
