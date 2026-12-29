@@ -1,7 +1,7 @@
 // ignore_for_file: type=lint
 // Зона дизайн-токенов: M3-формы поверхностей (см. doc/primitives.md).
 import 'package:flutter/widgets.dart';
-import 'package:flutter_uikit/src/theme/app_spacing.dart';
+import 'package:glfuikit/src/theme/app_spacing.dart';
 
 /// M3-формы поверхностей приложения: карточки 16, инпуты 12, sheets 24 сверху.
 ///

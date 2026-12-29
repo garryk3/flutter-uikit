@@ -1,13 +1,13 @@
 // ignore_for_file: type=lint
-// flutter_uikit: единственное место, где разрешены сырые виджеты дизайн-системы
+// glfuikit: единственное место, где разрешены сырые виджеты дизайн-системы
 // (см. doc/README.md).
 import 'package:shadcn_flutter/shadcn_flutter.dart';
-import 'package:flutter_uikit/src/theme/app_theme.dart';
-import 'package:flutter_uikit/src/theme/app_semantic_colors.dart';
-import 'package:flutter_uikit/src/theme/app_spacing.dart';
-import 'package:flutter_uikit/src/widgets/app_ink_well.dart';
-import 'package:flutter_uikit/src/widgets/app_money_text.dart';
-import 'package:flutter_uikit/src/widgets/app_text.dart';
+import 'package:glfuikit/src/theme/app_theme.dart';
+import 'package:glfuikit/src/theme/app_semantic_colors.dart';
+import 'package:glfuikit/src/theme/app_spacing.dart';
+import 'package:glfuikit/src/widgets/app_ink_well.dart';
+import 'package:glfuikit/src/widgets/app_money_text.dart';
+import 'package:glfuikit/src/widgets/app_text.dart';
 
 /// Tile операции (доход/расход/пополнение/снятие/перевод): typeLabel + icon
 /// обязательны и попадают в Semantics вместе со знаком суммы — смысл не

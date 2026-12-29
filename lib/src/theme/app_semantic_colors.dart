@@ -1,8 +1,8 @@
 // ignore_for_file: type=lint
 // Зона дизайн-токенов: семантические цветовые роли приложения (см. doc/foundations.md).
 import 'package:flutter/widgets.dart';
-import 'package:flutter_uikit/src/theme/app_color_scheme.dart';
-import 'package:flutter_uikit/src/theme/app_theme.dart';
+import 'package:glfuikit/src/theme/app_color_scheme.dart';
+import 'package:glfuikit/src/theme/app_theme.dart';
 
 /// Тон денежного значения. Расход всегда [expense] (tertiary), не error.
 enum AppMoneyTone { neutral, income, expense, transfer }
@@ -153,7 +153,7 @@ final class AppSemanticColors {
   }
 }
 
-/// Разрешение денежного тона в цвет контента с fallback на [ColorScheme.onSurface].
+/// Разрешение денежного тона в цвет контента с fallback на `colorScheme.onSurface`.
 ///
 /// Экраны: Dashboard, Операции, Активы (детали), Аналитика — все суммы приложения.
 Color resolveMoneyToneColor(BuildContext context, AppMoneyTone tone) {

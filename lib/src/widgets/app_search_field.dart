@@ -1,13 +1,13 @@
 // ignore_for_file: type=lint
-// flutter_uikit: единственное место, где разрешены сырые виджеты дизайн-системы
+// glfuikit: единственное место, где разрешены сырые виджеты дизайн-системы
 // (см. doc/README.md).
 import 'package:flutter/services.dart';
 import 'package:shadcn_flutter/shadcn_flutter.dart';
-import 'package:flutter_uikit/src/theme/app_shadcn_theme.dart';
-import 'package:flutter_uikit/src/theme/app_spacing.dart';
-import 'package:flutter_uikit/src/theme/app_theme.dart';
-import 'package:flutter_uikit/src/widgets/app_text.dart';
-import 'package:flutter_uikit/src/widgets/app_tooltip.dart';
+import 'package:glfuikit/src/theme/app_shadcn_theme.dart';
+import 'package:glfuikit/src/theme/app_spacing.dart';
+import 'package:glfuikit/src/theme/app_theme.dart';
+import 'package:glfuikit/src/widgets/app_text.dart';
+import 'package:glfuikit/src/widgets/app_tooltip.dart';
 
 /// Поле поиска с иконкой поиска и кнопкой очистки (высота 32dp, ширина
 /// кнопки очистки ≥48dp, этап 23.5).

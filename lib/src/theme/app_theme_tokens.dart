@@ -2,9 +2,9 @@
 // Зона дизайн-токенов: единая точка чтения темы (см. doc/README.md, K2).
 import 'package:flutter/widgets.dart';
 import 'package:shadcn_flutter/shadcn_flutter.dart' as shadcn;
-import 'package:flutter_uikit/src/theme/app_color_scheme.dart';
-import 'package:flutter_uikit/src/theme/app_shadcn_theme.dart';
-import 'package:flutter_uikit/src/theme/app_text_theme.dart';
+import 'package:glfuikit/src/theme/app_color_scheme.dart';
+import 'package:glfuikit/src/theme/app_shadcn_theme.dart';
+import 'package:glfuikit/src/theme/app_text_theme.dart';
 
 /// Тема приложения для uikit/feature-кода: цветовые роли и текстовые роли.
 ///

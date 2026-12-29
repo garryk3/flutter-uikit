@@ -5,11 +5,11 @@ Flutter-пакет дизайн-системы). Это контекст пак�
 
 ## Что это
 
-- `flutter_uikit` 0.1.x — переиспользуемый Flutter-пакет дизайн-системы,
+- `glfuikit` 0.2.x — переиспользуемый Flutter-пакет дизайн-системы,
   извлечённый из FinanseApp: тема на `shadcn_flutter` (Zinc-пресеты + seed),
   примитивы, inputs/selects, overlays, feedback, charts, finance-виджеты.
-- Публичный вход: **`package:flutter_uikit/flutter_uikit.dart`** (barrel
-  `lib/flutter_uikit.dart`). Внутреннее — `lib/src/**`.
+- Публичный вход: **`package:glfuikit/glfuikit.dart`** (barrel
+  `lib/glfuikit.dart`). Внутреннее — `lib/src/**`.
 - Пакет ничего не знает о FinanseApp: никаких его доменных моделей, роутов,
   БД, DI, `app_ru.arb`/`AppLocalizations`. Потребитель приносит свой seed,
   строки и данные.
@@ -19,7 +19,7 @@ Flutter-пакет дизайн-системы). Это контекст пак�
 
 ## Раскладка
 
-- `lib/flutter_uikit.dart` — экспорт публичного API.
+- `lib/glfuikit.dart` — экспорт публичного API.
 - `lib/src/theme/` — `AppTheme`, `AppShadcnTheme`, `AppColorScheme`,
   `AppSemanticColors`, `AppSpacing`, `AppShapes`, `AppTextTheme`,
   `ChartSeriesColors`; тема читается через `AppTheme.of(context)`.

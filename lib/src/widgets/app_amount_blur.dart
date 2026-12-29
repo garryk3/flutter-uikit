@@ -1,11 +1,11 @@
 // ignore_for_file: type=lint
-// flutter_uikit: единственное место, где разрешены сырые виджеты дизайн-системы
+// glfuikit: единственное место, где разрешены сырые виджеты дизайн-системы
 // (см. doc/README.md).
 import 'dart:ui' as ui;
 
 import 'package:shadcn_flutter/shadcn_flutter.dart';
-import 'package:flutter_uikit/src/widgets/app_money_visibility.dart';
-import 'package:flutter_uikit/src/widgets/app_text.dart';
+import 'package:glfuikit/src/widgets/app_money_visibility.dart';
+import 'package:glfuikit/src/widgets/app_text.dart';
 
 /// Как прячется значение при скрытых суммах (22.25).
 enum AppAmountMask {

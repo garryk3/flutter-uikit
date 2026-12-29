@@ -1,7 +1,7 @@
 // ignore_for_file: type=lint
 // Зона дизайн-токенов: seed-цвет и прямые Color(...) разрешены только здесь.
 import 'package:flutter/widgets.dart';
-import 'package:flutter_uikit/src/theme/app_theme_tokens.dart';
+import 'package:glfuikit/src/theme/app_theme_tokens.dart';
 
 /// Токены темы и точка чтения темы для компонентов.
 abstract final class AppTheme {

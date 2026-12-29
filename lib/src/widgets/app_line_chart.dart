@@ -1,13 +1,13 @@
 // ignore_for_file: type=lint
-// flutter_uikit: единственное место, где разрешены сырые виджеты дизайн-системы
+// glfuikit: единственное место, где разрешены сырые виджеты дизайн-системы
 // (см. doc/README.md).
 import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
 import 'package:shadcn_flutter/shadcn_flutter.dart';
-import 'package:flutter_uikit/src/theme/app_theme.dart';
-import 'package:flutter_uikit/src/theme/chart_series_colors.dart';
-import 'package:flutter_uikit/src/widgets/app_chart_data.dart';
+import 'package:glfuikit/src/theme/app_theme.dart';
+import 'package:glfuikit/src/theme/chart_series_colors.dart';
+import 'package:glfuikit/src/widgets/app_chart_data.dart';
 
 /// Линейный график (net worth, история стоимости). Равномерная сетка по
 /// индексам точек; подписи оси — [AppChartPoint.label] с прореживанием по

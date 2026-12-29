@@ -1,8 +1,15 @@
-name: flutter_uikit
+name: glfuikit
 description: Reusable Flutter design system with theming, primitives, inputs, charts and finance widgets.
-version: 0.1.0
+version: 0.2.0
 repository: https://github.com/garryk3/flutter-uikit
 homepage: https://github.com/garryk3/flutter-uikit
+issue_tracker: https://github.com/garryk3/flutter-uikit/issues
+topics:
+  - flutter
+  - design-system
+  - widgets
+  - theming
+  - charts
 
 environment:
   sdk: ^3.14.0

@@ -1,4 +1,4 @@
-# AI Rules for Flutter — flutter_uikit
+# AI Rules for Flutter — glfuikit
 
 You are an expert Flutter and Dart developer building a reusable, publishable
 widget package. The package targets Flutter stable, depends on
@@ -16,7 +16,7 @@ dictionaries).
 * **Tests:** `flutter test` is a merge gate; every public widget/theme behavior change needs a widget/unit test.
 
 ## Package API
-* **Public surface:** Everything consumers may use is exported from `lib/flutter_uikit.dart`. Keep `lib/src/**` private by convention.
+* **Public surface:** Everything consumers may use is exported from `lib/glfuikit.dart`. Keep `lib/src/**` private by convention.
 * **Naming:** Public UI classes keep the `App*` prefix (`AppButton`, `AppText`, `AppCard`, …). `PascalCase` classes, `camelCase` members, `snake_case` files.
 * **Documentation:** Public APIs have `///` doc comments. Start with a single-sentence summary. Document non-obvious parameters, constraints and defaults.
 * **Compatibility:** Treat public API changes as semver changes. Document breaking changes in `CHANGELOG.md` and update `doc/` contracts and `example/`.

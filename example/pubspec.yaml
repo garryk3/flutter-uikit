@@ -1,5 +1,5 @@
-name: flutter_uikit_example
-description: Gallery app demonstrating the flutter_uikit design system.
+name: glfuikit_example
+description: Gallery app demonstrating the glfuikit design system.
 publish_to: none
 version: 0.1.0
 
@@ -9,7 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_uikit:
+  glfuikit:
     path: ..
   shadcn_flutter: ^0.0.55
 

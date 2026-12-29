@@ -1,14 +1,14 @@
 // ignore_for_file: type=lint
-// flutter_uikit: единственное место, где разрешены сырые виджеты дизайн-системы
+// glfuikit: единственное место, где разрешены сырые виджеты дизайн-системы
 // (см. doc/README.md).
 import 'dart:math' as math;
 
 import 'package:shadcn_flutter/shadcn_flutter.dart';
-import 'package:flutter_uikit/src/l10n/uikit_strings.dart';
-import 'package:flutter_uikit/src/theme/app_shadcn_theme.dart';
-import 'package:flutter_uikit/src/theme/app_spacing.dart';
-import 'package:flutter_uikit/src/widgets/app_icon_button.dart';
-import 'package:flutter_uikit/src/widgets/app_scaffold.dart';
+import 'package:glfuikit/src/l10n/uikit_strings.dart';
+import 'package:glfuikit/src/theme/app_shadcn_theme.dart';
+import 'package:glfuikit/src/theme/app_spacing.dart';
+import 'package:glfuikit/src/widgets/app_icon_button.dart';
+import 'package:glfuikit/src/widgets/app_scaffold.dart';
 
 /// Пункт popup-меню со значением, подписью и опциональной иконкой.
 class AppPopupMenuItem<T> {

@@ -1,9 +1,9 @@
-import 'package:flutter_uikit/src/theme/app_spacing.dart';
-import 'package:flutter_uikit/src/theme/app_theme.dart';
-import 'package:flutter_uikit/src/widgets/app_icon.dart';
-import 'package:flutter_uikit/src/widgets/app_scaffold.dart';
-import 'package:flutter_uikit/src/widgets/app_tap_region.dart';
-import 'package:flutter_uikit/src/widgets/app_text.dart';
+import 'package:glfuikit/src/theme/app_spacing.dart';
+import 'package:glfuikit/src/theme/app_theme.dart';
+import 'package:glfuikit/src/widgets/app_icon.dart';
+import 'package:glfuikit/src/widgets/app_scaffold.dart';
+import 'package:glfuikit/src/widgets/app_tap_region.dart';
+import 'package:glfuikit/src/widgets/app_text.dart';
 import 'package:shadcn_flutter/shadcn_flutter.dart';
 
 /// Показывает тост как дополнительное подтверждение действия — не

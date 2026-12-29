@@ -1,12 +1,12 @@
 // ignore_for_file: type=lint
-// flutter_uikit: единственное место, где разрешены сырые виджеты каркаса
+// glfuikit: единственное место, где разрешены сырые виджеты каркаса
 // (см. doc/README.md).
-import 'package:flutter_uikit/src/theme/app_shadcn_theme.dart';
-import 'package:flutter_uikit/src/theme/app_spacing.dart';
-import 'package:flutter_uikit/src/theme/app_theme.dart';
-import 'package:flutter_uikit/src/widgets/app_navigation_bar.dart';
-import 'package:flutter_uikit/src/widgets/app_breadcrumbs.dart';
-import 'package:flutter_uikit/src/widgets/app_top_app_bar.dart';
+import 'package:glfuikit/src/theme/app_shadcn_theme.dart';
+import 'package:glfuikit/src/theme/app_spacing.dart';
+import 'package:glfuikit/src/theme/app_theme.dart';
+import 'package:glfuikit/src/widgets/app_navigation_bar.dart';
+import 'package:glfuikit/src/widgets/app_breadcrumbs.dart';
+import 'package:glfuikit/src/widgets/app_top_app_bar.dart';
 import 'package:shadcn_flutter/shadcn_flutter.dart';
 
 /// Базовый каркас экрана: shadcn `Scaffold` + `SafeArea`.

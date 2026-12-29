@@ -1,7 +1,7 @@
 // ignore_for_file: type=lint
-// flutter_uikit: единственное место, где разрешены сырые виджеты дизайн-системы
+// glfuikit: единственное место, где разрешены сырые виджеты дизайн-системы
 // (см. doc/README.md).
-import 'package:flutter_uikit/src/theme/app_theme.dart';
+import 'package:glfuikit/src/theme/app_theme.dart';
 import 'package:flutter/widgets.dart';
 
 /// Общий контроллер scroll-hide/reveal для [AppScrollAwareSection]: копит

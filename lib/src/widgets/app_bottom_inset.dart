@@ -2,8 +2,8 @@
 // uikit: единый нижний отступ контента над плавающим баром навигации.
 import 'dart:math' as math;
 
-import 'package:flutter_uikit/src/theme/app_spacing.dart';
-import 'package:flutter_uikit/src/widgets/app_scaffold.dart';
+import 'package:glfuikit/src/theme/app_spacing.dart';
+import 'package:glfuikit/src/widgets/app_scaffold.dart';
 import 'package:flutter/widgets.dart';
 
 /// Единый нижний отступ контента над плавающим баром навигации (25.5).

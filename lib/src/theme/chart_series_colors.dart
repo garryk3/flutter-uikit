@@ -1,8 +1,8 @@
 // ignore_for_file: type=lint
 // Зона дизайн-токенов: chart tokens (см. doc/charts.md, doc/charts.md).
 import 'package:flutter/widgets.dart';
-import 'package:flutter_uikit/src/theme/app_semantic_colors.dart';
-import 'package:flutter_uikit/src/theme/app_theme.dart';
+import 'package:glfuikit/src/theme/app_semantic_colors.dart';
+import 'package:glfuikit/src/theme/app_theme.dart';
 
 /// Ключи цветовых серий графиков.
 enum AppChartSeriesKey { netWorth, income, expense, assets, goals }

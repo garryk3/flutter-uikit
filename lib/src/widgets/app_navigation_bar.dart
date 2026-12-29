@@ -1,14 +1,14 @@
 // ignore_for_file: type=lint
-// flutter_uikit: единственное место, где разрешены сырые виджеты дизайн-системы
+// glfuikit: единственное место, где разрешены сырые виджеты дизайн-системы
 // (см. doc/README.md).
 import 'dart:ui' as ui;
 
-import 'package:flutter_uikit/src/theme/app_color_scheme.dart';
-import 'package:flutter_uikit/src/theme/app_shadcn_theme.dart';
-import 'package:flutter_uikit/src/theme/app_spacing.dart';
-import 'package:flutter_uikit/src/theme/app_theme.dart';
-import 'package:flutter_uikit/src/widgets/app_icon.dart';
-import 'package:flutter_uikit/src/widgets/app_tooltip.dart';
+import 'package:glfuikit/src/theme/app_color_scheme.dart';
+import 'package:glfuikit/src/theme/app_shadcn_theme.dart';
+import 'package:glfuikit/src/theme/app_spacing.dart';
+import 'package:glfuikit/src/theme/app_theme.dart';
+import 'package:glfuikit/src/widgets/app_icon.dart';
+import 'package:glfuikit/src/widgets/app_tooltip.dart';
 import 'package:shadcn_flutter/shadcn_flutter.dart';
 
 /// Destination навигации (label + icon, опционально selectedIcon).
@@ -33,7 +33,7 @@ class AppNavigationDestination {
 /// (primary), а не заливкой контейнера.
 ///
 /// Компонент универсален: принимает любые [destinations] с [IconData] и
-/// [selectedIcon], выбранный индекс [selectedIndex] и callback
+/// [AppNavigationDestination.selectedIcon], выбранный индекс [selectedIndex] и callback
 /// [onDestinationSelected]. Маршруты и иконки разделов задаёт потребитель.
 class AppNavigationBar extends StatelessWidget {
   const AppNavigationBar({

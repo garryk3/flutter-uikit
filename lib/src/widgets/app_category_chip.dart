@@ -1,9 +1,9 @@
 // ignore_for_file: type=lint
-// flutter_uikit: единственное место, где разрешены сырые виджеты дизайн-системы
+// glfuikit: единственное место, где разрешены сырые виджеты дизайн-системы
 // (см. doc/README.md).
 import 'package:shadcn_flutter/shadcn_flutter.dart';
-import 'package:flutter_uikit/src/widgets/app_category_select.dart';
-import 'package:flutter_uikit/src/widgets/app_chip.dart';
+import 'package:glfuikit/src/widgets/app_category_select.dart';
+import 'package:glfuikit/src/widgets/app_chip.dart';
 
 /// Chip категории с иконкой и allowlisted colorKey (иначе neutral fallback).
 /// Архивная категория показывает [archivedLabel] визуально и в Semantics.

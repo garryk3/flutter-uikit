@@ -1,8 +1,8 @@
-# flutter_uikit
+# glfuikit
 
-Reusable Flutter design system extracted from FinanseApp: theming on
-`shadcn_flutter`, primitives, inputs/selects, feedback, charts and finance
-presentation widgets. Components keep the `App*` prefix.
+Reusable Flutter design system built on `shadcn_flutter`: theming,
+primitives, inputs/selects, feedback, charts and finance presentation widgets.
+Components keep the `App*` prefix.
 
 ## Features
 
@@ -16,7 +16,7 @@ presentation widgets. Components keep the `App*` prefix.
 - Most visible labels are explicit parameters; strings the components render
   themselves come from `UIKitStrings` (Russian defaults, overridable via a
   `LocalizationsDelegate<UIKitStrings>`).
-- No dependency on FinanseApp domain models or localization dictionaries.
+- No app-specific domain models or localization dictionaries.
 
 ## Getting started
 
@@ -24,8 +24,7 @@ Add the package to your app:
 
 ```yaml
 dependencies:
-  flutter_uikit:
-    path: ../flutter-uikit # or a git/pub dependency
+  glfuikit: ^0.2.0
   shadcn_flutter: ^0.0.55
 ```
 
@@ -34,7 +33,7 @@ Wrap your app with `ShadcnApp`, apply the theme and register
 
 ```dart
 import 'package:flutter/widgets.dart';
-import 'package:flutter_uikit/flutter_uikit.dart';
+import 'package:glfuikit/glfuikit.dart';
 import 'package:shadcn_flutter/shadcn_flutter.dart';
 
 const seedColor = Color(0xFF2563EB);
@@ -49,8 +48,6 @@ ShadcnApp buildApp(BuildContext context) => ShadcnApp(
   home: const HomeScreen(),
 );
 ```
-
-(Replace `ShadcnApp` with `ShadcnApp` in the snippet above.)
 
 Then build screens from the `App*` components:
 

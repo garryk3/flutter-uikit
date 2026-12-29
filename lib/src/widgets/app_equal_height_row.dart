@@ -1,5 +1,5 @@
 // ignore_for_file: type=lint
-// flutter_uikit: единственное место, где разрешены сырые виджеты дизайн-системы
+// glfuikit: единственное место, где разрешены сырые виджеты дизайн-системы
 // (см. doc/README.md).
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';

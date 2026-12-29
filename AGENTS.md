@@ -1,4 +1,4 @@
-# AGENTS.md — ядро правил flutter_uikit
+# AGENTS.md — ядро правил glfuikit
 
 Краткие правила, нужные каждой сессии в репозитории пакета. Детали по ссылкам:
 - `docs/AGENTS_DETAILS.md` — окружение, публикация, запуск субагентов, симлинки opencode.
@@ -9,7 +9,7 @@
 ## Repo layout
 
 - **Git root = Flutter package root** (`pubspec.yaml`, `lib/`, `test/`, `example/`, `doc/`). Все `flutter`/`dart` команды — из корня; для example — из `example/`.
-- `lib/flutter_uikit.dart` — единственный публичный вход (`package:flutter_uikit/flutter_uikit.dart`).
+- `lib/glfuikit.dart` — единственный публичный вход (`package:glfuikit/glfuikit.dart`).
 - `lib/src/theme/` — токены и темы (`AppShadcnTheme`, `AppTheme`, `AppColorScheme`, `AppSemanticColors`, spacing/shapes/text/chart tokens).
 - `lib/src/widgets/` — компоненты с префиксом `App*`; `lib/src/l10n/` — `UIKitStrings` (русские дефолты + delegate).
 - `doc/` — контракты компонентов и правила дизайн-системы; `example/` — gallery-приложение с кастомным seed и `AppNavigationBar`.

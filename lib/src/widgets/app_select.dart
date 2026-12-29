@@ -1,17 +1,17 @@
 // ignore_for_file: type=lint
-// flutter_uikit: единственное место, где разрешены сырые виджеты дизайн-системы
+// glfuikit: единственное место, где разрешены сырые виджеты дизайн-системы
 // (см. doc/README.md).
 import 'package:shadcn_flutter/shadcn_flutter.dart';
-import 'package:flutter_uikit/src/theme/app_shadcn_theme.dart';
-import 'package:flutter_uikit/src/theme/app_spacing.dart';
-import 'package:flutter_uikit/src/theme/app_theme.dart';
-import 'package:flutter_uikit/src/widgets/app_bottom_sheet.dart';
-import 'package:flutter_uikit/src/widgets/app_button.dart';
-import 'package:flutter_uikit/src/widgets/app_checkbox.dart';
-import 'package:flutter_uikit/src/widgets/app_entity_color.dart';
-import 'package:flutter_uikit/src/widgets/app_popup_menu.dart';
-import 'package:flutter_uikit/src/widgets/app_search_field.dart';
-import 'package:flutter_uikit/src/widgets/app_text.dart';
+import 'package:glfuikit/src/theme/app_shadcn_theme.dart';
+import 'package:glfuikit/src/theme/app_spacing.dart';
+import 'package:glfuikit/src/theme/app_theme.dart';
+import 'package:glfuikit/src/widgets/app_bottom_sheet.dart';
+import 'package:glfuikit/src/widgets/app_button.dart';
+import 'package:glfuikit/src/widgets/app_checkbox.dart';
+import 'package:glfuikit/src/widgets/app_entity_color.dart';
+import 'package:glfuikit/src/widgets/app_popup_menu.dart';
+import 'package:glfuikit/src/widgets/app_search_field.dart';
+import 'package:glfuikit/src/widgets/app_text.dart';
 
 /// Хром поля-триггера select/date: контейнер в стиле shadcn-поля (border,
 /// радиус [AppRadii.input]), отображаемое значение, опциональные leading/

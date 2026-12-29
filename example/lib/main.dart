@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_uikit/flutter_uikit.dart';
+import 'package:glfuikit/glfuikit.dart';
 import 'package:shadcn_flutter/shadcn_flutter.dart' as shadcn;
 
 void main() => runApp(const GalleryApp());
@@ -19,7 +19,7 @@ class _GalleryAppState extends State<GalleryApp> {
   @override
   Widget build(BuildContext context) {
     return shadcn.ShadcnApp(
-      title: 'flutter_uikit gallery',
+      title: 'glfuikit gallery',
       theme: AppShadcnTheme.light(seedColor: _seedColor),
       darkTheme: AppShadcnTheme.dark(seedColor: _seedColor),
       themeMode: _dark ? shadcn.ThemeMode.dark : shadcn.ThemeMode.light,

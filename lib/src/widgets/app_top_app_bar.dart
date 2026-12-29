@@ -1,15 +1,15 @@
 // ignore_for_file: type=lint
-// flutter_uikit: единственное место, где разрешены сырые виджеты каркаса
+// glfuikit: единственное место, где разрешены сырые виджеты каркаса
 // (см. doc/README.md).
-import 'package:flutter_uikit/src/theme/app_shadcn_theme.dart';
-import 'package:flutter_uikit/src/theme/app_spacing.dart';
-import 'package:flutter_uikit/src/theme/app_theme.dart';
-import 'package:flutter_uikit/src/widgets/app_breadcrumbs.dart';
-import 'package:flutter_uikit/src/widgets/app_icon_button.dart';
-import 'package:flutter_uikit/src/widgets/app_navigation_back_scope.dart';
-import 'package:flutter_uikit/src/widgets/app_text.dart';
+import 'package:glfuikit/src/theme/app_shadcn_theme.dart';
+import 'package:glfuikit/src/theme/app_spacing.dart';
+import 'package:glfuikit/src/theme/app_theme.dart';
+import 'package:glfuikit/src/widgets/app_breadcrumbs.dart';
+import 'package:glfuikit/src/widgets/app_icon_button.dart';
+import 'package:glfuikit/src/widgets/app_navigation_back_scope.dart';
+import 'package:glfuikit/src/widgets/app_text.dart';
 import 'package:shadcn_flutter/shadcn_flutter.dart';
-import 'package:flutter_uikit/src/l10n/uikit_strings.dart';
+import 'package:glfuikit/src/l10n/uikit_strings.dart';
 
 /// Top app bar экрана на shadcn `AppBar`. [large] — развёрнутый заголовок
 /// (headline) для ключевых summary-экранов.

@@ -1,8 +1,8 @@
 // ignore_for_file: type=lint
-// flutter_uikit: единственное место, где разрешены сырые виджеты дизайн-системы
+// glfuikit: единственное место, где разрешены сырые виджеты дизайн-системы
 // (см. doc/README.md).
-import 'package:flutter_uikit/src/widgets/app_bottom_inset.dart';
-import 'package:flutter_uikit/src/widgets/app_scroll_aware_header.dart';
+import 'package:glfuikit/src/widgets/app_bottom_inset.dart';
+import 'package:glfuikit/src/widgets/app_scroll_aware_header.dart';
 import 'package:shadcn_flutter/shadcn_flutter.dart';
 
 /// Ленивый или фиксированный список. Для неограниченных журналов используется

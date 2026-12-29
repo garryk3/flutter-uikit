@@ -1,9 +1,9 @@
 // ignore_for_file: type=lint
 // Зона дизайн-токенов: shadcn-тема пакета.
 import 'package:shadcn_flutter/shadcn_flutter.dart';
-import 'package:flutter_uikit/src/theme/app_semantic_colors.dart';
-import 'package:flutter_uikit/src/theme/app_text_theme.dart';
-import 'package:flutter_uikit/src/theme/app_theme.dart';
+import 'package:glfuikit/src/theme/app_semantic_colors.dart';
+import 'package:glfuikit/src/theme/app_text_theme.dart';
+import 'package:glfuikit/src/theme/app_theme.dart';
 
 /// shadcn-тема пакета: пресет Zinc + бренд-токен на primary.
 ///

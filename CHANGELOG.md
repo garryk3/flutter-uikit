@@ -1,3 +1,9 @@
+## 0.2.0
+
+- Renamed the package to `glfuikit`: import
+  `package:glfuikit/glfuikit.dart`.
+- First pub.dev publication.
+
 ## 0.1.0
 
 - Initial release: `AppShadcnTheme` light/dark with configurable `seedColor`,

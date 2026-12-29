@@ -1,7 +1,7 @@
-# flutter_uikit — контракты компонентов
+# glfuikit — контракты компонентов
 
 Этот каталог содержит контракты дизайн-системы. Реализация — `lib/src/theme/*.dart`
-и `lib/src/widgets/*.dart`, публичный вход — `package:flutter_uikit/flutter_uikit.dart`
+и `lib/src/widgets/*.dart`, публичный вход — `package:glfuikit/glfuikit.dart`
 (ядро — `ShadcnApp` из пакета `shadcn_flutter`). При расхождении контракта и кода
 контракт правится в той же задаче, что меняет сигнатуру.
 

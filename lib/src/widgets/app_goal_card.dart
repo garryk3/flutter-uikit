@@ -1,14 +1,14 @@
 // ignore_for_file: type=lint
-// flutter_uikit: единственное место, где разрешены сырые виджеты дизайн-системы
+// glfuikit: единственное место, где разрешены сырые виджеты дизайн-системы
 // (см. doc/README.md).
 import 'package:shadcn_flutter/shadcn_flutter.dart';
-import 'package:flutter_uikit/src/theme/app_theme.dart';
-import 'package:flutter_uikit/src/theme/app_spacing.dart';
-import 'package:flutter_uikit/src/widgets/app_amount_blur.dart';
-import 'package:flutter_uikit/src/widgets/app_card.dart';
-import 'package:flutter_uikit/src/widgets/app_money_visibility.dart';
-import 'package:flutter_uikit/src/widgets/app_progress.dart';
-import 'package:flutter_uikit/src/widgets/app_text.dart';
+import 'package:glfuikit/src/theme/app_theme.dart';
+import 'package:glfuikit/src/theme/app_spacing.dart';
+import 'package:glfuikit/src/widgets/app_amount_blur.dart';
+import 'package:glfuikit/src/widgets/app_card.dart';
+import 'package:glfuikit/src/widgets/app_money_visibility.dart';
+import 'package:glfuikit/src/widgets/app_progress.dart';
+import 'package:glfuikit/src/widgets/app_text.dart';
 
 /// Карточка цели: имя, progress bar (ratio clamp 0..1), точные текущая/
 /// целевая суммы и статус. При >100% бар полон, фактический процент
