@@ -1,26 +1,27 @@
 # glfuikit
 
-Reusable Flutter design system built on `shadcn_flutter`: theming,
-primitives, inputs/selects, feedback, charts and finance presentation widgets.
-Components keep the `App*` prefix.
+Reusable Flutter design system built on
+[`shadcn_flutter`](https://pub.dev/packages/shadcn_flutter): theming on a
+configurable brand seed, 70+ `App*` widgets, localized UI chrome and
+accessibility built into the components.
 
-## Features
-
-- `AppShadcnTheme.light/dark(seedColor: ...)` — Zinc shadcn presets with a
-  configurable brand seed, compact typography, semantic colors and chart tokens.
-- 70+ widgets: scaffold/app bar, cards, lists, buttons, dialogs/sheets/popups,
-  inputs and anchored selects, filters, charts, money/asset/operation widgets.
-- `AppNavigationBar` is fully universal: pass any
+- **Theming** — `AppShadcnTheme.light()` / `.dark()` with a configurable
+  `seedColor`; colors, spacing, shapes, typography and chart tokens are read
+  through `AppTheme.of(context)`.
+- **Widgets** — scaffolding, layout, lists, cards, buttons, inputs, selects,
+  filters, dialogs/sheets/popups, snackbars, loading/empty/error states,
+  charts and finance presentation widgets.
+- **Universal navigation** — `AppNavigationBar` takes arbitrary
   `AppNavigationDestination(label, icon, selectedIcon)`, `selectedIndex` and
-  `onDestinationSelected`. No routes or icons are baked in.
-- Most visible labels are explicit parameters; strings the components render
-  themselves come from `UIKitStrings` (Russian defaults, overridable via a
-  `LocalizationsDelegate<UIKitStrings>`).
-- No app-specific domain models or localization dictionaries.
+  `onDestinationSelected`; no routes or icons are baked in.
+- **Localization hooks** — chrome strings come from `UIKitStrings` with
+  Russian defaults (`RuUIKitStrings`) and can be overridden with a
+  `LocalizationsDelegate<UIKitStrings>`; business strings are explicit
+  parameters.
+- **Presentation-only** — no dependency on any application's domain models,
+  routes, database or localization dictionaries.
 
-## Getting started
-
-Add the package to your app:
+## Installation
 
 ```yaml
 dependencies:
@@ -28,7 +29,11 @@ dependencies:
   shadcn_flutter: ^0.0.55
 ```
 
-Wrap your app with `ShadcnApp`, apply the theme and register
+Requires Flutter stable and Dart `^3.14.0`.
+
+## Quick start
+
+Wrap your app in `ShadcnApp`, apply the theme and register
 `UIKitStrings.delegate`:
 
 ```dart
@@ -38,7 +43,7 @@ import 'package:shadcn_flutter/shadcn_flutter.dart';
 
 const seedColor = Color(0xFF2563EB);
 
-ShadcnApp buildApp(BuildContext context) => ShadcnApp(
+ShadcnApp buildApp() => ShadcnApp(
   title: 'My App',
   theme: AppShadcnTheme.light(seedColor: seedColor),
   darkTheme: AppShadcnTheme.dark(seedColor: seedColor),
@@ -49,7 +54,7 @@ ShadcnApp buildApp(BuildContext context) => ShadcnApp(
 );
 ```
 
-Then build screens from the `App*` components:
+Then build screens from the `App*` building blocks:
 
 ```dart
 class HomeScreen extends StatelessWidget {
@@ -58,20 +63,21 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      title: 'Главная',
+      title: 'Home',
       body: AppListView(
         children: [
           AppSection(
-            header: 'Быстрые действия',
+            header: 'Quick actions',
             child: AppButton(
-              label: 'Сохранить',
-              onPressed: () => showAppSnackBar(context, message: 'Сохранено'),
+              label: 'Save',
+              icon: LucideIcons.circleCheck,
+              onPressed: () => showAppSnackBar(context, message: 'Saved'),
             ),
           ),
           const AppSection(
-            header: 'Сводка',
+            header: 'Summary',
             child: AppMetric(
-              label: 'Баланс',
+              label: 'Balance',
               value: '12 500,00 ₽',
               tone: AppMoneyTone.neutral,
             ),
@@ -83,58 +89,138 @@ class HomeScreen extends StatelessWidget {
 }
 ```
 
+## Core concepts
+
+### Theme and tokens
+
+```dart
+final tokens = AppTheme.of(context);
+final scheme = tokens.colorScheme; // AppColorScheme
+final text = tokens.textTheme;     // AppTextTheme
+```
+
+- `AppColorScheme` — semantic color roles (`primary`, `onSurface`,
+  `surfaceContainerHighest`, `error`, `outline`, ...).
+- `AppSemanticColors.of(context)` — `income` / `expense` / `transfer` /
+  `success` / `archived` roles plus `resolveMoneyToneColor` and
+  `resolveStatusToneColor`. Expenses use the tertiary role, never `error`.
+- `AppSpacing` (`minTouchTarget = 48`, `controlHeight = 36`, 4/8/12/16/24
+  scale), `AppRadii` / `AppShapes`, `ChartSeriesColors`.
+
+Both light and dark themes are supported. Components read theme values from
+`lib/src/theme/`; do not hard-code colors, radii, spacing or text styles.
+
 ### Universal bottom navigation
 
 ```dart
 AppNavigationBar(
   destinations: const [
     AppNavigationDestination(
-      label: 'Главная',
+      label: 'Home',
       icon: LucideIcons.house,
       selectedIcon: LucideIcons.star,
     ),
-    AppNavigationDestination(label: 'Поиск', icon: LucideIcons.search),
-    AppNavigationDestination(label: 'Настройки', icon: LucideIcons.settings),
+    AppNavigationDestination(label: 'Search', icon: LucideIcons.search),
+    AppNavigationDestination(label: 'Settings', icon: LucideIcons.settings),
   ],
   selectedIndex: selectedIndex,
   onDestinationSelected: (index) => setState(() => selectedIndex = index),
 )
 ```
 
-The bar visually floats above the content, has no labels under icons (the label
-is exposed through tooltip and semantics), and highlights the selected icon.
-`AppScaffold` automatically reserves the bottom content inset when the bar is
-passed as `bottomNavigationBar`.
+The bar floats above content, shows no labels under icons (labels are exposed
+via tooltip and semantics), and highlights the selected icon. Pass it to
+`AppScaffold.bottomNavigationBar` so list content reserves the bottom inset
+automatically.
 
-## Localization
+### Localization
 
-Visible business strings (`label`, `title`, `placeholder`, `semanticLabel`,
-chart labels, etc.) are passed by the caller. Strings that the design system
-renders on its own (back tooltip, dialog barrier label, cancel/done, color
-default) are read from `UIKitStrings.of(context)`. The package ships
-`RuUIKitStrings`; override by providing a custom `UIKitStrings` implementation
-and delegate in `ShadcnApp`.
+- Component chrome strings (back tooltip, dialog barrier label, cancel/done,
+  period labels, default color) come from `UIKitStrings.of(context)`.
+- Russian defaults ship in `RuUIKitStrings`; register a custom
+  `UIKitStrings` implementation and delegate to change language.
+- Business strings (`label`, `title`, `placeholder`, `semanticLabel`, chart
+  labels, ...) are parameters supplied by your app.
+
+### Accessibility
+
+- Interactive targets are at least 48dp; icon-only actions need tooltips or
+  `semanticLabel`s.
+- State is not communicated by color alone.
+- Layouts are tested at 320dp width and text scale 1.3; charts provide
+  `accessibleSummary` text alternatives.
+- Reduced motion (`MediaQuery.disableAnimationsOf`) disables/short-circuits
+  animations.
+
+## Components overview
+
+All public APIs are exported by `package:glfuikit/glfuikit.dart`.
+
+| Area | Key components |
+|---|---|
+| Layout and content | `AppScaffold`, `AppTopAppBar`, `AppBreadcrumbs`, `AppListView`, `AppGridView`, `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppSection`, `AppCard`, `AppListTile`, `AppDivider`, `AppBox`, `AppText`, `AppIcon`, `AppImage` |
+| Actions and controls | `AppButton` (`filled`/`tonal`/`outlined`/`text`/`destructive`), `AppIconButton`, `AppFloatingActionButton`, `AppSwitch`, `AppCheckbox`, `AppRadioListTile`, `AppSegmentedControl`, `AppChip`, `AppFilterChip`, `AppCategoryChip`, `AppTooltip` |
+| Inputs and filters | `AppTextField`, `AppSearchField`, `AppAmountField`, `AppDatePickerField`, `AppSelect`, `AppMultiSelect`, `AppSelectField`, `AppFormSection`, `AppFilterBar`, `AppFilterField`, `AppColorPicker` |
+| Finance selects and money | `AppCurrencySelect`, `AppCategorySelect`, `AppAssetSelect`, `AppMoneyText`, `AppMoneyDelta`, `AppExchangeRateText`, `AppAmountBlur`, `AppMoneyVisibility`, `AppMetric`, `AppSummaryCard`, `AppCashflowSummary`, `AppGoalCard`, `AppAssetListTile`, `AppOperationListTile`, `AppDateHeader` |
+| Overlays and feedback | `AppDialog` / `showAppDialog`, `AppConfirmDialog`, `AppBottomSheet` / `showAppBottomSheet`, `AppPopupMenu`, `showAppAnchoredPopup`, `showAppSnackBar`, `AppSkeleton`, `AppProgress`, `AppSpinner`, `AppEmptyState`, `AppErrorState`, `AppWarningBanner` |
+| Charts | `AppChartFrame`, `AppChartLegend`, `AppChartTooltip`, `AppLineChart`, `AppCashflowChart`, `AppPieChart` and their presentation models |
+| Navigation | `AppNavigationBar`, `AppNavigationDestination`, `AppNavigationBackScope` |
+
+See [doc/guide.md](doc/guide.md) for recipes and usage examples, and
+[doc/README.md](doc/README.md) for the full component contracts.
+
+## Example app
+
+The `example/` directory contains a runnable gallery demonstrating theming,
+primitives, inputs, lists, finance widgets and `AppNavigationBar`:
+
+```sh
+cd example
+flutter pub get
+flutter run -d linux   # or another Flutter device
+```
+
+`example/test/` contains a smoke test of the gallery.
+
+## Documentation
+
+- [doc/guide.md](doc/guide.md) — human-oriented developer guide: setup,
+  concepts, recipes, component catalog.
+- [doc/README.md](doc/README.md) — contract index and component map.
+- [doc/foundations.md](doc/foundations.md) — colors, tokens, typography,
+  spacing, shapes.
+- [doc/primitives.md](doc/primitives.md) — layout, buttons, navigation,
+  overlays, states.
+- [doc/inputs.md](doc/inputs.md) — fields, selects, filters, forms.
+- [doc/finance.md](doc/finance.md) — money and finance widgets.
+- [doc/charts.md](doc/charts.md) — chart models, widgets, accessibility.
+- [doc/patterns.md](doc/patterns.md) — loading/empty/error/confirm patterns
+  and the widget-test matrix for screens.
 
 ## Package layout
 
-- `lib/src/theme/` — tokens, `AppShadcnTheme`, semantic colors, typography,
-  spacing/shapes, chart colors.
-- `lib/src/widgets/` — primitives, layout, inputs, overlays, feedback, charts
-  and finance widgets.
+- `lib/src/theme/` — tokens, themes, semantic colors, typography, spacing,
+  shapes, chart colors.
+- `lib/src/widgets/` — `App*` components.
 - `lib/src/l10n/` — `UIKitStrings`, `RuUIKitStrings`, delegate.
-- `doc/` — component contracts and design rules (start at `doc/README.md`).
-- `example/` — runnable gallery demonstrating theming, widgets and
-  `AppNavigationBar`.
+- `doc/` — developer guide and component contracts.
+- `example/` — runnable gallery app with `AppNavigationBar`.
+- `test/` — unit and widget tests (theme and widget suites).
 
-## Development
+## Development and testing
 
 ```sh
 flutter pub get
-dart format --output=none --set-exit-if-changed lib test example/lib
+dart format --output=none --set-exit-if-changed lib test example/lib example/test
 flutter analyze --fatal-infos
+(cd example && flutter pub get && flutter analyze --fatal-infos && flutter test)
 flutter test
 dart pub publish --dry-run
 ```
+
+- Public API changes update `lib/glfuikit.dart`, `doc/`, `example/` and
+  `CHANGELOG.md` in the same change.
+- Breaking changes follow semantic versioning.
 
 ## License
 
