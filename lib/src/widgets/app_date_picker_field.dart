@@ -1,22 +1,26 @@
 // ignore_for_file: type=lint
 // glfuikit: единственное место, где разрешены сырые виджеты дизайн-системы
 // (см. doc/README.md).
-import 'dart:math' as math;
-
 import 'package:shadcn_flutter/shadcn_flutter.dart';
+import 'package:glfuikit/src/l10n/uikit_strings.dart';
 import 'package:glfuikit/src/theme/app_shadcn_theme.dart';
 import 'package:glfuikit/src/theme/app_spacing.dart';
 import 'package:glfuikit/src/theme/app_theme.dart';
+import 'package:glfuikit/src/widgets/app_button.dart';
+import 'package:glfuikit/src/widgets/app_dialog.dart';
+import 'package:glfuikit/src/widgets/app_select.dart';
 import 'package:glfuikit/src/widgets/app_text.dart';
 
-/// Поле выбора даты: read-only инпут с иконкой календаря, открывает shadcn
-/// date picker (RU-локаль из MaterialApp). Возвращает DateTime без
-/// бизнес-конвертации — ViewModel преобразует LocalDate (inputs.md §2).
+/// Поле выбора даты: read-only контрол с иконкой календаря, открывает
+/// shadcn-календарь в диалоге.
 ///
-/// Отображаемое значение — [valueText] (подпись приходит готовой из feature,
-/// K1: сигнатура без DateTime value — поле показывает placeholder, пока
-/// значение не выбрано). Диапазон [firstDate]..[lastDate] кладётся в
-/// `stateBuilder` календаря (вне диапазона даты disabled).
+/// Отображаемое значение всегда равно [valueText]: подпись и формат даты
+/// приходят готовыми из feature-слоя. Выбор даты сообщается через [onChanged];
+/// после возврата из календаря поле не хранит собственного значения, поэтому
+/// не подменяет формат и не расходится с состоянием формы.
+///
+/// Диапазон [firstDate]..[lastDate] кладётся в `stateBuilder` календаря
+/// (вне диапазона даты disabled).
 ///
 /// Экраны: TransactionForm, TransferForm, CashflowForm (дата операции),
 /// ValuationForm (дата оценки), GoalForm (targetDate), фильтры периода
@@ -40,11 +44,21 @@ class AppDatePickerField extends StatelessWidget {
   final String? errorText, helperText;
   final bool enabled;
 
+  Future<void> _open(BuildContext context) async {
+    final picked = await showAppDialog<DateTime>(
+      context: context,
+      maxWidth: 420,
+      builder: (dialogContext) =>
+          _AppDatePickerDialog(firstDate: firstDate, lastDate: lastDate),
+    );
+    if (picked == null) return;
+    onChanged(picked);
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = AppTheme.of(context);
     final textTheme = theme.textTheme;
-    final below = errorText ?? helperText;
     return AppShadcnLocalTheme(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -52,96 +66,94 @@ class AppDatePickerField extends StatelessWidget {
         children: <Widget>[
           AppText(label, style: textTheme.bodyMedium),
           const SizedBox(height: AppSpacing.labelGap),
-          // Компактный триггер 32dp (24.2): дефолтная обвязка OutlineButton
-          // в shadcn-пикере даёт ~42dp; вертикальный padding xxs — вровень
-          // с остальными контролами полей, а внешняя высота фиксирует
-          // controlHeight при любом line-height.
-          SizedBox(
-            height: AppSpacing.controlHeight,
-            child: ComponentTheme<OutlineButtonTheme>(
-              data: OutlineButtonTheme(
-                padding: (context, states, resolved) => EdgeInsets.symmetric(
-                  horizontal: AppSpacing.sm,
-                  vertical: AppSpacing.xxs,
-                ),
-              ),
-              child: Builder(
-                builder: (context) => Theme(
-                  data: _datePickerDialogTheme(context),
-                  child: DatePicker(
-                    value: null,
-                    enabled: enabled,
-                    placeholder: AppText(
-                      valueText,
-                      style: textTheme.bodyLarge,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    stateBuilder: (DateTime date) =>
-                        (date.isBefore(firstDate) || date.isAfter(lastDate))
-                        ? DateState.disabled
-                        : DateState.enabled,
-                    onChanged: (DateTime? picked) {
-                      if (picked != null) onChanged(picked);
-                    },
-                  ),
-                ),
-              ),
+          AppSelectField(
+            valueText: valueText,
+            onTap: enabled ? () => _open(context) : null,
+            trailing: Icon(
+              LucideIcons.calendarDays,
+              size: 18,
+              color: enabled
+                  ? theme.colorScheme.onSurfaceVariant
+                  : theme.colorScheme.onSurface.withValues(alpha: 0.38),
             ),
+            errorText: errorText,
+            helperText: helperText,
           ),
-          if (below != null) ...<Widget>[
-            const SizedBox(height: AppSpacing.xxs),
-            AppText(
-              below,
-              style: errorText == null
-                  ? textTheme.bodySmall
-                  : textTheme.bodySmall.copyWith(
-                      color: theme.colorScheme.error,
-                    ),
-            ),
-          ],
         ],
       ),
     );
   }
 }
 
-// shadcn CalendarGrid: 7 columns of 32·scaling; DialogRoute outer + AlertDialog
-// inner padding = 5·baseContainerPadding·scaling, plus a 1dp border on each
-// side of the modal container. On mobile (scaling 1.25) the default
-// (226 + 5·16)·1.25 = 382.5dp footprint overflows 360/320dp portrait screens,
-// shifting the calendar right and pushing the last weekday column outside the
-// grid's hit-test bounds. Shrink dialog padding first, then scaling only when
-// the padding floor is not enough.
-const double _calendarBaseWidth = 7 * 32 + 2;
-const double _dialogChromePaddingFactor = 5;
+class _AppDatePickerDialog extends StatefulWidget {
+  const _AppDatePickerDialog({required this.firstDate, required this.lastDate});
+
+  final DateTime firstDate, lastDate;
+
+  @override
+  State<_AppDatePickerDialog> createState() => _AppDatePickerDialogState();
+}
+
+class _AppDatePickerDialogState extends State<_AppDatePickerDialog> {
+  DateTime? _selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = UIKitStrings.of(context);
+    return AppDialog(
+      content: Theme(
+        data: _datePickerDialogTheme(context),
+        child: DatePickerDialog(
+          initialViewType: CalendarViewType.date,
+          selectionMode: CalendarSelectionMode.single,
+          initialValue: _selected == null
+              ? null
+              : CalendarValue.single(_selected!),
+          stateBuilder: (DateTime date) =>
+              (date.isBefore(widget.firstDate) || date.isAfter(widget.lastDate))
+              ? DateState.disabled
+              : DateState.enabled,
+          onChanged: (CalendarValue? value) {
+            if (value == null) return;
+            final date = (value as SingleCalendarValue).date;
+            setState(() {
+              _selected = DateTime(date.year, date.month, date.day);
+            });
+          },
+        ),
+      ),
+      actions: [
+        AppButton(
+          label: strings.cancel,
+          variant: AppButtonVariant.text,
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        AppButton(
+          label: strings.done,
+          onPressed: _selected == null
+              ? null
+              : () => Navigator.of(context).pop(_selected),
+        ),
+      ],
+    );
+  }
+}
+
+// shadcn CalendarGrid: 7 columns of 32·scaling. The calendar lives inside
+// AppDialog: page SafeArea padding + AppDialog padding take 4·AppSpacing.lg
+// horizontally. On narrow Android portrait screens the default 1.25 scaling
+// would make the seven-column row wider than the dialog content and push the
+// last weekday column outside the grid's hit-test bounds, so reduce scaling
+// to fit the available content width.
+const double _calendarWidth = 7 * 32;
 
 ThemeData _datePickerDialogTheme(BuildContext context) {
   final theme = Theme.of(context);
   final media = MediaQueryData.fromView(View.of(context));
-  final availableWidth = media.size.width - media.padding.horizontal;
+  final availableWidth =
+      media.size.width - media.padding.horizontal - 4 * AppSpacing.lg;
   if (availableWidth <= 0) return theme;
-
-  final density = theme.density;
-  final minPadding = math.min(density.baseContainerPadding, AppSpacing.xs);
-  final maxPaddingAtCurrentScaling =
-      (availableWidth / theme.scaling - _calendarBaseWidth) /
-      _dialogChromePaddingFactor;
-  if (maxPaddingAtCurrentScaling >= minPadding) {
-    return theme.copyWith(
-      density: () => density.copyWith(
-        baseContainerPadding: () =>
-            math.min(density.baseContainerPadding, maxPaddingAtCurrentScaling),
-      ),
-    );
-  }
-  final scaling = math.min(
-    theme.scaling,
-    availableWidth /
-        (_calendarBaseWidth + _dialogChromePaddingFactor * minPadding),
-  );
-  return theme.copyWith(
-    scaling: () => scaling,
-    density: () => density.copyWith(baseContainerPadding: () => minPadding),
-  );
+  final maxScaling = availableWidth / _calendarWidth;
+  if (theme.scaling <= maxScaling) return theme;
+  return theme.copyWith(scaling: () => maxScaling);
 }

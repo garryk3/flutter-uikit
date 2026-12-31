@@ -1,3 +1,13 @@
+## 0.4.1
+
+- `AppDatePickerField` is now fully controlled: the field always renders
+  `valueText` from the feature layer (including after picking a date), opens the
+  calendar in `AppDialog` with `DatePickerDialog`, aligns the value and
+  calendar icon on one vertical center, and scales the calendar to fit
+  320/360dp screens without overflowing the weekday columns.
+- `AppPeriodField` custom-range fields therefore keep the app-provided
+  `formatDate` format after date selection and stay aligned with their icons.
+
 ## 0.4.0
 
 - Added `AppBreakdownSection` (`AppBreakdownGroup`, `AppBreakdownItem`): a

@@ -25,7 +25,7 @@ accessibility built into the components.
 
 ```yaml
 dependencies:
-  glfuikit: ^0.4.0
+  glfuikit: ^0.4.1
 ```
 
 Requires Flutter stable and Dart `^3.14.0`. `glfuikit` re-exports the

@@ -148,7 +148,7 @@ void main() {
       );
       await tester.pump();
       // Поле даты — такой же компактный контрол 36dp (24.2).
-      final dateRect = tester.getRect(find.byType(shadcn.DatePicker));
+      final dateRect = tester.getRect(find.byType(AppSelectField));
       expect(dateRect.height, closeTo(AppSpacing.controlHeight, 0.5));
     });
 
@@ -1557,6 +1557,54 @@ void main() {
       expect(find.textContaining('2026'), findsWidgets);
     });
 
+    testWidgets(
+      'AppDatePickerField: значение остаётся controlled и выровнено с иконкой',
+      (tester) async {
+        var valueText = '15.12.2026';
+        late StateSetter setHostState;
+        await tester.pumpWidget(
+          testApp(
+            StatefulBuilder(
+              builder: (context, setState) {
+                setHostState = setState;
+                return AppDatePickerField(
+                  label: 'Дата',
+                  valueText: valueText,
+                  firstDate: DateTime(2020),
+                  lastDate: DateTime(2100),
+                  onChanged: (date) {
+                    setHostState(() {
+                      valueText =
+                          '${date.day.toString().padLeft(2, '0')}.'
+                          '${date.month.toString().padLeft(2, '0')}.${date.year}';
+                    });
+                  },
+                );
+              },
+            ),
+          ),
+        );
+        await tester.pump();
+        final textRect = tester.getRect(find.text(valueText));
+        final iconRect = tester.getRect(
+          find.byIcon(shadcn.LucideIcons.calendarDays),
+        );
+        expect((textRect.center.dy - iconRect.center.dy).abs(), lessThan(1));
+
+        await tester.tap(find.text(valueText));
+        await tester.pumpAndSettle();
+        final items = find.byType(shadcn.CalendarItem);
+        await tester.tap(items.first);
+        await tester.pump();
+        await tester.tap(find.text('Готово'));
+        await tester.pumpAndSettle();
+
+        expect(valueText, isNot('15.12.2026'));
+        expect(find.text(valueText), findsOneWidget);
+        expect(find.textContaining('Декабрь'), findsNothing);
+      },
+    );
+
     for (final width in <double>[360, 320]) {
       testWidgets(
         'узкий Android-портрет ${width.toInt()}dp: календарь влезает в диалог, правый столбец кликабелен',
@@ -1600,14 +1648,7 @@ void main() {
 
           await tester.tapAt(rightmost!.center);
           await tester.pump();
-          await tester.tap(
-            find
-                .descendant(
-                  of: find.byType(shadcn.AlertDialog),
-                  matching: find.byType(shadcn.PrimaryButton),
-                )
-                .last,
-          );
+          await tester.tap(find.text('Готово'));
           await tester.pumpAndSettle();
           expect(picked, isNotNull);
         },

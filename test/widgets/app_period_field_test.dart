@@ -224,24 +224,29 @@ void main() {
     await tester.tap(find.byType(AppPeriodField));
     await tester.pumpAndSettle();
 
-    final pickers = tester
-        .widgetList<shadcn.DatePicker>(find.byType(shadcn.DatePicker))
-        .toList();
-    expect(pickers, hasLength(2));
-    for (final picker in pickers) {
+    final pickers = find.byType(AppDatePickerField);
+    expect(pickers, findsNWidgets(2));
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(find.byType(AppSelectField).at(i));
+      await tester.pumpAndSettle();
+      final dialog = tester.widget<shadcn.DatePickerDialog>(
+        find.byType(shadcn.DatePickerDialog),
+      );
       expect(
-        picker.stateBuilder!(DateTime(1995, 5, 1)),
+        dialog.stateBuilder!(DateTime(1995, 5, 1)),
         shadcn.DateState.enabled,
       );
       expect(
-        picker.stateBuilder!(DateTime(1995, 4, 30)),
+        dialog.stateBuilder!(DateTime(1995, 4, 30)),
         shadcn.DateState.disabled,
       );
-      expect(picker.stateBuilder!(today), shadcn.DateState.enabled);
+      expect(dialog.stateBuilder!(today), shadcn.DateState.enabled);
       expect(
-        picker.stateBuilder!(DateTime(2026, 12, 31)),
+        dialog.stateBuilder!(DateTime(2026, 12, 31)),
         shadcn.DateState.disabled,
       );
+      await tester.tap(find.text('Отмена').last);
+      await tester.pumpAndSettle();
     }
   });
 
