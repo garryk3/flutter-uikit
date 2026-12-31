@@ -464,6 +464,31 @@ class _GalleryScreenState extends State<GalleryScreen> {
     ),
     const SizedBox(height: AppSpacing.lg),
     AppSection(
+      header: 'Inline-сообщения',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const AppInlineMessage(
+            message: 'Черновик сохранён',
+            tone: AppStatusTone.success,
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          AppInlineMessage(
+            message: 'Резервная копия не настроена',
+            tone: AppStatusTone.warning,
+            actionLabel: 'Настроить',
+            onAction: () => _toast('Настройка резервной копии'),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          const AppInlineMessage(
+            message: 'Не удалось подключиться к серверу',
+            tone: AppStatusTone.error,
+          ),
+        ],
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
       header: 'Навигация',
       child: AppCard(
         child: Column(
