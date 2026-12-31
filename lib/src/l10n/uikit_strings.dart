@@ -21,6 +21,12 @@ abstract class UIKitStrings {
   String get periodYear;
   String get periodAll;
 
+  /// Подпись начала произвольного диапазона в диалоге периода.
+  String get periodFrom => 'С';
+
+  /// Подпись конца произвольного диапазона в диалоге периода.
+  String get periodTo => 'По';
+
   /// Подпись ручного курса для семантики `AppExchangeRateText`.
   String get manualRate => 'Вручную';
 
@@ -55,6 +61,10 @@ final class RuUIKitStrings extends UIKitStrings {
   String get periodYear => 'Год';
   @override
   String get periodAll => 'Всё время';
+  @override
+  String get periodFrom => 'С';
+  @override
+  String get periodTo => 'По';
   @override
   String get manualRate => 'Вручную';
 }

@@ -23,7 +23,7 @@ API и дизайн-правила для разработчиков пакет�
 4. `inputs.md` — поля, select, filters и form sections.
 5. `finance.md` — деньги, активы, операции, цели и summary.
 6. `charts.md` — presentation models, line/cashflow charts и доступная альтернатива.
-7. `patterns.md` — empty/error/confirm и обязательные widget-тесты.
+7. `patterns.md` — loading/empty/error/confirm, inline-сообщения, scroll-aware фильтры и обязательные widget-тесты.
 
 ## Обязательные правила
 
@@ -70,27 +70,30 @@ API и дизайн-правила для разработчиков пакет�
 |---|---|
 | `AppScaffold`, `AppTopAppBar`, `AppBreadcrumbs` | Каркас экрана, шапка, хлебные крошки |
 | `AppBottomInset`, `AppBottomSheet` | Единый нижний отступ над плавающим баром/FAB; шторка |
-| `AppScrollAwareArea`/`AppScrollAwareHeader`, `AppScrollAwareSection` | Закреплённые фильтры/табы, скрывающиеся при скролле |
-| `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppListView`, `AppGridView` | Адаптивная и список/сетка layout-обёртки |
+| `AppScrollAwareArea`/`AppScrollAwareHeader`, `AppScrollAwareSection`, `AppCollapsibleFilterPanel` | Закреплённые фильтры/табы, скрывающиеся при скролле; сворачиваемая панель фильтров с внутренним скроллом |
+| `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppInfoGrid`, `AppListView`, `AppGridView` | Адаптивная и список/сетка layout-обёртки, информационная карточка-сетка |
 | `AppSection`/`AppSectionHeader`, `AppCard`, `AppInkWell` | Секции и поверхности контента |
-| `AppListTile`, `AppFormSection` | Строки списков и группировка форм |
+| `AppListTile`, `AppListCard`, `AppFormSection` | Строки списков, карточка-группа строк и группировка форм |
+| `AppRevisionItem`, `AppRevisionList` | Append-only список ревизий с diff |
 | `AppNavigationBar`, `AppNavigationDestination`, `AppNavigationBackScope` | Универсальная нижняя навигация с произвольными иконками/destinations/callback |
 | `AppButton`, `AppIconButton`, `AppFloatingActionButton` | Кнопки, icon actions, FAB |
 | `AppDialog`, `AppBottomSheet`, `showAppDialog`, `showAppBottomSheet`, `showAppSnackBar` | Подтверждения, выборы, тосты |
-| `AppSpinner`, `AppSkeleton`, `AppProgress` | Loading-состояния |
+| `AppSpinner`, `AppSkeleton`, `AppSkeletonList`, `AppProgress` | Loading-состояния |
 | `AppChip`, `AppCategoryChip`, `AppTooltip`, `AppDivider`, `AppBadge`-роли | Бейджи, подсказки, разделители |
 | `AppSwitch`, `AppCheckbox`, `AppRadioListTile`, `AppSegmentedControl` | Переключатели и сегменты |
+| `AppPinDots`, `AppPinKeypad` | Индикатор и цифровая клавиатура PIN-кода |
 | `AppPopupMenu`, `showAppAnchoredPopup` | Anchored-меню и попапы |
 | `AppRefreshIndicator` | Pull-to-refresh |
 | `AppTextField`, `AppSearchField`, `AppAmountField`, `AppDatePickerField` | Поля ввода и даты |
 | `AppSelect`, `AppMultiSelect`, `AppSelectField` | Универсальные селекты и мультиселекты |
 | `AppCurrencySelect`, `AppCategorySelect`, `AppAssetSelect` | Финансовые presentation-селекты |
 | `AppColorPicker`, `parseEntityHexColor`, `resolveEntityColor`, `resolveCategoryColor`, `contrastOnEntityColor`, `resolveCategoryPaletteColor` | Выбор цвета сущностей и производные цвета |
-| `AppFilterChip`, `AppFilterBar`, `AppFilterField` | Фильтры |
+| `AppFilterChip`, `AppFilterBar`, `AppFilterField`, `AppPeriodField` (+ `AppDateRange`, `AppPeriodPreset`, `AppPeriodSelection`, `showAppPeriodDialog`) | Фильтры и выбор периода: пресеты Месяц/Год/Всё время + произвольный диапазон |
 | `AppMoneyText`, `AppMoneyDelta`, `AppExchangeRateText`, `AppAmountBlur`, `AppMoneyVisibility` | Денежные presentation-виджеты |
 | `AppMetric`, `AppSummaryCard`, `AppCashflowSummary` | Метрики и сводки |
 | `AppAssetListTile`, `AppOperationListTile`, `AppDateHeader`, `AppGoalCard` | Строки и карточки финансовых сущностей |
-| `AppEmptyState`, `AppErrorState`, `AppWarningBanner`, `AppConfirmDialog` | Состояния и подтверждения |
+| `AppBreakdownItem`, `AppBreakdownGroup`, `AppBreakdownSection` | Разбивка сумм по категориям с кольцевой диаграммой и строками |
+| `AppEmptyState`, `AppErrorState`, `AppWarningBanner`, `AppInlineMessage`, `AppConfirmDialog` | Состояния, inline-сообщения и подтверждения |
 | `AppChartFrame`, `AppChartLegend`, `AppChartTooltip`, `AppLineChart`, `AppCashflowChart`, `AppPieChart` | Графики и доступная альтернатива |
 
 ## Общие тестовые фикстуры

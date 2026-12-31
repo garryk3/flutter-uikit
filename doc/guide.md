@@ -37,7 +37,7 @@ passes ready-to-render strings, values and callbacks.
 
 ```yaml
 dependencies:
-  glfuikit: ^0.3.1
+  glfuikit: ^0.4.0
 ```
 
 ## 3. First run
@@ -241,9 +241,10 @@ All public APIs are exported from `package:glfuikit/glfuikit.dart`.
 | Component | Purpose |
 |---|---|
 | `AppScaffold`, `AppTopAppBar`, `AppBreadcrumbs`, `AppBottomInset` | Screen shell, top app bar, breadcrumb trail, bottom inset helpers |
-| `AppListView`, `AppGridView.builder`, `AppAdaptiveGrid`, `AppEqualHeightRow` | Lists, lazy grids, responsive 1/2-column grid, equal-height rows |
-| `AppSection`, `AppSectionHeader`, `AppCard`, `AppDivider`, `AppBox` | Content grouping, cards and small layout helpers |
-| `AppScrollAwareArea`/`Header`/`Section`, `AppScrollAwareController` | Hide-on-scroll headers with measured content inset |
+| `AppListView`, `AppGridView.builder`, `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppInfoGrid` | Lists, lazy grids, responsive 1/2-column grid, equal-height rows, info card grid |
+| `AppSection`, `AppSectionHeader`, `AppCard`, `AppListCard`, `AppRevisionList`, `AppDivider`, `AppBox` | Content grouping, cards, grouped list rows, revision history lists and small layout helpers |
+| `AppScrollAwareArea`/`Header`/`Section`, `AppScrollAwareController` | Hide-on-scroll headers with measured content inset and focus hold |
+| `AppCollapsibleFilterPanel` | Collapsible filter panel with active-filter count and height-limited inner scroll |
 | `AppText`, `AppIcon`, `AppImage` | Themed text/icon/image wrappers (semantic labels handled) |
 
 ### 5.2 Buttons, selections and inputs
@@ -253,7 +254,8 @@ All public APIs are exported from `package:glfuikit/glfuikit.dart`.
 | `AppButton` (`AppButtonVariant.filled/tonal/outlined/text/destructive`), `AppIconButton`, `AppFloatingActionButton`, `AppTapRegion` | Actions with pending/disabled/semantic states |
 | `AppSwitch`, `AppCheckbox`, `AppRadioListTile`, `AppSegmentedControl` | Toggles and single-choice controls |
 | `AppChip`, `AppFilterChip`, `AppCategoryChip`, `AppTooltip` | Chips, removable/selectable chips, category chip, tooltips |
-| `AppTextField`, `AppSearchField`, `AppAmountField`, `AppDatePickerField` | Text, search, amount and date inputs (label/helper/error) |
+| `AppTextField`, `AppSearchField`, `AppAmountField`, `AppDatePickerField`, `AppPeriodField` | Text, search, amount, date and period-range inputs (label/helper/error) |
+| `AppPinDots`, `AppPinKeypad` | PIN dots indicator and digits/backspace keypad |
 | `AppSelect`, `AppMultiSelect`, `AppSelectField`, `AppSelectControl` | Anchored single/multi selects, searchable popups |
 | `AppFormSection` | Labeled form section with subtitle/error |
 | `AppFilterBar`, `AppFilterField` | Collapsible filter chips and filter popover field |
@@ -270,8 +272,8 @@ All public APIs are exported from `package:glfuikit/glfuikit.dart`.
 | `AppBottomSheet`, `showAppBottomSheet` | Swipeable modal bottom sheet |
 | `AppPopupMenu`, `showAppAnchoredPopup`, `showAppPopupMenuFrom` | Anchored menus/popups |
 | `showAppSnackBar` | Floating toast above navigation bar/FAB |
-| `AppSkeleton`, `AppProgress`, `AppSpinner` | Loading placeholders (skeleton excluded from semantics) |
-| `AppEmptyState`, `AppErrorState`, `AppWarningBanner` | Empty, error/retry and warning states |
+| `AppSkeleton`, `AppSkeletonList`, `AppProgress`, `AppSpinner` | Loading placeholders (skeletons excluded from semantics) |
+| `AppEmptyState`, `AppErrorState`, `AppWarningBanner`, `AppInlineMessage` | Empty, error/retry, warning and inline status states |
 
 ### 5.4 Charts and finance cards
 
@@ -282,6 +284,7 @@ All public APIs are exported from `package:glfuikit/glfuikit.dart`.
 | `AppChartPoint`, `AppLineChartSeries`, `AppCashflowBarGroup`, `AppChartLegendItem`, `AppPieSlice` | Presentation models |
 | `AppSummaryCard`, `AppCashflowSummary`, `AppMetric`, `AppGoalCard` | Summary and metric cards |
 | `AppAssetListTile`, `AppOperationListTile`, `AppDateHeader` | Finance list rows and date group headers |
+| `AppBreakdownSection`, `AppBreakdownGroup`, `AppBreakdownItem` | Category breakdown section with pie chart and rows |
 
 ## 6. Common recipes
 
@@ -400,6 +403,288 @@ Wrap the relevant subtree with `AppMoneyVisibility` (or use
 `AppMoneyVisibility.of(context)`) and use `AppMoneyText` / `AppAmountBlur` so
 amounts mask consistently in light and dark themes and semantics hides the
 hidden value. `AppMoneyDelta` and `AppGoalCard` keep their height when hidden.
+
+### 6.6 Period filter with presets and custom range
+
+`AppPeriodField` shows the current date range and opens a dialog with
+Month/Year/All-time presets plus a custom start–end range (bounded by
+`earliest ?? 1900-01-01` through `today`). Dates are formatted by the app
+through `formatDate`, and `onSelected` reports both the `AppDateRange` and
+which `AppPeriodPreset` was chosen; `onChanged` and `onSelected` are
+interchangeable, pass one of them.
+
+```dart
+AppPeriodSelection period = AppPeriodSelection(
+  range: AppDateRange(
+    start: DateTime(2026, 12, 1),
+    end: DateTime(2026, 12, 31),
+  ),
+  preset: AppPeriodPreset.month,
+);
+
+AppPeriodField(
+  label: 'Period',
+  value: period.range,
+  today: DateTime.now(),
+  earliest: DateTime(2020, 1, 1),
+  formatDate: (date) =>
+      '${date.day.toString().padLeft(2, '0')}.'
+      '${date.month.toString().padLeft(2, '0')}.${date.year}',
+  onSelected: (selection) => setState(() => period = selection),
+)
+```
+
+Use `onChanged` alone when only the range matters; `showAppPeriodDialog` can be
+called directly to open the picker and await an `AppPeriodSelection?`.
+
+### 6.7 Collapsible filters in a scroll-aware header
+
+Use `AppCollapsibleFilterPanel` inside `AppScrollAwareSection.header` to show a
+toggle with an active-filter count and expandable filter fields. Pass
+`forceVisible: expanded` so a list scroll cannot hide the open panel; the
+header also stays visible while focus is inside it.
+
+```dart
+bool expanded = false;
+
+AppScrollAwareSection(
+  forceVisible: expanded,
+  header: AppCollapsibleFilterPanel(
+    expanded: expanded,
+    onExpandedChanged: (value) => setState(() => expanded = value),
+    showLabel: 'Show all filters',
+    hideLabel: 'Hide filters',
+    activeCount: activeFilters,
+    countLabelBuilder: (count) => 'Show all filters ($count)',
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppSearchField(
+          controller: searchController,
+          label: 'Search',
+          onChanged: setQuery,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        AppPeriodField(
+          label: 'Period',
+          value: period.range,
+          today: DateTime.now(),
+          formatDate: formatDate,
+          onChanged: (_) {},
+          onSelected: (selection) => setState(() => period = selection),
+        ),
+      ],
+    ),
+  ),
+  child: AppListView(children: rows),
+)
+```
+
+The expanded panel is capped to the available height minus `minContentExtent`
+(default 120dp) and scrolls internally; in unbounded parents it grows to its
+content. When placing it inside `AppSection`, pass `panelPadding:
+EdgeInsets.zero` to avoid doubled horizontal padding.
+
+### 6.8 Info card grid
+
+`AppInfoGrid` groups read-only info cells in a single `AppCard` with dividers.
+It adapts to the width of its container: one column below
+`AppSpacing.twoColumnBreakpoint` (600dp), two equal-height columns with a
+vertical divider at or above it, and an odd last cell spans the full row.
+
+```dart
+AppInfoGrid(
+  children: [
+    Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: const [
+          AppText('Capital'),
+          AppMoneyText('1 250 000,00 ₽'),
+        ],
+      ),
+    ),
+    Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: const [AppText('Income'), AppMoneyText('120 000,00 ₽')],
+      ),
+    ),
+    Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: const [AppText('Expense'), AppMoneyText('80 500,00 ₽')],
+      ),
+    ),
+  ],
+)
+```
+
+An empty list renders nothing (no card); cells provide their own inner padding.
+
+### 6.9 Grouped list rows in a card
+
+`AppListCard` wraps list rows in one `AppCard(padding: EdgeInsets.zero)` with
+dividers only between adjacent children, each indented by `dividerIndent`
+(default `AppSpacing.md`) on both sides. An empty list renders nothing; a single
+row has no divider.
+
+```dart
+AppListCard(
+  children: [
+    AppListTile(
+      title: 'Profile',
+      leading: const AppIcon(LucideIcons.user),
+      onTap: () {},
+    ),
+    AppListTile(
+      title: 'Security',
+      leading: const AppIcon(LucideIcons.shield),
+      onTap: () {},
+    ),
+  ],
+)
+```
+
+### 6.10 PIN dots and keypad
+
+`AppPinDots` renders `length` dots with `filled` filled (`primary`, or `error`
+when `hasError`) and exposes the consumer's `semanticsLabel`. `AppPinKeypad`
+renders digits 0–9 and backspace as 64dp semantic buttons with 8dp gaps;
+`backspaceLabel` names the backspace button. Both are presentation-only: PIN
+logic, lockout and biometrics stay in the app.
+
+```dart
+Column(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    AppPinDots(
+      length: 4,
+      filled: pin.length,
+      semanticsLabel: 'Entered ${pin.length} of 4',
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppPinKeypad(
+      onDigit: (digit) => setState(() => pin += digit),
+      onBackspace: () => setState(() => pin = pin.substring(0, pin.length - 1)),
+      backspaceLabel: 'Delete',
+      enabled: !busy,
+    ),
+  ],
+)
+```
+
+### 6.11 Revision history list
+
+`AppRevisionList` renders an append-only list of revisions with a title,
+optional subtitle and diff lines per item, dividers only between items, and a
+single semantic node per item. Pass ready-formatted strings; the package does
+not format dates, money or diffs.
+
+```dart
+AppRevisionList(
+  emptyText: 'No revisions yet',
+  items: const [
+    AppRevisionItem(
+      title: 'Revision 2 · Edited',
+      subtitle: '31.12.2026 · 10:15',
+      lines: ['Amount: 100.00 ₽ → 120.00 ₽'],
+    ),
+    AppRevisionItem(
+      title: 'Revision 1 · Created',
+      subtitle: '30.12.2026 · 09:00',
+    ),
+  ],
+)
+```
+
+### 6.12 Loading skeleton list
+
+`AppSkeletonList` renders a standard list loading placeholder: `itemCount`
+(default 4) full-width `AppSkeleton` blocks of `itemHeight` (default 56) with
+`spacing` (default `AppSpacing.sm`) and outer `padding` (default
+`EdgeInsets.all(AppSpacing.md)`). Blocks are static and excluded from
+semantics; `itemCount: 0` renders nothing. Use `AppSkeleton` directly for
+custom summary/chart structures.
+
+```dart
+const AppSkeletonList(
+  itemCount: 4,
+  itemHeight: 56,
+  spacing: AppSpacing.sm,
+  padding: EdgeInsets.all(AppSpacing.md),
+)
+```
+
+Inside `AppSection` (which already applies horizontal 16dp padding), pass
+`padding: EdgeInsets.zero` to avoid a doubled inset.
+
+### 6.13 Inline status message
+
+`AppInlineMessage` renders a compact inline status/error/hint line without a
+banner container, for use inside forms and sections. Text and icon use
+`resolveStatusToneColor`; without an explicit `icon`, `error` and `warning`
+show a leading default icon so meaning never relies on color alone. Action
+label and callback are passed as a pair and render as a text `AppButton` with a
+≥48dp target; set `liveRegion: true` for dynamic statuses. Use
+`AppWarningBanner` for a bordered banner or `AppErrorState` for a full error
+state with retry.
+
+```dart
+AppInlineMessage(
+  message: 'Could not save the backup',
+  tone: AppStatusTone.error,
+  liveRegion: true,
+  actionLabel: 'Retry',
+  onAction: retryBackup,
+)
+```
+
+### 6.14 Category breakdown section
+
+`AppBreakdownSection` renders a titled section of breakdown groups. Each group
+can show a donut `AppPieChart` (with `centerLabel`, accessible summary and
+reduced-motion support) and rows with a colored badge/icon, label with percent,
+optional `badgeLabel` chip, and right-aligned `AppMoneyText` with `tone`.
+Grouping, sorting and formatting stay in the app; pass ready strings and a
+`share` for slice geometry. Empty groups render nothing unless `emptyText` is
+provided.
+
+```dart
+AppBreakdownSection(
+  title: 'Cashflow breakdown',
+  groups: [
+    AppBreakdownGroup(
+      id: 'expense',
+      title: 'Expenses',
+      centerLabel: 'Expenses',
+      items: const [
+        AppBreakdownItem(
+          id: 1,
+          label: 'Transport',
+          amountText: '3 000,00 ₽',
+          share: 0.75,
+          percentText: '75%',
+          icon: LucideIcons.car,
+          tone: AppMoneyTone.expense,
+        ),
+        AppBreakdownItem(
+          id: 2,
+          label: 'Groceries',
+          amountText: '1 000,00 ₽',
+          share: 0.25,
+          percentText: '25%',
+          icon: LucideIcons.shoppingCart,
+          tone: AppMoneyTone.expense,
+        ),
+      ],
+    ),
+  ],
+)
+```
 
 ## 7. Documentation map
 

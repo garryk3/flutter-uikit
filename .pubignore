@@ -13,5 +13,7 @@ example/pubspec.lock
 .opencode/
 docs/
 AGENTS.md
+PLAN.md
+PLAN_ARCHIVE.md
 opencode.json
 skills-lock.json

@@ -25,7 +25,7 @@ accessibility built into the components.
 
 ```yaml
 dependencies:
-  glfuikit: ^0.3.1
+  glfuikit: ^0.4.0
 ```
 
 Requires Flutter stable and Dart `^3.14.0`. `glfuikit` re-exports the
@@ -189,11 +189,11 @@ All public APIs are exported by `package:glfuikit/glfuikit.dart`.
 
 | Area | Key components |
 |---|---|
-| Layout and content | `AppScaffold`, `AppTopAppBar`, `AppBreadcrumbs`, `AppListView`, `AppGridView`, `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppSection`, `AppCard`, `AppListTile`, `AppDivider`, `AppBox`, `AppText`, `AppIcon`, `AppImage` |
+| Layout and content | `AppScaffold`, `AppTopAppBar`, `AppBreadcrumbs`, `AppListView`, `AppGridView`, `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppInfoGrid`, `AppSection`, `AppCard`, `AppListTile`, `AppListCard`, `AppRevisionList`, `AppDivider`, `AppBox`, `AppText`, `AppIcon`, `AppImage` |
 | Actions and controls | `AppButton` (`filled`/`tonal`/`outlined`/`text`/`destructive`), `AppIconButton`, `AppFloatingActionButton`, `AppSwitch`, `AppCheckbox`, `AppRadioListTile`, `AppSegmentedControl`, `AppChip`, `AppFilterChip`, `AppCategoryChip`, `AppTooltip` |
-| Inputs and filters | `AppTextField`, `AppSearchField`, `AppAmountField`, `AppDatePickerField`, `AppSelect`, `AppMultiSelect`, `AppSelectField`, `AppFormSection`, `AppFilterBar`, `AppFilterField`, `AppColorPicker` |
-| Finance selects and money | `AppCurrencySelect`, `AppCategorySelect`, `AppAssetSelect`, `AppMoneyText`, `AppMoneyDelta`, `AppExchangeRateText`, `AppAmountBlur`, `AppMoneyVisibility`, `AppMetric`, `AppSummaryCard`, `AppCashflowSummary`, `AppGoalCard`, `AppAssetListTile`, `AppOperationListTile`, `AppDateHeader` |
-| Overlays and feedback | `AppDialog` / `showAppDialog`, `AppConfirmDialog`, `AppBottomSheet` / `showAppBottomSheet`, `AppPopupMenu`, `showAppAnchoredPopup`, `showAppSnackBar`, `AppSkeleton`, `AppProgress`, `AppSpinner`, `AppEmptyState`, `AppErrorState`, `AppWarningBanner` |
+| Inputs and filters | `AppTextField`, `AppSearchField`, `AppAmountField`, `AppDatePickerField`, `AppPeriodField` (+ `AppDateRange`, `AppPeriodPreset`, `AppPeriodSelection`, `showAppPeriodDialog`), `AppPinDots`, `AppPinKeypad`, `AppSelect`, `AppMultiSelect`, `AppSelectField`, `AppFormSection`, `AppFilterBar`, `AppFilterField`, `AppCollapsibleFilterPanel`, `AppColorPicker` |
+| Finance selects and money | `AppCurrencySelect`, `AppCategorySelect`, `AppAssetSelect`, `AppMoneyText`, `AppMoneyDelta`, `AppExchangeRateText`, `AppAmountBlur`, `AppMoneyVisibility`, `AppMetric`, `AppSummaryCard`, `AppCashflowSummary`, `AppGoalCard`, `AppAssetListTile`, `AppOperationListTile`, `AppDateHeader`, `AppBreakdownSection` |
+| Overlays and feedback | `AppDialog` / `showAppDialog`, `AppConfirmDialog`, `AppBottomSheet` / `showAppBottomSheet`, `AppPopupMenu`, `showAppAnchoredPopup`, `showAppSnackBar`, `AppSkeleton`, `AppSkeletonList`, `AppProgress`, `AppSpinner`, `AppEmptyState`, `AppErrorState`, `AppWarningBanner`, `AppInlineMessage` |
 | Charts | `AppChartFrame`, `AppChartLegend`, `AppChartTooltip`, `AppLineChart`, `AppCashflowChart`, `AppPieChart` and their presentation models |
 | Navigation | `AppNavigationBar`, `AppNavigationDestination`, `AppNavigationBackScope` |
 

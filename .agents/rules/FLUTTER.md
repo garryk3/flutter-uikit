@@ -63,5 +63,11 @@ dictionaries).
 
 ## Documentation & Example
 * `doc/` holds the public component contracts and design rules. When a widget contract, token or pattern changes, update the matching `doc/*.md` file.
+* **Every new public component/API ships with two documentation layers and runnable examples:**
+  - **For people:** the component is in the `doc/guide.md` and/or `README.md` catalog with at least one concrete usage example.
+  - **For agents/developers:** the matching `doc/*.md` contract contains the actual signature, behavior/constraints, accessibility notes and at least one usage example; `doc/README.md` component map is updated.
+  - **Runnable example:** `example/lib/main.dart` demonstrates the component using `package:glfuikit/glfuikit.dart`; the example stays analyzable and covered by `example/test/`.
+  - **History/strings:** add a user-visible `CHANGELOG.md` entry; widget-owned strings use `UIKitStrings`/`RuUIKitStrings` or explicit parameters.
+  Missing either layer or usage examples is a release blocker for `release-manager`.
 * Keep `example/lib/main.dart` compiling and demonstrating the public API; CI analyzes the example.
 * Update `CHANGELOG.md` for user-visible changes. Keep `README.md` quickstart and snippets accurate.

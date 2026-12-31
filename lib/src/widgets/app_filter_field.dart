@@ -27,6 +27,8 @@ class AppFilterField extends StatelessWidget {
     this.onReset,
     this.resetTooltip = 'Сбросить фильтры',
     this.icon = LucideIcons.filter,
+    this.enabled = true,
+    this.placeholderAsValue = false,
   });
 
   /// Подпись пустого поля («Все фильтры»).
@@ -49,16 +51,47 @@ class AppFilterField extends StatelessWidget {
 
   final IconData icon;
 
+  /// Разрешает открытие поля; при `false` поле показывает disabled-состояние,
+  /// не получает tap-action и сообщает Semantics `enabled: false`.
+  final bool enabled;
+
+  /// Показывать [placeholder] как выбранное значение (`bodyLarge/onSurface`)
+  /// вместо приглушённого placeholder пустого фильтра. Используется
+  /// `AppPeriodField`.
+  final bool placeholderAsValue;
+
   @override
   Widget build(BuildContext context) {
     final theme = AppTheme.of(context);
     final scheme = theme.colorScheme;
     final empty = chips.isEmpty;
+    final effectiveOnTap = enabled ? onTap : null;
+    final effectiveOnReset = enabled ? onReset : null;
+    final placeholderColor = enabled
+        ? (placeholderAsValue ? scheme.onSurface : scheme.onSurfaceVariant)
+        : scheme.onSurface.withValues(alpha: 0.38);
+    final iconColor = enabled
+        ? scheme.onSurfaceVariant
+        : scheme.onSurface.withValues(alpha: 0.38);
+    final decoration = WidgetStateProperty.resolveWith<Decoration>((states) {
+      final disabled = !enabled || states.contains(WidgetState.disabled);
+      return BoxDecoration(
+        color: scheme.surfaceContainerHighest.withValues(
+          alpha: disabled ? 0.2 : 0.4,
+        ),
+        border: Border.all(
+          color: disabled ? scheme.outlineVariant : scheme.outline,
+        ),
+        borderRadius: AppRadii.input,
+      );
+    });
     return AppShadcnLocalTheme(
       child: Semantics(
         container: true,
         button: true,
+        enabled: enabled,
         label: semanticLabel,
+        onTap: effectiveOnTap,
         // Пустое поле: подпись кнопки — «Фильтры», плейсхолдер не дублируем
         // в семантике. С чипами — читаются и значения (22.77).
         excludeSemantics: empty && onReset == null,
@@ -67,14 +100,9 @@ class AppFilterField extends StatelessWidget {
             minHeight: AppSpacing.controlHeight,
           ),
           child: Clickable(
-            onPressed: onTap,
-            decoration: WidgetStatePropertyAll<Decoration>(
-              BoxDecoration(
-                color: scheme.surfaceContainerHighest.withValues(alpha: 0.4),
-                border: Border.all(color: scheme.outline),
-                borderRadius: AppRadii.input,
-              ),
-            ),
+            enabled: enabled,
+            onPressed: effectiveOnTap,
+            decoration: decoration,
             // Горизонтальный padding без вертикального: компактные чипсы
             // 28dp центрируются в поле высотой 36dp, а крестик сброса
             // получает высоту 36dp и ширину 48dp без роста поля (29.9).
@@ -88,17 +116,13 @@ class AppFilterField extends StatelessWidget {
                   child: empty
                       ? Row(
                           children: <Widget>[
-                            Icon(
-                              icon,
-                              size: 18,
-                              color: scheme.onSurfaceVariant,
-                            ),
+                            Icon(icon, size: 18, color: iconColor),
                             const SizedBox(width: AppSpacing.xs),
                             Expanded(
                               child: AppText(
                                 placeholder,
                                 style: theme.textTheme.bodyLarge.copyWith(
-                                  color: scheme.onSurfaceVariant,
+                                  color: placeholderColor,
                                 ),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -120,10 +144,12 @@ class AppFilterField extends StatelessWidget {
                     child: Semantics(
                       container: true,
                       button: true,
+                      enabled: enabled,
                       label: resetTooltip,
+                      onTap: effectiveOnReset,
                       excludeSemantics: true,
                       child: AppInkWell(
-                        onTap: onReset,
+                        onTap: effectiveOnReset,
                         borderRadius: BorderRadius.circular(AppRadii.sm),
                         child: SizedBox(
                           width: AppSpacing.minTouchTarget,
@@ -132,7 +158,9 @@ class AppFilterField extends StatelessWidget {
                             child: Icon(
                               LucideIcons.x,
                               size: 18,
-                              color: scheme.onSurfaceVariant,
+                              color: enabled
+                                  ? scheme.onSurfaceVariant
+                                  : iconColor,
                             ),
                           ),
                         ),

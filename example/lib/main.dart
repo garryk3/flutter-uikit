@@ -62,7 +62,19 @@ class GalleryScreen extends StatefulWidget {
 class _GalleryScreenState extends State<GalleryScreen> {
   int _selectedIndex = 0;
   bool _notifications = true;
+  bool _filtersExpanded = false;
+  String _pin = '';
+  String _filterKind = 'all';
+  String _filterQuery = '';
   String _currency = 'RUB';
+  late AppDateRange _period = AppDateRange(
+    start: DateTime(DateTime.now().year, DateTime.now().month, 1),
+    end: DateTime.now(),
+  );
+
+  static String _formatDate(DateTime date) =>
+      '${date.day.toString().padLeft(2, '0')}.'
+      '${date.month.toString().padLeft(2, '0')}.${date.year}';
 
   static const _titles = <String>[
     'Компоненты',
@@ -120,6 +132,18 @@ class _GalleryScreenState extends State<GalleryScreen> {
 
   void _toast(String message) => showAppSnackBar(context, message: message);
 
+  Widget _infoCell(String title, String value) => Padding(
+    padding: const EdgeInsets.all(AppSpacing.sm),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AppText(title),
+        const SizedBox(height: AppSpacing.xxs),
+        AppMoneyText(value),
+      ],
+    ),
+  );
+
   List<Widget> _componentsTab() => [
     AppSection(
       header: 'Кнопки',
@@ -166,6 +190,17 @@ class _GalleryScreenState extends State<GalleryScreen> {
     ),
     const SizedBox(height: AppSpacing.lg),
     AppSection(
+      header: 'Информационная сетка',
+      child: AppInfoGrid(
+        children: [
+          _infoCell('Капитал', '1 250 000,00 ₽'),
+          _infoCell('Доход', '120 000,00 ₽'),
+          _infoCell('Расход', '80 500,00 ₽'),
+        ],
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
       header: 'Поля',
       child: Column(
         children: [
@@ -185,7 +220,83 @@ class _GalleryScreenState extends State<GalleryScreen> {
               AppSelectItem(value: 'EUR', label: 'Евро'),
             ],
           ),
+          const SizedBox(height: AppSpacing.sm),
+          AppPeriodField(
+            label: 'Период',
+            value: _period,
+            today: DateTime.now(),
+            earliest: DateTime(2020, 1, 1),
+            formatDate: _formatDate,
+            onChanged: (range) => setState(() => _period = range),
+          ),
         ],
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
+      header: 'PIN-код',
+      child: Column(
+        children: [
+          AppPinDots(
+            length: 4,
+            filled: _pin.length,
+            semanticsLabel: 'Введено ${_pin.length} из 4',
+          ),
+          const SizedBox(height: AppSpacing.md),
+          AppPinKeypad(
+            onDigit: (digit) {
+              if (_pin.length < 4) setState(() => _pin += digit);
+            },
+            onBackspace: () {
+              if (_pin.isNotEmpty) {
+                setState(() => _pin = _pin.substring(0, _pin.length - 1));
+              }
+            },
+            backspaceLabel: 'Стереть',
+          ),
+        ],
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
+      header: 'Сворачиваемые фильтры',
+      child: AppCollapsibleFilterPanel(
+        expanded: _filtersExpanded,
+        onExpandedChanged: (value) => setState(() => _filtersExpanded = value),
+        showLabel: 'Показать все фильтры',
+        hideLabel: 'Скрыть фильтры',
+        activeCount:
+            (_filterQuery.isNotEmpty ? 1 : 0) + (_filterKind != 'all' ? 1 : 0),
+        countLabelBuilder: (count) => 'Показать все фильтры ($count)',
+        panelPadding: EdgeInsets.zero,
+        leading: AppSegmentedControl<String>(
+          segments: const [
+            AppSegment(value: 'all', label: 'Все'),
+            AppSegment(value: 'income', label: 'Доходы'),
+            AppSegment(value: 'expense', label: 'Расходы'),
+          ],
+          selected: {_filterKind},
+          onSelectionChanged: (values) =>
+              setState(() => _filterKind = values.first),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AppTextField(
+              label: 'Поиск по операциям',
+              hint: 'Например, продукты',
+              onChanged: (value) => setState(() => _filterQuery = value),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            AppText(
+              'Вид операции: ${switch (_filterKind) {
+                'income' => 'доходы',
+                'expense' => 'расходы',
+                _ => 'все',
+              }}',
+            ),
+          ],
+        ),
       ),
     ),
   ];
@@ -211,6 +322,69 @@ class _GalleryScreenState extends State<GalleryScreen> {
             leading: const AppIcon(LucideIcons.wallet),
             trailing: const AppMoneyText('5 000,00 ₽'),
             onTap: () => _toast('Открыты наличные'),
+          ),
+        ],
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
+      header: 'Загрузка списка',
+      child: const AppSkeletonList(
+        itemCount: 4,
+        itemHeight: 56,
+        spacing: AppSpacing.sm,
+        padding: EdgeInsets.zero,
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
+      header: 'Карточка списка',
+      child: AppListCard(
+        children: [
+          AppListTile(
+            key: const Key('list-card-profile'),
+            title: 'Профиль',
+            subtitle: 'Имя и аватар',
+            leading: const AppIcon(LucideIcons.user),
+            trailing: const AppIcon(LucideIcons.chevronRight),
+            onTap: () => _toast('Открыт профиль'),
+          ),
+          AppListTile(
+            key: const Key('list-card-security'),
+            title: 'Безопасность',
+            subtitle: 'PIN и биометрия',
+            leading: const AppIcon(LucideIcons.shield),
+            trailing: AppPopupMenu<String>(
+              tooltip: 'Действия',
+              items: const <AppPopupMenuItem<String>>[
+                AppPopupMenuItem<String>(value: 'edit', label: 'Изменить'),
+                AppPopupMenuItem<String>(value: 'archive', label: 'В архив'),
+              ],
+              onSelected: (value) => _toast('Выбрано: $value'),
+            ),
+          ),
+          AppListTile(
+            title: 'Уведомления',
+            subtitle: 'Push и письма',
+            leading: const AppIcon(LucideIcons.bell),
+            onTap: () => _toast('Открыты уведомления'),
+          ),
+        ],
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
+      header: 'История ревизий',
+      child: const AppRevisionList(
+        items: [
+          AppRevisionItem(
+            title: 'Ревизия 2 · Изменение',
+            subtitle: '31.12.2026 · 10:15',
+            lines: ['Сумма: 100,00 ₽ → 120,00 ₽', 'Комментарий: обед → ужин'],
+          ),
+          AppRevisionItem(
+            title: 'Ревизия 1 · Создание',
+            subtitle: '30.12.2026 · 09:00',
           ),
         ],
       ),
@@ -263,6 +437,54 @@ class _GalleryScreenState extends State<GalleryScreen> {
       ),
     ),
     const SizedBox(height: AppSpacing.lg),
+    AppBreakdownSection(
+      title: 'Структура операций',
+      groups: const [
+        AppBreakdownGroup(
+          id: 'expense',
+          title: 'Расходы',
+          centerLabel: 'Расходы',
+          items: [
+            AppBreakdownItem(
+              id: 'transport',
+              label: 'Транспорт',
+              amountText: '30 000,00 ₽',
+              share: 0.6,
+              percentText: '60%',
+              icon: LucideIcons.car,
+              tone: AppMoneyTone.expense,
+            ),
+            AppBreakdownItem(
+              id: 'food',
+              label: 'Продукты',
+              amountText: '20 000,00 ₽',
+              share: 0.4,
+              percentText: '40%',
+              icon: LucideIcons.shoppingCart,
+              tone: AppMoneyTone.expense,
+            ),
+          ],
+        ),
+        AppBreakdownGroup(
+          id: 'income',
+          title: 'Доходы',
+          showPie: false,
+          items: [
+            AppBreakdownItem(
+              id: 'salary',
+              label: 'Зарплата',
+              amountText: '120 000,00 ₽',
+              share: 1,
+              percentText: '100%',
+              icon: LucideIcons.briefcase,
+              tone: AppMoneyTone.income,
+              badgeLabel: 'Основной',
+            ),
+          ],
+        ),
+      ],
+    ),
+    const SizedBox(height: AppSpacing.lg),
     AppSection(
       header: 'Прогресс цели',
       child: AppGoalCard(
@@ -296,6 +518,31 @@ class _GalleryScreenState extends State<GalleryScreen> {
             label: 'Уведомления',
             value: _notifications,
             onChanged: (value) => setState(() => _notifications = value),
+          ),
+        ],
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
+      header: 'Inline-сообщения',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const AppInlineMessage(
+            message: 'Черновик сохранён',
+            tone: AppStatusTone.success,
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          AppInlineMessage(
+            message: 'Резервная копия не настроена',
+            tone: AppStatusTone.warning,
+            actionLabel: 'Настроить',
+            onAction: () => _toast('Настройка резервной копии'),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          const AppInlineMessage(
+            message: 'Не удалось подключиться к серверу',
+            tone: AppStatusTone.error,
           ),
         ],
       ),

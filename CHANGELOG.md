@@ -1,3 +1,63 @@
+## 0.4.0
+
+- Added `AppBreakdownSection` (`AppBreakdownGroup`, `AppBreakdownItem`): a
+  titled category breakdown with optional donut chart per group, colored
+  badge/icon and label/percent, optional badge chip, tone-aware right-aligned
+  amounts, merged row semantics and narrow-width stacking.
+- Added `AppSkeletonList`: a standard primary-loading placeholder list that
+  renders `itemCount` (default 4) full-width `AppSkeleton` blocks of
+  `itemHeight` (default 56) with token-driven `spacing` and `padding`,
+  `itemCount: 0` renders nothing, and blocks stay excluded from semantics.
+- Added `AppInlineMessage`: a compact inline status/error/hint line without a
+  banner container, with `AppStatusTone` coloring via `resolveStatusToneColor`,
+  tone-default leading icons for error/warning, optional paired text action
+  (`AppButton` with ≥48dp target), `liveRegion` and `semanticLabel` support.
+- Added `AppRevisionItem` and `AppRevisionList`: an append-only revision
+  history list with title/subtitle/diff lines per item, dividers between
+  items, one merged semantic node per item, and an optional empty-state text.
+- Added `AppPinDots` and `AppPinKeypad`: a PIN dots indicator (`length`,
+  `filled`, `semanticsLabel`, `hasError`) and a 0–9/backspace keypad whose
+  digit/backspace keys are individual semantic buttons with ≥48dp targets and
+  ≥8dp gaps, disabled callbacks when `enabled: false`, and token-driven
+  `AppSpacing.pinDotSize`/`AppSpacing.pinKeySize` sizing.
+- Added `AppListCard`: a card that groups list rows (`AppListTile`) in a
+  single `AppCard` with zero padding, a stretched column and dividers only
+  between adjacent children with matching `dividerIndent`; an empty list
+  renders nothing and a single row has no divider.
+- Added `AppInfoGrid`: a single `AppCard` info grid that switches between one
+  column and two equal-height columns with dividers based on its container
+  width (600dp breakpoint), spans an odd last cell across the row, and renders
+  nothing for an empty list.
+- Added `AppCollapsibleFilterPanel`: a collapsible filter section with an
+  `AppButton` toggle (`Semantics(expanded:)`), optional `leading` block and
+  active-filter count via `countLabelBuilder`. The expanded panel is limited
+  to the available height minus `minContentExtent`, scrolls internally without
+  leaking scroll notifications to `AppScrollAwareArea`, and skips its size
+  animation under reduced motion. Collapsed content stays mounted via
+  `Offstage`/`TickerMode`/`ExcludeFocus` to preserve uncontrolled field state
+  without keeping focus or semantics, and the panel keeps a minimum
+  touch-target height on short screens.
+- `AppScrollAwareSection` now keeps its header visible while focus is inside
+  it (OR-ing that with external `forceVisible`) and bounds the header to the
+  section height so nested collapsible filter panels can limit their scroll.
+- Added `AppPeriodField`, `AppDateRange`, `AppPeriodPreset`,
+  `AppPeriodSelection` and `showAppPeriodDialog`: a period filter field that
+  shows an exact `start–end` range and opens a dialog with Month / Year / All
+  time presets and a custom date range. Date formatting is delegated to the
+  consumer via `formatDate`; custom picks are bounded by `earliest` and
+  `today`; `onSelected` and `onChanged` are optional (one required), trigger
+  and disabled state expose proper semantics, and `from`/`to` labels default
+  via `UIKitStrings.periodFrom/periodTo`. Presets and range fields stack on
+  narrow widths and large text scale; dialog title uses `titleLarge`.
+- Added `AppSpacing.dividerThickness` (1dp), used by `AppDivider` and
+  `AppInfoGrid`; `AppPinDots` empty dots use `onSurfaceVariant` for ≥3:1
+  non-text contrast, and `AppInlineMessage` exposes message and action as
+  separate semantic nodes. `AppFilterField` gained `enabled` (disabled
+  styling/semantics without tap action) and `placeholderAsValue`;
+  `AppButton`/`AppChip` no longer duplicate labels or add false tap actions
+  in Semantics. Added `UIKitStrings.periodFrom/periodTo` for period dialog
+  range labels.
+
 ## 0.3.1
 
 - `AppDatePickerField`: fixed the date picker dialog overflowing narrow mobile
