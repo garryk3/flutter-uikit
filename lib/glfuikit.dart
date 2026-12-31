@@ -59,6 +59,7 @@ export 'package:glfuikit/src/widgets/app_form_section.dart';
 export 'package:glfuikit/src/widgets/app_goal_card.dart';
 export 'package:glfuikit/src/widgets/app_grid_view.dart';
 export 'package:glfuikit/src/widgets/app_icon.dart';
+export 'package:glfuikit/src/widgets/app_info_grid.dart';
 export 'package:glfuikit/src/widgets/app_icon_button.dart';
 export 'package:glfuikit/src/widgets/app_image.dart';
 export 'package:glfuikit/src/widgets/app_ink_well.dart';

@@ -128,6 +128,18 @@ class _GalleryScreenState extends State<GalleryScreen> {
 
   void _toast(String message) => showAppSnackBar(context, message: message);
 
+  Widget _infoCell(String title, String value) => Padding(
+    padding: const EdgeInsets.all(AppSpacing.sm),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AppText(title),
+        const SizedBox(height: AppSpacing.xxs),
+        AppMoneyText(value),
+      ],
+    ),
+  );
+
   List<Widget> _componentsTab() => [
     AppSection(
       header: 'Кнопки',
@@ -170,6 +182,17 @@ class _GalleryScreenState extends State<GalleryScreen> {
             ),
           ],
         ),
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
+      header: 'Информационная сетка',
+      child: AppInfoGrid(
+        children: [
+          _infoCell('Капитал', '1 250 000,00 ₽'),
+          _infoCell('Доход', '120 000,00 ₽'),
+          _infoCell('Расход', '80 500,00 ₽'),
+        ],
       ),
     ),
     const SizedBox(height: AppSpacing.lg),

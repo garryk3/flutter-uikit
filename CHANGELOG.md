@@ -1,5 +1,9 @@
 ## 0.4.0
 
+- Added `AppInfoGrid`: a single `AppCard` info grid that switches between one
+  column and two equal-height columns with dividers based on its container
+  width (600dp breakpoint), spans an odd last cell across the row, and renders
+  nothing for an empty list.
 - Added `AppPeriodField`, `AppDateRange`, `AppPeriodPreset`,
   `AppPeriodSelection` and `showAppPeriodDialog`: a period filter field that
   shows an exact `start–end` range and opens a dialog with Month / Year / All

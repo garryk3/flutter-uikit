@@ -71,7 +71,7 @@ API и дизайн-правила для разработчиков пакет�
 | `AppScaffold`, `AppTopAppBar`, `AppBreadcrumbs` | Каркас экрана, шапка, хлебные крошки |
 | `AppBottomInset`, `AppBottomSheet` | Единый нижний отступ над плавающим баром/FAB; шторка |
 | `AppScrollAwareArea`/`AppScrollAwareHeader`, `AppScrollAwareSection` | Закреплённые фильтры/табы, скрывающиеся при скролле |
-| `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppListView`, `AppGridView` | Адаптивная и список/сетка layout-обёртки |
+| `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppInfoGrid`, `AppListView`, `AppGridView` | Адаптивная и список/сетка layout-обёртки, информационная карточка-сетка |
 | `AppSection`/`AppSectionHeader`, `AppCard`, `AppInkWell` | Секции и поверхности контента |
 | `AppListTile`, `AppFormSection` | Строки списков и группировка форм |
 | `AppNavigationBar`, `AppNavigationDestination`, `AppNavigationBackScope` | Универсальная нижняя навигация с произвольными иконками/destinations/callback |
