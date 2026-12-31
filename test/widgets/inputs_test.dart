@@ -1163,6 +1163,54 @@ void main() {
         expect(tester.takeException(), isNull);
       },
     );
+
+    testWidgets(
+      'disabled: Semantics enabled=false, без tap action, приглушённая рамка',
+      (tester) async {
+        final handle = tester.ensureSemantics();
+        var taps = 0;
+        await tester.pumpWidget(
+          testApp(
+            Align(
+              alignment: Alignment.topLeft,
+              child: SizedBox(
+                width: 320,
+                child: AppFilterField(
+                  placeholder: 'Все фильтры',
+                  semanticLabel: 'Фильтры',
+                  enabled: false,
+                  onTap: () => taps++,
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+
+        final node = tester.getSemantics(find.bySemanticsLabel('Фильтры'));
+        expect(node.flagsCollection.isButton, isTrue);
+        expect(node.flagsCollection.isEnabled.toBoolOrNull(), isFalse);
+        expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isFalse);
+
+        final clickable = tester.widget<shadcn.Clickable>(
+          find.descendant(
+            of: find.byType(AppFilterField),
+            matching: find.byType(shadcn.Clickable),
+          ),
+        );
+        expect(clickable.enabled, isFalse);
+        final decoration =
+            clickable.decoration!.resolve(<WidgetState>{})! as BoxDecoration;
+        final scheme = AppTheme.of(tester.element(find.byType(AppFilterField)))
+            .colorScheme;
+        expect((decoration.border! as Border).top.color, scheme.outlineVariant);
+
+        await tester.tap(find.text('Все фильтры'), warnIfMissed: false);
+        await tester.pump();
+        expect(taps, 0);
+        handle.dispose();
+      },
+    );
   });
 
   group('AppFormSection', () {

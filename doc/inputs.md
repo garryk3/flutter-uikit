@@ -168,19 +168,19 @@ final class AppPeriodSelection {
 class AppPeriodField extends StatelessWidget {
   const AppPeriodField({
     super.key, required this.value, required this.today, this.earliest,
-    required this.formatDate, required this.onChanged, this.onSelected,
+    required this.formatDate, this.onChanged, this.onSelected,
     this.label, this.enabled = true,
-    this.fromLabel = 'С', this.toLabel = 'По',
-  });
+    this.fromLabel, this.toLabel,
+  }) : assert(onChanged != null || onSelected != null);
   final AppDateRange value;
   final DateTime today;
   final DateTime? earliest;
   final String Function(DateTime date) formatDate;
-  final ValueChanged<AppDateRange> onChanged;
+  final ValueChanged<AppDateRange>? onChanged;
   final ValueChanged<AppPeriodSelection>? onSelected;
   final String? label;
   final bool enabled;
-  final String fromLabel, toLabel;
+  final String? fromLabel, toLabel;
 }
 
 Future<AppPeriodSelection?> showAppPeriodDialog(
@@ -190,8 +190,8 @@ Future<AppPeriodSelection?> showAppPeriodDialog(
   DateTime? earliest,
   required String Function(DateTime date) formatDate,
   double? anchorLeft,
-  String fromLabel = 'С',
-  String toLabel = 'По',
+  String? fromLabel,
+  String? toLabel,
 });
 ```
 
@@ -202,12 +202,19 @@ Future<AppPeriodSelection?> showAppPeriodDialog(
 диапазон из двух `AppDatePickerField`. Границы `AppDateRange` включительные и
 нормализуются `AppDateRange.between`; выбор пресета сразу возвращает
 `AppPeriodSelection` и закрывает диалог, «Готово» возвращает `custom` с черновиком.
-Заголовок диалога — `titleLarge`; на ширине <300dp или text scale >1.15 пресеты
-складываются в столбец, а поля диапазона — в столбец при ширине <340dp
-или text scale >1.15, чтобы подписи не обрезались. Триггер — `AppFilterField`
-с семантикой «подпись/диапазон»; `enabled: false` не открывает диалог.
-Если задан `onSelected`, вызывается только он и получает и диапазон, и пресет
-(`AppPeriodSelection`); `onChanged` в этом случае не вызывается.
+Поля custom-диапазона ограничены `earliest ?? 1900-01-01`…`today` (будущие даты
+и даты вне `earliest` disabled; `today` — верхняя граница). Заголовок диалога —
+`titleLarge`; на ширине <300dp или text scale >1.15 пресеты складываются в
+столбец, а поля диапазона — в столбец при ширине <340dp или text scale >1.15,
+чтобы подписи не обрезались. Подписи `«С»/«По»` по умолчанию берутся из
+`UIKitStrings.periodFrom/periodTo` (переопределяются `fromLabel`/`toLabel`).
+Триггер — `AppFilterField` с семантикой «подпись/диапазон», значением
+`bodyLarge/onSurface` (не приглушённым placeholder-ом), `Semantics(button: true,
+enabled: enabled)` и tap-action; при `enabled: false` поле визуально и
+семантически disabled и не открывает диалог. Нужен хотя бы один из
+`onChanged`/`onSelected` (assert). Если задан `onSelected`, вызывается только он
+и получает и диапазон, и пресет (`AppPeriodSelection`); `onChanged` в этом
+случае не вызывается.
 
 Пример использования (диапазон и пресет хранятся в состоянии экрана):
 
@@ -220,7 +227,6 @@ AppPeriodField(
   formatDate: (date) =>
       '${date.day.toString().padLeft(2, '0')}.'
       '${date.month.toString().padLeft(2, '0')}.${date.year}',
-  onChanged: (_) {}, // не вызывается, потому что передан onSelected
   onSelected: (selection) => setState(() => period = selection),
 )
 ```
@@ -350,11 +356,14 @@ class AppFilterField extends StatelessWidget {
     this.chips = const <Widget>[], this.onTap,
     this.onReset, this.resetTooltip = 'Сбросить фильтры',
     this.icon = LucideIcons.filter,
+    this.enabled = true,
+    this.placeholderAsValue = false,
   });
   final String placeholder, semanticLabel, resetTooltip;
   final List<Widget> chips;
   final VoidCallback? onTap, onReset;
   final IconData icon;
+  final bool enabled, placeholderAsValue;
 }
 ```
 
@@ -367,6 +376,11 @@ class AppFilterField extends StatelessWidget {
 (≥24dp WCAG 2.2), вне компактного — 48dp ширины.
 `onReset` добавляет крестик общего сброса в правом краю поля рядом с чипами
 (отступ `AppSpacing.xs`); тап по нему не открывает попап фильтров.
+Поле экспортирует `Semantics(button: true, enabled: enabled, onTap: ...)`:
+включённый триггер имеет `SemanticsAction.tap`, disabled — `enabled: false`, без
+tap-action и с приглушёнными фоном/рамкой/текстом/иконкой. `placeholderAsValue`
+показывает текст значением (`bodyLarge/onSurface`) вместо placeholder;
+используется `AppPeriodField`.
 
 ```dart
 class AppSegment<T> {
@@ -474,11 +488,15 @@ FormSection задаёт компактный rhythm 12dp, errors не сдви�
 В ограниченном по высоте контексте (`AppScrollAwareSection`, тело экрана)
 `LayoutBuilder` + `Flexible` ограничивают раскрытую панель остатком высоты после
 `leading`/переключателя минус `minContentExtent`, сохраняя минимальную высоту для
-контента под шапкой; панель прокручивается внутри через `SingleChildScrollView`
-с `panelPadding`, а её `ScrollNotification` гасятся и не всплывают к
-`AppScrollAwareArea`. В неограниченном контексте (например, внутри `AppListView`)
-панель не ограничивает высоту и растёт по содержимому. Анимация `AnimatedSize`
-отключается при `MediaQuery.disableAnimationsOf` (рендерится без `AnimatedSize`).
+контента под шапкой (не меньше `AppSpacing.minTouchTarget`, чтобы на коротком
+экране панель не сжималась до нуля); панель прокручивается внутри через
+`SingleChildScrollView` с `panelPadding`, а её `ScrollNotification` гасятся и не
+всплывают к `AppScrollAwareArea`. Свёрнутый `child` остаётся в дереве через
+`Offstage`/`TickerMode`, поэтому неконтролируемые поля сохраняют введённое
+состояние, но скрыты от семантики и тапов. В неограниченном контексте (например,
+внутри `AppListView`) панель не ограничивает высоту и растёт по содержимому.
+Анимация `AnimatedSize` отключается при `MediaQuery.disableAnimationsOf`
+(рендерится без `AnimatedSize`).
 В паре с `AppScrollAwareSection` передавайте `forceVisible: expanded`, чтобы
 раскрытая панель не скрывалась при скролле списка (фокус внутри шапки
 удерживается секцией автоматически).

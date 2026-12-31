@@ -331,7 +331,8 @@ AppInfoGrid(
 `AppRevisionList` — append-only список ревизий (`AppRevisionItem`: `title`,
 `subtitle`, `lines`) с вертикальным отступом `AppSpacing.sm` у элемента и
 `AppDivider` только между соседними элементами. Заголовок — `titleSmall`,
-подзаголовок — `bodySmall` цветом `onSurfaceVariant`, строки diff — `bodySmall`.
+подзаголовок — `bodySmall` цветом `onSurfaceVariant`, строки diff — `bodySmall`
+с tabular figures.
 Каждый элемент объединён `MergeSemantics`, поэтому заголовок, подзаголовок и
 строки читаются по порядку без дублирования. Пустой список показывает
 `emptyText` (если задан) стилем `bodySmall`/`onSurfaceVariant` или
@@ -596,7 +597,9 @@ class AppChip extends StatelessWidget {
 `AppSpacing.filterChipHeight` (28dp) — для поля «Все фильтры», чтобы один ряд
 чипсов не увеличивал высоту поля относительно пустого (36dp); крестик
 компактного чипа 28dp (≥24dp WCAG 2.2), крестик обычного удаляемого чипа —
-48dp ширины (высота чипа 36dp).
+48dp ширины (высота чипа 36dp). Неинтерактивный `AppChip`
+(`onSelected == null`, `onDeleted == null`) — статический бейдж: его `label`
+доступен в Semantics без tap/focus-action.
 
 class AppTooltip extends StatelessWidget {
   const AppTooltip({
@@ -639,7 +642,9 @@ height: itemHeight)` (по умолчанию 56) с вертикальным з
 (по умолчанию `AppSpacing.sm`) и внешним отступом `padding` (по умолчанию
 `EdgeInsets.all(AppSpacing.md)`). При `itemCount: 0` рендерится
 `SizedBox.shrink()` (без отступа); статичные заглушки наследуют
-`ExcludeSemantics` от `AppSkeleton` и не анимируются. Для нестандартных
+`ExcludeSemantics` от `AppSkeleton` и не анимируются. Внутри `AppSection`
+(он уже задаёт 16dp горизонтального отступа) передавайте
+`padding: EdgeInsets.zero`, иначе получится двойной отступ; для нестандартных
 блоков (summary, графики) используется `AppSkeleton` напрямую.
 
 ```dart
@@ -747,16 +752,17 @@ lazy list и не используется как замена первично�
 
 `AppPinDots` — индикатор PIN из `length` точек (`AppSpacing.pinDotSize` 14dp,
 зазор `AppSpacing.xs`): заполненные точки `primary`, при `hasError` — `error`,
-пустые — `outline`; при нехватке ширины точки переносятся (`Wrap`). Ошибка не
-передаётся только цветом: потребитель показывает текст и передаёт готовую строку
-`semanticsLabel`; `length > 0`, `filled` в `0..length` (assert + clamp).
-`AppPinKeypad` — клавиатура 0–9 и стирание: круглые клавиши
-`AppSpacing.pinKeySize` (64dp ≥ 48dp) с зазором `AppSpacing.xs` (≥ 8dp); каждая
-клавиша — отдельная семантическая кнопка (`semanticLabel` цифры или
-`backspaceLabel`), визуальные текст/иконка исключены через `ExcludeSemantics`.
-При `enabled: false` callback не вызываются, а кнопки остаются видимыми и
-semantics disabled. Логика PIN, lockout, биометрия и длина кода остаются в
-приложении.
+пустые — `onSurfaceVariant` (контраст к surface ≥3:1 в обеих темах); при
+нехватке ширины точки переносятся (`Wrap`). Ошибка не передаётся только цветом:
+потребитель показывает текст и передаёт готовую строку `semanticsLabel`;
+`length > 0`, `filled` в `0..length` (assert + clamp).
+`AppPinKeypad` — клавиатура 0–9 и стирание: клавиши
+`AppSpacing.pinKeySize` (64dp ≥ 48dp) с зазором `AppSpacing.xs` (≥ 8dp) и
+круглой областью нажатия/рябью; каждая клавиша — отдельная семантическая
+кнопка (`semanticLabel` цифры или `backspaceLabel`), визуальные текст/иконка
+исключены через `ExcludeSemantics`. При `enabled: false` callback не
+вызываются, клавиши приглушены и semantics disabled. Логика PIN, lockout,
+биометрия и длина кода остаются в приложении.
 
 ```dart
 Column(
@@ -843,8 +849,9 @@ class AppColorPicker extends StatelessWidget {
   заголовок/подзаголовок/строки без дублей, длинные строки 320dp/1.3 без
   overflow, светлая/тёмная темы.
 - AppPinDots: `length` точек, `filled` цветом `primary`, `hasError` — `error`,
-  пустые — `outline`, `Semantics(label: semanticsLabel)`, assert на
-  `length <= 0`/`filled` вне диапазона, перенос на 320dp/1.3, светлая/тёмная темы.
+  пустые — `onSurfaceVariant` (контраст ≥3:1 в обеих темах),
+  `Semantics(label: semanticsLabel)`, assert на `length <= 0`/`filled` вне
+  диапазона, перенос на 320dp/1.3, светлая/тёмная темы.
 - AppPinKeypad: все цифры 0–9 и backspace вызывают callbacks ровно один раз,
   `enabled: false` блокирует callbacks и отдаёт Semantics disabled, каждая
   клавиша — отдельная семантическая кнопка без дублирования текста/иконки,

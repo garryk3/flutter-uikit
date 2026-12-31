@@ -33,19 +33,25 @@ final class AppDateRange {
     );
   }
 
+  /// Первый день диапазона (включительно, date-only).
   final DateTime start;
+
+  /// Последний день диапазона (включительно, date-only).
   final DateTime end;
 
+  /// Проверяет, входит ли календарный день [date] в диапазон.
   bool contains(DateTime date) {
     final day = _dateOnly(date);
     return !day.isBefore(start) && !day.isAfter(end);
   }
 
+  /// Сравнивает диапазоны по границам [start] и [end].
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is AppDateRange && other.start == start && other.end == end;
 
+  /// Хеш границ диапазона.
   @override
   int get hashCode => Object.hash(start, end);
 
@@ -57,7 +63,10 @@ final class AppDateRange {
 final class AppPeriodSelection {
   const AppPeriodSelection({required this.range, required this.preset});
 
+  /// Выбранный диапазон дат (date-only, включительно).
   final AppDateRange range;
+
+  /// Пресет, которым получен [range], или [AppPeriodPreset.custom].
   final AppPeriodPreset preset;
 }
 
@@ -68,7 +77,8 @@ final class AppPeriodSelection {
 /// callback so visible labels stay owned by the app.
 ///
 /// End of every preset is [today]; "All time" starts at [earliest] (or [today]
-/// when omitted). A custom range is normalized with [AppDateRange.between].
+/// when omitted). Custom picks are bounded by `earliest ?? 1900-01-01` and
+/// [today]; a custom range is normalized with [AppDateRange.between].
 class AppPeriodField extends StatelessWidget {
   const AppPeriodField({
     super.key,
@@ -76,13 +86,16 @@ class AppPeriodField extends StatelessWidget {
     required this.today,
     this.earliest,
     required this.formatDate,
-    required this.onChanged,
+    this.onChanged,
     this.onSelected,
     this.label,
     this.enabled = true,
-    this.fromLabel = 'С',
-    this.toLabel = 'По',
-  });
+    this.fromLabel,
+    this.toLabel,
+  }) : assert(
+         onChanged != null || onSelected != null,
+         'Either onChanged or onSelected must be provided',
+       );
 
   /// Currently displayed range.
   final AppDateRange value;
@@ -90,7 +103,8 @@ class AppPeriodField extends StatelessWidget {
   /// "Today" — end of all presets and the upper bound for custom picks.
   final DateTime today;
 
-  /// Start of the "All time" preset (first record date).
+  /// Start of the "All time" preset and lower bound for custom picks;
+  /// `null` uses `1900-01-01` for custom picks and [today] for the preset.
   final DateTime? earliest;
 
   /// Ready label formatter provided by the feature; keeps business date
@@ -98,24 +112,30 @@ class AppPeriodField extends StatelessWidget {
   final String Function(DateTime date) formatDate;
 
   /// Called with the selected range when [onSelected] is null.
-  final ValueChanged<AppDateRange> onChanged;
+  final ValueChanged<AppDateRange>? onChanged;
 
   /// Full selection with preset; replaces [onChanged] when provided.
   final ValueChanged<AppPeriodSelection>? onSelected;
 
   /// Optional label above the field (same rhythm as selects).
   final String? label;
+
+  /// Разрешает открывать диалог; при `false` триггер disabled и не получает
+  /// Semantics tap-action.
   final bool enabled;
 
-  /// Labels of the custom range fields.
-  final String fromLabel, toLabel;
+  /// Labels of the custom range fields; `null` uses
+  /// [UIKitStrings.periodFrom]/[UIKitStrings.periodTo].
+  final String? fromLabel, toLabel;
 
   @override
   Widget build(BuildContext context) {
     final theme = AppTheme.of(context);
     final text = _rangeText(value);
     final field = AppFilterField(
+      enabled: enabled,
       placeholder: text,
+      placeholderAsValue: true,
       semanticLabel: label == null ? text : '$label: $text',
       icon: shadcn.LucideIcons.calendarRange,
       onTap: enabled ? () => _open(context) : null,
@@ -156,7 +176,7 @@ class AppPeriodField extends StatelessWidget {
     if (selected != null) {
       selected(result);
     } else {
-      onChanged(result.range);
+      onChanged?.call(result.range);
     }
   }
 }
@@ -170,9 +190,10 @@ Future<AppPeriodSelection?> showAppPeriodDialog(
   DateTime? earliest,
   required String Function(DateTime date) formatDate,
   double? anchorLeft,
-  String fromLabel = 'С',
-  String toLabel = 'По',
+  String? fromLabel,
+  String? toLabel,
 }) {
+  final strings = UIKitStrings.of(context);
   return showAppDialog<AppPeriodSelection>(
     context: context,
     anchorLeft: anchorLeft,
@@ -182,8 +203,8 @@ Future<AppPeriodSelection?> showAppPeriodDialog(
       today: _dateOnly(today),
       earliest: earliest == null ? null : _dateOnly(earliest),
       formatDate: formatDate,
-      fromLabel: fromLabel,
-      toLabel: toLabel,
+      fromLabel: fromLabel ?? strings.periodFrom,
+      toLabel: toLabel ?? strings.periodTo,
     ),
   );
 }
@@ -210,6 +231,11 @@ class _PeriodDialog extends StatefulWidget {
 
 class _PeriodDialogState extends State<_PeriodDialog> {
   late AppDateRange _draft = widget.value;
+
+  DateTime get _firstDate {
+    final earliest = widget.earliest ?? DateTime(1900, 1, 1);
+    return earliest.isAfter(widget.today) ? widget.today : earliest;
+  }
 
   AppDateRange get _monthPreset => AppDateRange(
     start: DateTime(widget.today.year, widget.today.month, 1),
@@ -307,12 +333,8 @@ class _PeriodDialogState extends State<_PeriodDialog> {
                 _draft = AppDateRange.between(_draft.start, value);
               });
             },
-            firstDate: DateTime(2000),
-            lastDate: DateTime(
-              widget.today.year + 1,
-              widget.today.month,
-              widget.today.day,
-            ),
+            firstDate: _firstDate,
+            lastDate: widget.today,
           ),
           const SizedBox(height: AppSpacing.sm),
           AppText(

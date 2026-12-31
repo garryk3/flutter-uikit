@@ -23,7 +23,7 @@ API и дизайн-правила для разработчиков пакет�
 4. `inputs.md` — поля, select, filters и form sections.
 5. `finance.md` — деньги, активы, операции, цели и summary.
 6. `charts.md` — presentation models, line/cashflow charts и доступная альтернатива.
-7. `patterns.md` — empty/error/confirm и обязательные widget-тесты.
+7. `patterns.md` — loading/empty/error/confirm, inline-сообщения, scroll-aware фильтры и обязательные widget-тесты.
 
 ## Обязательные правила
 
@@ -88,7 +88,7 @@ API и дизайн-правила для разработчиков пакет�
 | `AppSelect`, `AppMultiSelect`, `AppSelectField` | Универсальные селекты и мультиселекты |
 | `AppCurrencySelect`, `AppCategorySelect`, `AppAssetSelect` | Финансовые presentation-селекты |
 | `AppColorPicker`, `parseEntityHexColor`, `resolveEntityColor`, `resolveCategoryColor`, `contrastOnEntityColor`, `resolveCategoryPaletteColor` | Выбор цвета сущностей и производные цвета |
-| `AppFilterChip`, `AppFilterBar`, `AppFilterField`, `AppPeriodField` (+ `AppDateRange`, `showAppPeriodDialog`) | Фильтры и выбор периода: пресеты Месяц/Год/Всё время + произвольный диапазон |
+| `AppFilterChip`, `AppFilterBar`, `AppFilterField`, `AppPeriodField` (+ `AppDateRange`, `AppPeriodPreset`, `AppPeriodSelection`, `showAppPeriodDialog`) | Фильтры и выбор периода: пресеты Месяц/Год/Всё время + произвольный диапазон |
 | `AppMoneyText`, `AppMoneyDelta`, `AppExchangeRateText`, `AppAmountBlur`, `AppMoneyVisibility` | Денежные presentation-виджеты |
 | `AppMetric`, `AppSummaryCard`, `AppCashflowSummary` | Метрики и сводки |
 | `AppAssetListTile`, `AppOperationListTile`, `AppDateHeader`, `AppGoalCard` | Строки и карточки финансовых сущностей |

@@ -1,6 +1,7 @@
 // ignore_for_file: type=lint
 // Тестовая фикстура: raw Material-виджеты разрешены (зона test/**, CI-гард проверяет только lib/).
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:glfuikit/glfuikit.dart';
@@ -266,6 +267,11 @@ void main() {
     expect(node.label, contains('Транспорт (75%)'));
     expect(node.label, contains('Архив'));
     expect(node.label, contains('Расход: 3 000,00 ₽'));
+    expect(
+      node.getSemanticsData().hasAction(SemanticsAction.tap),
+      isFalse,
+      reason: 'декоративный бейдж не делает строку кнопкой',
+    );
     handle.dispose();
   });
 

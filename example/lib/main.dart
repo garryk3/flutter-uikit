@@ -289,9 +289,11 @@ class _GalleryScreenState extends State<GalleryScreen> {
             ),
             const SizedBox(height: AppSpacing.sm),
             AppText(
-              _filterKind == 'all'
-                  ? 'Вид операции: все'
-                  : 'Вид операции: $_filterKind',
+              'Вид операции: ${switch (_filterKind) {
+                'income' => 'доходы',
+                'expense' => 'расходы',
+                _ => 'все',
+              }}',
             ),
           ],
         ),

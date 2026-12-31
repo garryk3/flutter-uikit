@@ -407,9 +407,11 @@ hidden value. `AppMoneyDelta` and `AppGoalCard` keep their height when hidden.
 ### 6.6 Period filter with presets and custom range
 
 `AppPeriodField` shows the current date range and opens a dialog with
-Month/Year/All-time presets plus a custom start–end range. Dates are formatted
-by the app through `formatDate`, and `onSelected` reports both the `AppDateRange`
-and which `AppPeriodPreset` was chosen.
+Month/Year/All-time presets plus a custom start–end range (bounded by
+`earliest ?? 1900-01-01` through `today`). Dates are formatted by the app
+through `formatDate`, and `onSelected` reports both the `AppDateRange` and
+which `AppPeriodPreset` was chosen; `onChanged` and `onSelected` are
+interchangeable, pass one of them.
 
 ```dart
 AppPeriodSelection period = AppPeriodSelection(
@@ -428,7 +430,6 @@ AppPeriodField(
   formatDate: (date) =>
       '${date.day.toString().padLeft(2, '0')}.'
       '${date.month.toString().padLeft(2, '0')}.${date.year}',
-  onChanged: (_) {},
   onSelected: (selection) => setState(() => period = selection),
 )
 ```
@@ -617,6 +618,9 @@ const AppSkeletonList(
   padding: EdgeInsets.all(AppSpacing.md),
 )
 ```
+
+Inside `AppSection` (which already applies horizontal 16dp padding), pass
+`padding: EdgeInsets.zero` to avoid a doubled inset.
 
 ### 6.13 Inline status message
 

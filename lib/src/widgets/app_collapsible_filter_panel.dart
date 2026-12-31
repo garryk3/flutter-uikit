@@ -1,6 +1,8 @@
 // ignore_for_file: type=lint
 // glfuikit: единственное место, где разрешены сырые виджеты дизайн-системы
 // (см. doc/README.md).
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 import 'package:glfuikit/src/theme/app_spacing.dart';
 import 'package:glfuikit/src/widgets/app_button.dart';
@@ -98,9 +100,9 @@ class AppCollapsibleFilterPanel extends StatelessWidget {
                       duration: duration,
                       maxHeight: available == double.infinity
                           ? double.infinity
-                          : (available - minContentExtent).clamp(
-                              0.0,
-                              double.infinity,
+                          : math.max(
+                              AppSpacing.minTouchTarget,
+                              available - minContentExtent,
                             ),
                     );
                   },
@@ -147,22 +149,32 @@ class AppCollapsibleFilterPanel extends StatelessWidget {
     required Duration duration,
     required double maxHeight,
   }) {
-    final panel = expanded
-        ? ConstrainedBox(
-            constraints: BoxConstraints(maxHeight: maxHeight),
-            child: NotificationListener<ScrollNotification>(
-              onNotification: (_) => true,
-              child: SingleChildScrollView(padding: panelPadding, child: child),
-            ),
-          )
-        : const SizedBox(width: double.infinity);
+    // Offstage сохраняет поддерево (и состояние неконтролируемых полей) при
+    // сворачивании и убирает его из семантики/хит-теста; высота панели в
+    // свёрнутом виде — 0 через Offstage. Минимум minTouchTarget не даёт
+    // нулевой высоты на коротком экране.
+    final panel = ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: maxHeight),
+      child: Offstage(
+        offstage: !expanded,
+        child: TickerMode(
+          enabled: expanded,
+          child: NotificationListener<ScrollNotification>(
+            onNotification: (_) => true,
+            child: SingleChildScrollView(padding: panelPadding, child: child),
+          ),
+        ),
+      ),
+    );
     if (duration == Duration.zero) return panel;
-    return AnimatedSize(
-      duration: duration,
-      curve: Curves.easeOutCubic,
-      alignment: Alignment.topCenter,
-      clipBehavior: Clip.hardEdge,
-      child: panel,
+    return ClipRect(
+      child: AnimatedSize(
+        duration: duration,
+        curve: Curves.easeOutCubic,
+        alignment: Alignment.topCenter,
+        clipBehavior: Clip.hardEdge,
+        child: panel,
+      ),
     );
   }
 }

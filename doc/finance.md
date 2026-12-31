@@ -250,7 +250,7 @@ class AppBreakdownSection extends StatelessWidget {
 ```
 
 `AppBreakdownSection` — presentation-секция разбивки сумм по категориям
-(`AppSection(title)` + группы). Группировка доходов/расходов, сортировка,
+(`AppSection(header: title)` + группы). Группировка доходов/расходов, сортировка,
 форматирование сумм и процентов остаются у потребителя: строки
 `AppBreakdownItem` уже готовые (`label`, `amountText`, `percentText`,
 `badgeLabel`), `share` используется только для геометрии диаграммы (берётся
@@ -266,9 +266,10 @@ class AppBreakdownSection extends StatelessWidget {
 сообщение; пустая группа показывает `group.emptyText` под заголовком.
 
 Строка: `MergeSemantics` объединяет подпись (с процентом в скобках), бейдж
-`AppChip` (`badgeLabel`), иконку и сумму `AppMoneyText` с `tone`;
-`semanticLabel` переопределяет семантику суммы, по умолчанию читается
-`amountText`. Цветной бейдж декоративен (`ExcludeSemantics`). На узкой ширине
+`AppChip` (`badgeLabel`, декоративный — без tap/focus-action), иконку и сумму
+`AppMoneyText` с `tone`; `semanticLabel` переопределяет семантику суммы, по
+умолчанию читается `amountText`. Цветной бейдж декоративен
+(`ExcludeSemantics`). На узкой ширине
 или при крупном тексте (проверяется `TextPainter` по фактической ширине
 суммы) сумма переносится под подпись, выровненная вправо; на широкой — стоит
 в строке справа.
