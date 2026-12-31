@@ -425,6 +425,54 @@ class _GalleryScreenState extends State<GalleryScreen> {
       ),
     ),
     const SizedBox(height: AppSpacing.lg),
+    AppBreakdownSection(
+      title: 'Структура операций',
+      groups: const [
+        AppBreakdownGroup(
+          id: 'expense',
+          title: 'Расходы',
+          centerLabel: 'Расходы',
+          items: [
+            AppBreakdownItem(
+              id: 'transport',
+              label: 'Транспорт',
+              amountText: '30 000,00 ₽',
+              share: 0.6,
+              percentText: '60%',
+              icon: LucideIcons.car,
+              tone: AppMoneyTone.expense,
+            ),
+            AppBreakdownItem(
+              id: 'food',
+              label: 'Продукты',
+              amountText: '20 000,00 ₽',
+              share: 0.4,
+              percentText: '40%',
+              icon: LucideIcons.shoppingCart,
+              tone: AppMoneyTone.expense,
+            ),
+          ],
+        ),
+        AppBreakdownGroup(
+          id: 'income',
+          title: 'Доходы',
+          showPie: false,
+          items: [
+            AppBreakdownItem(
+              id: 'salary',
+              label: 'Зарплата',
+              amountText: '120 000,00 ₽',
+              share: 1,
+              percentText: '100%',
+              icon: LucideIcons.briefcase,
+              tone: AppMoneyTone.income,
+              badgeLabel: 'Основной',
+            ),
+          ],
+        ),
+      ],
+    ),
+    const SizedBox(height: AppSpacing.lg),
     AppSection(
       header: 'Прогресс цели',
       child: AppGoalCard(

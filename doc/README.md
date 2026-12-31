@@ -92,6 +92,7 @@ API и дизайн-правила для разработчиков пакет�
 | `AppMoneyText`, `AppMoneyDelta`, `AppExchangeRateText`, `AppAmountBlur`, `AppMoneyVisibility` | Денежные presentation-виджеты |
 | `AppMetric`, `AppSummaryCard`, `AppCashflowSummary` | Метрики и сводки |
 | `AppAssetListTile`, `AppOperationListTile`, `AppDateHeader`, `AppGoalCard` | Строки и карточки финансовых сущностей |
+| `AppBreakdownItem`, `AppBreakdownGroup`, `AppBreakdownSection` | Разбивка сумм по категориям с кольцевой диаграммой и строками |
 | `AppEmptyState`, `AppErrorState`, `AppWarningBanner`, `AppConfirmDialog` | Состояния и подтверждения |
 | `AppChartFrame`, `AppChartLegend`, `AppChartTooltip`, `AppLineChart`, `AppCashflowChart`, `AppPieChart` | Графики и доступная альтернатива |
 

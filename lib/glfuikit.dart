@@ -23,6 +23,7 @@ export 'package:glfuikit/src/widgets/app_amount_blur.dart';
 export 'package:glfuikit/src/widgets/app_amount_field.dart';
 export 'package:glfuikit/src/widgets/app_asset_list_tile.dart';
 export 'package:glfuikit/src/widgets/app_asset_select.dart';
+export 'package:glfuikit/src/widgets/app_breakdown_section.dart';
 export 'package:glfuikit/src/widgets/app_bottom_inset.dart';
 export 'package:glfuikit/src/widgets/app_bottom_sheet.dart';
 export 'package:glfuikit/src/widgets/app_box.dart';

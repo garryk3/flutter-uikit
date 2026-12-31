@@ -1,5 +1,9 @@
 ## 0.4.0
 
+- Added `AppBreakdownSection` (`AppBreakdownGroup`, `AppBreakdownItem`): a
+  titled category breakdown with optional donut chart per group, colored
+  badge/icon and label/percent, optional badge chip, tone-aware right-aligned
+  amounts, merged row semantics and narrow-width stacking.
 - Added `AppRevisionItem` and `AppRevisionList`: an append-only revision
   history list with title/subtitle/diff lines per item, dividers between
   items, one merged semantic node per item, and an optional empty-state text.
