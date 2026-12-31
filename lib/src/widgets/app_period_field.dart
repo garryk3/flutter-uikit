@@ -17,6 +17,8 @@ enum AppPeriodPreset { month, year, all, custom }
 
 /// Inclusive date-only range [start]..[end].
 final class AppDateRange {
+  /// Создаёт включительный date-only диапазон [start]..[end]; границы
+  /// нормализуются, `start > end` запрещён assert'ом.
   AppDateRange({required DateTime start, required DateTime end})
     : start = _dateOnly(start),
       end = _dateOnly(end) {
@@ -61,6 +63,7 @@ final class AppDateRange {
 
 /// Result of [AppPeriodField]: selected range and preset.
 final class AppPeriodSelection {
+  /// Создаёт результат выбора периода: диапазон и соответствующий пресет.
   const AppPeriodSelection({required this.range, required this.preset});
 
   /// Выбранный диапазон дат (date-only, включительно).

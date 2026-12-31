@@ -409,6 +409,40 @@ void main() {
     expect(find.text('продукты'), findsOneWidget);
   });
 
+  testWidgets('сворачивание снимает фокус со скрытого поля', (tester) async {
+    var expanded = true;
+    late StateSetter setState;
+    await tester.pumpWidget(
+      testApp(
+        StatefulBuilder(
+          builder: (context, setter) {
+            setState = setter;
+            return buildPanel(
+              expanded: expanded,
+              onExpandedChanged: (value) => setState(() => expanded = value),
+              child: const AppTextField(label: 'Поиск'),
+            );
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final editable = find.descendant(
+      of: find.byType(AppTextField),
+      matching: find.byType(EditableText),
+    );
+    await tester.tap(editable);
+    await tester.pump();
+    final focusNode = tester.binding.focusManager.primaryFocus;
+    expect(focusNode, isNotNull);
+    expect(focusNode!.hasFocus, isTrue);
+
+    await tester.tap(find.text('Скрыть фильтры'));
+    await tester.pumpAndSettle();
+    expect(focusNode.hasFocus, isFalse);
+  });
+
   testWidgets(
     'короткий экран: раскрытая панель не сжимается до нулевой высоты',
     (tester) async {

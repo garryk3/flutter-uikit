@@ -1211,6 +1211,60 @@ void main() {
         handle.dispose();
       },
     );
+
+    testWidgets('reset: SemanticsAction.tap и отключение при enabled: false', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      var taps = 0;
+      var resets = 0;
+      Widget field({required bool enabled}) => testApp(
+        Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: 320,
+            child: AppFilterField(
+              placeholder: 'Все фильтры',
+              semanticLabel: 'Фильтры',
+              enabled: enabled,
+              onTap: () => taps++,
+              onReset: () => resets++,
+              chips: [
+                AppChip(
+                  label: 'Продукты',
+                  compact: true,
+                  onDeleted: () {},
+                  deleteTooltip: 'Сбросить фильтр',
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(field(enabled: true));
+      await tester.pump();
+      final resetFinder = find.bySemanticsLabel('Сбросить фильтры');
+      expect(resetFinder, findsOneWidget);
+      var node = tester.getSemantics(resetFinder);
+      expect(node.flagsCollection.isEnabled.toBoolOrNull(), isTrue);
+      expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+      tester.semantics.tap(find.semantics.byLabel('Сбросить фильтры'));
+      await tester.pump();
+      expect(resets, 1);
+      expect(taps, 0);
+
+      await tester.pumpWidget(field(enabled: false));
+      await tester.pump();
+      node = tester.getSemantics(resetFinder);
+      expect(node.flagsCollection.isEnabled.toBoolOrNull(), isFalse);
+      expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isFalse);
+      await tester.tap(resetFinder, warnIfMissed: false);
+      await tester.pump();
+      expect(resets, 1);
+      expect(taps, 0);
+      handle.dispose();
+    });
   });
 
   group('AppFormSection', () {

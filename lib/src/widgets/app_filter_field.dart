@@ -66,6 +66,7 @@ class AppFilterField extends StatelessWidget {
     final scheme = theme.colorScheme;
     final empty = chips.isEmpty;
     final effectiveOnTap = enabled ? onTap : null;
+    final effectiveOnReset = enabled ? onReset : null;
     final placeholderColor = enabled
         ? (placeholderAsValue ? scheme.onSurface : scheme.onSurfaceVariant)
         : scheme.onSurface.withValues(alpha: 0.38);
@@ -143,10 +144,12 @@ class AppFilterField extends StatelessWidget {
                     child: Semantics(
                       container: true,
                       button: true,
+                      enabled: enabled,
                       label: resetTooltip,
+                      onTap: effectiveOnReset,
                       excludeSemantics: true,
                       child: AppInkWell(
-                        onTap: onReset,
+                        onTap: effectiveOnReset,
                         borderRadius: BorderRadius.circular(AppRadii.sm),
                         child: SizedBox(
                           width: AppSpacing.minTouchTarget,

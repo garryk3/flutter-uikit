@@ -378,7 +378,9 @@ class AppFilterField extends StatelessWidget {
 (отступ `AppSpacing.xs`); тап по нему не открывает попап фильтров.
 Поле экспортирует `Semantics(button: true, enabled: enabled, onTap: ...)`:
 включённый триггер имеет `SemanticsAction.tap`, disabled — `enabled: false`, без
-tap-action и с приглушёнными фоном/рамкой/текстом/иконкой. `placeholderAsValue`
+tap-action и с приглушёнными фоном/рамкой/текстом/иконкой. Крестик `onReset`
+также уважает `enabled` (disabled не вызывает callback и не имеет tap-action) и
+отдаёт `SemanticsAction.tap` во включённом состоянии. `placeholderAsValue`
 показывает текст значением (`bodyLarge/onSurface`) вместо placeholder;
 используется `AppPeriodField`.
 
@@ -492,8 +494,9 @@ FormSection задаёт компактный rhythm 12dp, errors не сдви�
 экране панель не сжималась до нуля); панель прокручивается внутри через
 `SingleChildScrollView` с `panelPadding`, а её `ScrollNotification` гасятся и не
 всплывают к `AppScrollAwareArea`. Свёрнутый `child` остаётся в дереве через
-`Offstage`/`TickerMode`, поэтому неконтролируемые поля сохраняют введённое
-состояние, но скрыты от семантики и тапов. В неограниченном контексте (например,
+`Offstage`/`TickerMode`/`ExcludeFocus`, поэтому неконтролируемые поля сохраняют
+введённое состояние, но скрыты от семантики/тапов и теряют фокус при
+сворачивании. В неограниченном контексте (например,
 внутри `AppListView`) панель не ограничивает высоту и растёт по содержимому.
 Анимация `AnimatedSize` отключается при `MediaQuery.disableAnimationsOf`
 (рендерится без `AnimatedSize`).
