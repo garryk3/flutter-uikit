@@ -193,7 +193,7 @@ All public APIs are exported by `package:glfuikit/glfuikit.dart`.
 | Actions and controls | `AppButton` (`filled`/`tonal`/`outlined`/`text`/`destructive`), `AppIconButton`, `AppFloatingActionButton`, `AppSwitch`, `AppCheckbox`, `AppRadioListTile`, `AppSegmentedControl`, `AppChip`, `AppFilterChip`, `AppCategoryChip`, `AppTooltip` |
 | Inputs and filters | `AppTextField`, `AppSearchField`, `AppAmountField`, `AppDatePickerField`, `AppPeriodField` (+ `AppDateRange`, `showAppPeriodDialog`), `AppSelect`, `AppMultiSelect`, `AppSelectField`, `AppFormSection`, `AppFilterBar`, `AppFilterField`, `AppCollapsibleFilterPanel`, `AppColorPicker` |
 | Finance selects and money | `AppCurrencySelect`, `AppCategorySelect`, `AppAssetSelect`, `AppMoneyText`, `AppMoneyDelta`, `AppExchangeRateText`, `AppAmountBlur`, `AppMoneyVisibility`, `AppMetric`, `AppSummaryCard`, `AppCashflowSummary`, `AppGoalCard`, `AppAssetListTile`, `AppOperationListTile`, `AppDateHeader` |
-| Overlays and feedback | `AppDialog` / `showAppDialog`, `AppConfirmDialog`, `AppBottomSheet` / `showAppBottomSheet`, `AppPopupMenu`, `showAppAnchoredPopup`, `showAppSnackBar`, `AppSkeleton`, `AppProgress`, `AppSpinner`, `AppEmptyState`, `AppErrorState`, `AppWarningBanner` |
+| Overlays and feedback | `AppDialog` / `showAppDialog`, `AppConfirmDialog`, `AppBottomSheet` / `showAppBottomSheet`, `AppPopupMenu`, `showAppAnchoredPopup`, `showAppSnackBar`, `AppSkeleton`, `AppSkeletonList`, `AppProgress`, `AppSpinner`, `AppEmptyState`, `AppErrorState`, `AppWarningBanner` |
 | Charts | `AppChartFrame`, `AppChartLegend`, `AppChartTooltip`, `AppLineChart`, `AppCashflowChart`, `AppPieChart` and their presentation models |
 | Navigation | `AppNavigationBar`, `AppNavigationDestination`, `AppNavigationBackScope` |
 

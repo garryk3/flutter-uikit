@@ -300,6 +300,16 @@ class _GalleryScreenState extends State<GalleryScreen> {
     ),
     const SizedBox(height: AppSpacing.lg),
     AppSection(
+      header: 'Загрузка списка',
+      child: const AppSkeletonList(
+        itemCount: 4,
+        itemHeight: 56,
+        spacing: AppSpacing.sm,
+        padding: EdgeInsets.zero,
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
       header: 'Карточка списка',
       child: AppListCard(
         children: [

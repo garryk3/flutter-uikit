@@ -77,7 +77,7 @@ API и дизайн-правила для разработчиков пакет�
 | `AppNavigationBar`, `AppNavigationDestination`, `AppNavigationBackScope` | Универсальная нижняя навигация с произвольными иконками/destinations/callback |
 | `AppButton`, `AppIconButton`, `AppFloatingActionButton` | Кнопки, icon actions, FAB |
 | `AppDialog`, `AppBottomSheet`, `showAppDialog`, `showAppBottomSheet`, `showAppSnackBar` | Подтверждения, выборы, тосты |
-| `AppSpinner`, `AppSkeleton`, `AppProgress` | Loading-состояния |
+| `AppSpinner`, `AppSkeleton`, `AppSkeletonList`, `AppProgress` | Loading-состояния |
 | `AppChip`, `AppCategoryChip`, `AppTooltip`, `AppDivider`, `AppBadge`-роли | Бейджи, подсказки, разделители |
 | `AppSwitch`, `AppCheckbox`, `AppRadioListTile`, `AppSegmentedControl` | Переключатели и сегменты |
 | `AppPopupMenu`, `showAppAnchoredPopup` | Anchored-меню и попапы |

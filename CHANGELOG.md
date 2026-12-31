@@ -1,5 +1,9 @@
 ## 0.4.0
 
+- Added `AppSkeletonList`: a standard primary-loading placeholder list that
+  renders `itemCount` (default 4) full-width `AppSkeleton` blocks of
+  `itemHeight` (default 56) with token-driven `spacing` and `padding`,
+  `itemCount: 0` renders nothing, and blocks stay excluded from semantics.
 - Added `AppListCard`: a card that groups list rows (`AppListTile`) in a
   single `AppCard` with zero padding, a stretched column and dividers only
   between adjacent children with matching `dividerIndent`; an empty list

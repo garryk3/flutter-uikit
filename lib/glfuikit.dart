@@ -88,6 +88,7 @@ export 'package:glfuikit/src/widgets/app_section.dart';
 export 'package:glfuikit/src/widgets/app_segmented_control.dart';
 export 'package:glfuikit/src/widgets/app_select.dart';
 export 'package:glfuikit/src/widgets/app_skeleton.dart';
+export 'package:glfuikit/src/widgets/app_skeleton_list.dart';
 export 'package:glfuikit/src/widgets/app_snack_bar.dart';
 export 'package:glfuikit/src/widgets/app_spinner.dart';
 export 'package:glfuikit/src/widgets/app_summary_card.dart';

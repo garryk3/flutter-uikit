@@ -499,6 +499,19 @@ class AppSkeleton extends StatelessWidget {
   final double borderRadius;
 }
 
+class AppSkeletonList extends StatelessWidget {
+  const AppSkeletonList({
+    super.key,
+    this.itemCount = 4,
+    this.itemHeight = 56,
+    this.spacing = AppSpacing.sm,
+    this.padding = const EdgeInsets.all(AppSpacing.md),
+  }) : assert(itemCount >= 0);
+  final int itemCount;
+  final double itemHeight, spacing;
+  final EdgeInsetsGeometry padding;
+}
+
 class AppProgress extends StatelessWidget {
   const AppProgress({
     super.key, required this.value, this.label, this.semanticLabel,
@@ -575,6 +588,24 @@ icon (`LucideIcons.circleAlert`)/текст; требует `ToastLayer` в де
 вычетом нижнего SafeArea (этап 29.6/29.9), чтобы подтверждения архивации/
 отключения категорий и валют не перекрывались баром или FAB. Skeleton исключён
 из semantics и не анимируется при disableAnimations.
+
+`AppSkeletonList` — стандартный список заглушек первичной загрузки: `Column`
+из `itemCount` (по умолчанию 4) блоков `AppSkeleton(width: double.infinity,
+height: itemHeight)` (по умолчанию 56) с вертикальным зазором `spacing`
+(по умолчанию `AppSpacing.sm`) и внешним отступом `padding` (по умолчанию
+`EdgeInsets.all(AppSpacing.md)`). При `itemCount: 0` рендерится
+`SizedBox.shrink()` (без отступа); статичные заглушки наследуют
+`ExcludeSemantics` от `AppSkeleton` и не анимируются. Для нестандартных
+блоков (summary, графики) используется `AppSkeleton` напрямую.
+
+```dart
+AppSkeletonList(
+  itemCount: 4,
+  itemHeight: 56,
+  spacing: AppSpacing.sm,
+  padding: const EdgeInsets.all(AppSpacing.md),
+)
+```
 
 ## 4. Selection controls и system gestures
 
@@ -704,6 +735,10 @@ class AppColorPicker extends StatelessWidget {
 - AppListCard: пустой список — `SizedBox.shrink` без карточки; один ребёнок —
   без разделителя; разделители только между соседними детьми с отступом
   `dividerIndent` слева и справа; семантика строк в порядке `children`.
+- AppSkeletonList: дефолты `itemCount: 4`, `itemHeight: 56`, `spacing: sm`,
+  `padding: md`; количество/высота/зазор/отступы; `itemCount: 0` —
+  `SizedBox.shrink` без отступа и детей; `itemCount < 0` — assert; заглушки
+  исключены из Semantics; 320dp/1.3 без overflow; светлая/тёмная темы.
 - Light/dark screenshots для filled/tonal/destructive, Card, Dialog, Switch/Checkbox/Radio;
   расходный AppButton destructive в тестах специально запрещён по semantics variant.
 - Radio selection по label и клавиатуре, disabled state, target ≥48dp и Semantics selected value

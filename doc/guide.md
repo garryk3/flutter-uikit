@@ -271,7 +271,7 @@ All public APIs are exported from `package:glfuikit/glfuikit.dart`.
 | `AppBottomSheet`, `showAppBottomSheet` | Swipeable modal bottom sheet |
 | `AppPopupMenu`, `showAppAnchoredPopup`, `showAppPopupMenuFrom` | Anchored menus/popups |
 | `showAppSnackBar` | Floating toast above navigation bar/FAB |
-| `AppSkeleton`, `AppProgress`, `AppSpinner` | Loading placeholders (skeleton excluded from semantics) |
+| `AppSkeleton`, `AppSkeletonList`, `AppProgress`, `AppSpinner` | Loading placeholders (skeletons excluded from semantics) |
 | `AppEmptyState`, `AppErrorState`, `AppWarningBanner` | Empty, error/retry and warning states |
 
 ### 5.4 Charts and finance cards
@@ -543,6 +543,24 @@ AppListCard(
       onTap: () {},
     ),
   ],
+)
+```
+
+### 6.10 Loading skeleton list
+
+`AppSkeletonList` renders a standard list loading placeholder: `itemCount`
+(default 4) full-width `AppSkeleton` blocks of `itemHeight` (default 56) with
+`spacing` (default `AppSpacing.sm`) and outer `padding` (default
+`EdgeInsets.all(AppSpacing.md)`). Blocks are static and excluded from
+semantics; `itemCount: 0` renders nothing. Use `AppSkeleton` directly for
+custom summary/chart structures.
+
+```dart
+const AppSkeletonList(
+  itemCount: 4,
+  itemHeight: 56,
+  spacing: AppSpacing.sm,
+  padding: EdgeInsets.all(AppSpacing.md),
 )
 ```
 
