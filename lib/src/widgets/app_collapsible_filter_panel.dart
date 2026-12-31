@@ -150,18 +150,22 @@ class AppCollapsibleFilterPanel extends StatelessWidget {
     required double maxHeight,
   }) {
     // Offstage сохраняет поддерево (и состояние неконтролируемых полей) при
-    // сворачивании и убирает его из семантики/хит-теста; высота панели в
-    // свёрнутом виде — 0 через Offstage. Минимум minTouchTarget не даёт
-    // нулевой высоты на коротком экране.
+    // сворачивании и убирает его из семантики/хит-теста; ExcludeFocus снимает
+    // фокус со скрытых полей, TickerMode останавливает их анимации; высота
+    // панели в свёрнутом виде — 0 через Offstage. Минимум minTouchTarget не
+    // даёт нулевой высоты на коротком экране.
     final panel = ConstrainedBox(
       constraints: BoxConstraints(maxHeight: maxHeight),
       child: Offstage(
         offstage: !expanded,
-        child: TickerMode(
-          enabled: expanded,
-          child: NotificationListener<ScrollNotification>(
-            onNotification: (_) => true,
-            child: SingleChildScrollView(padding: panelPadding, child: child),
+        child: ExcludeFocus(
+          excluding: !expanded,
+          child: TickerMode(
+            enabled: expanded,
+            child: NotificationListener<ScrollNotification>(
+              onNotification: (_) => true,
+              child: SingleChildScrollView(padding: panelPadding, child: child),
+            ),
           ),
         ),
       ),

@@ -33,7 +33,10 @@
   active-filter count via `countLabelBuilder`. The expanded panel is limited
   to the available height minus `minContentExtent`, scrolls internally without
   leaking scroll notifications to `AppScrollAwareArea`, and skips its size
-  animation under reduced motion.
+  animation under reduced motion. Collapsed content stays mounted via
+  `Offstage`/`TickerMode`/`ExcludeFocus` to preserve uncontrolled field state
+  without keeping focus or semantics, and the panel keeps a minimum
+  touch-target height on short screens.
 - `AppScrollAwareSection` now keeps its header visible while focus is inside
   it (OR-ing that with external `forceVisible`) and bounds the header to the
   section height so nested collapsible filter panels can limit their scroll.
