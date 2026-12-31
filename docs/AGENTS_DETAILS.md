@@ -84,12 +84,18 @@ ln -sf ../../.agents/agents/release-manager.md .opencode/agents/release-manager.
   `REDESIGN REQUIRED` и незакрытые `High` блокируют merge в `main`.
 - **`plan-review`** — проверка полноты и синхронизации плана/контрактов с
   кодом: описание задачи/PR (и `PLAN.md`, если он есть), `doc/*.md`,
-  `CHANGELOG.md`, тесты, семверсия; вердикт
-  `PASS` / `WARNINGS` / `BLOCKING`. Запускается перед релизом.
-- **`release-manager`** — публикация релиза: проверки, гейты ревью, merge
-  `release/<version>` → `main`, версия в `pubspec.yaml`/`CHANGELOG.md`, тег
-  `vX.Y.Z`, проверка tags; пуш тега запускает автопубликацию в pub.dev
-  (решение владельца — до пуша тега).
+  `doc/guide.md`, `README.md`, `example/lib/main.dart`, `CHANGELOG.md`, тесты,
+  семверсия; вердикт `PASS` / `WARNINGS` / `BLOCKING`. Запускается перед
+  релизом.
+- **`release-manager`** — публикация релиза: проверки, гейты ревью, **гейт
+  документации новых компонентов** (для каждого нового публичного
+  компонента/API — человекочитаемые `doc/guide.md`/`README.md` с примером,
+  рабочая демонстрация в `example/lib/main.dart`, контракт в `doc/*.md` с
+  сигнатурой/поведением/a11y и примером, `doc/README.md`, `CHANGELOG.md`;
+  нет любого слоя — стоп до слияния в `main`), merge `release/<version>` →
+  `main`, версия в `pubspec.yaml`/`CHANGELOG.md`, тег `vX.Y.Z`, проверка
+  tags; пуш тега запускает автопубликацию в pub.dev (решение владельца — до
+  пуша тега).
 
 ### Как запускать
 
