@@ -159,6 +159,23 @@ class AppInfoGrid extends StatelessWidget {
   final List<Widget> children;
 }
 
+class AppRevisionItem {
+  const AppRevisionItem({
+    required this.title, this.subtitle, this.lines = const <String>[],
+  });
+  final String title;
+  final String? subtitle;
+  final List<String> lines;
+}
+
+class AppRevisionList extends StatelessWidget {
+  const AppRevisionList({
+    super.key, required this.items, this.emptyText,
+  });
+  final List<AppRevisionItem> items;
+  final String? emptyText;
+}
+
 class AppTapRegion extends StatelessWidget {
   const AppTapRegion({
     super.key, required this.child, this.onTap, this.semanticLabel,
@@ -310,6 +327,33 @@ AppInfoGrid(
 ```
 
 
+
+`AppRevisionList` — append-only список ревизий (`AppRevisionItem`: `title`,
+`subtitle`, `lines`) с вертикальным отступом `AppSpacing.sm` у элемента и
+`AppDivider` только между соседними элементами. Заголовок — `titleSmall`,
+подзаголовок — `bodySmall` цветом `onSurfaceVariant`, строки diff — `bodySmall`.
+Каждый элемент объединён `MergeSemantics`, поэтому заголовок, подзаголовок и
+строки читаются по порядку без дублирования. Пустой список показывает
+`emptyText` (если задан) стилем `bodySmall`/`onSurfaceVariant` или
+`SizedBox.shrink()`. Diff, форматирование даты/денег и локализация готовятся
+потребителем.
+
+```dart
+AppRevisionList(
+  emptyText: 'Ревизий пока нет',
+  items: const [
+    AppRevisionItem(
+      title: 'Ревизия 2 · Изменение',
+      subtitle: '31.12.2026 · 10:15',
+      lines: ['Сумма: 100,00 ₽ → 120,00 ₽'],
+    ),
+    AppRevisionItem(
+      title: 'Ревизия 1 · Создание',
+      subtitle: '30.12.2026 · 09:00',
+    ),
+  ],
+)
+```
 
 `AppScrollAwareArea`/`AppScrollAwareHeader`/`AppScrollAwareSection` —
 scroll-hide/reveal overlay-шапки фильтров (24.9, 26.5): вертикальный скролл
@@ -670,6 +714,28 @@ class AppRefreshIndicator extends StatelessWidget {
   final Widget child;
   final RefreshCallback onRefresh;
 }
+
+class AppPinDots extends StatelessWidget {
+  const AppPinDots({
+    super.key, required this.length, required this.filled,
+    required this.semanticsLabel, this.hasError = false,
+  }) : assert(length > 0),
+       assert(filled >= 0 && filled <= length);
+  final int length, filled;
+  final String semanticsLabel;
+  final bool hasError;
+}
+
+class AppPinKeypad extends StatelessWidget {
+  const AppPinKeypad({
+    super.key, required this.onDigit, required this.onBackspace,
+    required this.backspaceLabel, this.enabled = true,
+  });
+  final ValueChanged<String> onDigit;
+  final VoidCallback onBackspace;
+  final String backspaceLabel;
+  final bool enabled;
+}
 ```
 
 Switch/Checkbox/Radio label кликабелен как одна target ≥48dp, disabled сохраняет readable
@@ -678,6 +744,39 @@ label. Radio group сообщает Semantics выбранное состоян�
 `MergeSemantics` объединяет label/subtitle с состоянием.
 Popup не содержит destructive default без AppConfirmDialog. Refresh доступен поверх
 lazy list и не используется как замена первичному skeleton.
+
+`AppPinDots` — индикатор PIN из `length` точек (`AppSpacing.pinDotSize` 14dp,
+зазор `AppSpacing.xs`): заполненные точки `primary`, при `hasError` — `error`,
+пустые — `outline`; при нехватке ширины точки переносятся (`Wrap`). Ошибка не
+передаётся только цветом: потребитель показывает текст и передаёт готовую строку
+`semanticsLabel`; `length > 0`, `filled` в `0..length` (assert + clamp).
+`AppPinKeypad` — клавиатура 0–9 и стирание: круглые клавиши
+`AppSpacing.pinKeySize` (64dp ≥ 48dp) с зазором `AppSpacing.xs` (≥ 8dp); каждая
+клавиша — отдельная семантическая кнопка (`semanticLabel` цифры или
+`backspaceLabel`), визуальные текст/иконка исключены через `ExcludeSemantics`.
+При `enabled: false` callback не вызываются, а кнопки остаются видимыми и
+semantics disabled. Логика PIN, lockout, биометрия и длина кода остаются в
+приложении.
+
+```dart
+Column(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    AppPinDots(
+      length: 4,
+      filled: pin.length,
+      hasError: hasError,
+      semanticsLabel: 'Введено ${pin.length} из 4',
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppPinKeypad(
+      onDigit: (digit) => setState(() => pin += digit),
+      onBackspace: () => setState(() => pin = pin.substring(0, pin.length - 1)),
+      backspaceLabel: 'Стереть',
+    ),
+  ],
+)
+```
 
 ## 5. Цвет сущностей
 
@@ -739,6 +838,17 @@ class AppColorPicker extends StatelessWidget {
   `padding: md`; количество/высота/зазор/отступы; `itemCount: 0` —
   `SizedBox.shrink` без отступа и детей; `itemCount < 0` — assert; заглушки
   исключены из Semantics; 320dp/1.3 без overflow; светлая/тёмная темы.
+- AppRevisionList: пустой список с/без `emptyText`, один/несколько элементов,
+  разделители только между элементами, `MergeSemantics` читает
+  заголовок/подзаголовок/строки без дублей, длинные строки 320dp/1.3 без
+  overflow, светлая/тёмная темы.
+- AppPinDots: `length` точек, `filled` цветом `primary`, `hasError` — `error`,
+  пустые — `outline`, `Semantics(label: semanticsLabel)`, assert на
+  `length <= 0`/`filled` вне диапазона, перенос на 320dp/1.3, светлая/тёмная темы.
+- AppPinKeypad: все цифры 0–9 и backspace вызывают callbacks ровно один раз,
+  `enabled: false` блокирует callbacks и отдаёт Semantics disabled, каждая
+  клавиша — отдельная семантическая кнопка без дублирования текста/иконки,
+  клавиши ≥48dp с зазором ≥8dp, 320dp/1.3 без overflow, светлая/тёмная темы.
 - Light/dark screenshots для filled/tonal/destructive, Card, Dialog, Switch/Checkbox/Radio;
   расходный AppButton destructive в тестах специально запрещён по semantics variant.
 - Radio selection по label и клавиатуре, disabled state, target ≥48dp и Semantics selected value

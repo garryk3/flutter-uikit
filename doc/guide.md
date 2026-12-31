@@ -242,7 +242,7 @@ All public APIs are exported from `package:glfuikit/glfuikit.dart`.
 |---|---|
 | `AppScaffold`, `AppTopAppBar`, `AppBreadcrumbs`, `AppBottomInset` | Screen shell, top app bar, breadcrumb trail, bottom inset helpers |
 | `AppListView`, `AppGridView.builder`, `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppInfoGrid` | Lists, lazy grids, responsive 1/2-column grid, equal-height rows, info card grid |
-| `AppSection`, `AppSectionHeader`, `AppCard`, `AppListCard`, `AppDivider`, `AppBox` | Content grouping, cards, grouped list rows and small layout helpers |
+| `AppSection`, `AppSectionHeader`, `AppCard`, `AppListCard`, `AppRevisionList`, `AppDivider`, `AppBox` | Content grouping, cards, grouped list rows, revision history lists and small layout helpers |
 | `AppScrollAwareArea`/`Header`/`Section`, `AppScrollAwareController` | Hide-on-scroll headers with measured content inset and focus hold |
 | `AppCollapsibleFilterPanel` | Collapsible filter panel with active-filter count and height-limited inner scroll |
 | `AppText`, `AppIcon`, `AppImage` | Themed text/icon/image wrappers (semantic labels handled) |
@@ -255,6 +255,7 @@ All public APIs are exported from `package:glfuikit/glfuikit.dart`.
 | `AppSwitch`, `AppCheckbox`, `AppRadioListTile`, `AppSegmentedControl` | Toggles and single-choice controls |
 | `AppChip`, `AppFilterChip`, `AppCategoryChip`, `AppTooltip` | Chips, removable/selectable chips, category chip, tooltips |
 | `AppTextField`, `AppSearchField`, `AppAmountField`, `AppDatePickerField`, `AppPeriodField` | Text, search, amount, date and period-range inputs (label/helper/error) |
+| `AppPinDots`, `AppPinKeypad` | PIN dots indicator and digits/backspace keypad |
 | `AppSelect`, `AppMultiSelect`, `AppSelectField`, `AppSelectControl` | Anchored single/multi selects, searchable popups |
 | `AppFormSection` | Labeled form section with subtitle/error |
 | `AppFilterBar`, `AppFilterField` | Collapsible filter chips and filter popover field |
@@ -546,7 +547,35 @@ AppListCard(
 )
 ```
 
-### 6.10 Loading skeleton list
+### 6.10 PIN dots and keypad
+
+`AppPinDots` renders `length` dots with `filled` filled (`primary`, or `error`
+when `hasError`) and exposes the consumer's `semanticsLabel`. `AppPinKeypad`
+renders digits 0–9 and backspace as 64dp semantic buttons with 8dp gaps;
+`backspaceLabel` names the backspace button. Both are presentation-only: PIN
+logic, lockout and biometrics stay in the app.
+
+```dart
+Column(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    AppPinDots(
+      length: 4,
+      filled: pin.length,
+      semanticsLabel: 'Entered ${pin.length} of 4',
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppPinKeypad(
+      onDigit: (digit) => setState(() => pin += digit),
+      onBackspace: () => setState(() => pin = pin.substring(0, pin.length - 1)),
+      backspaceLabel: 'Delete',
+      enabled: !busy,
+    ),
+  ],
+)
+```
+
+### 6.11 Loading skeleton list
 
 `AppSkeletonList` renders a standard list loading placeholder: `itemCount`
 (default 4) full-width `AppSkeleton` blocks of `itemHeight` (default 56) with
@@ -561,6 +590,30 @@ const AppSkeletonList(
   itemHeight: 56,
   spacing: AppSpacing.sm,
   padding: EdgeInsets.all(AppSpacing.md),
+)
+```
+
+### 6.12 Revision history list
+
+`AppRevisionList` renders an append-only list of revisions with a title,
+optional subtitle and diff lines per item, dividers only between items, and a
+single semantic node per item. Pass ready-formatted strings; the package does
+not format dates, money or diffs.
+
+```dart
+AppRevisionList(
+  emptyText: 'No revisions yet',
+  items: const [
+    AppRevisionItem(
+      title: 'Revision 2 · Edited',
+      subtitle: '31.12.2026 · 10:15',
+      lines: ['Amount: 100.00 ₽ → 120.00 ₽'],
+    ),
+    AppRevisionItem(
+      title: 'Revision 1 · Created',
+      subtitle: '30.12.2026 · 09:00',
+    ),
+  ],
 )
 ```
 

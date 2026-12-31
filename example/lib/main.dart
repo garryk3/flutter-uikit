@@ -63,6 +63,7 @@ class _GalleryScreenState extends State<GalleryScreen> {
   int _selectedIndex = 0;
   bool _notifications = true;
   bool _filtersExpanded = false;
+  String _pin = '';
   String _filterKind = 'all';
   String _filterQuery = '';
   String _currency = 'RUB';
@@ -233,6 +234,31 @@ class _GalleryScreenState extends State<GalleryScreen> {
     ),
     const SizedBox(height: AppSpacing.lg),
     AppSection(
+      header: 'PIN-код',
+      child: Column(
+        children: [
+          AppPinDots(
+            length: 4,
+            filled: _pin.length,
+            semanticsLabel: 'Введено ${_pin.length} из 4',
+          ),
+          const SizedBox(height: AppSpacing.md),
+          AppPinKeypad(
+            onDigit: (digit) {
+              if (_pin.length < 4) setState(() => _pin += digit);
+            },
+            onBackspace: () {
+              if (_pin.isNotEmpty) {
+                setState(() => _pin = _pin.substring(0, _pin.length - 1));
+              }
+            },
+            backspaceLabel: 'Стереть',
+          ),
+        ],
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
       header: 'Сворачиваемые фильтры',
       child: AppCollapsibleFilterPanel(
         expanded: _filtersExpanded,
@@ -340,6 +366,23 @@ class _GalleryScreenState extends State<GalleryScreen> {
             subtitle: 'Push и письма',
             leading: const AppIcon(LucideIcons.bell),
             onTap: () => _toast('Открыты уведомления'),
+          ),
+        ],
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
+      header: 'История ревизий',
+      child: const AppRevisionList(
+        items: [
+          AppRevisionItem(
+            title: 'Ревизия 2 · Изменение',
+            subtitle: '31.12.2026 · 10:15',
+            lines: ['Сумма: 100,00 ₽ → 120,00 ₽', 'Комментарий: обед → ужин'],
+          ),
+          AppRevisionItem(
+            title: 'Ревизия 1 · Создание',
+            subtitle: '30.12.2026 · 09:00',
           ),
         ],
       ),

@@ -74,12 +74,14 @@ API и дизайн-правила для разработчиков пакет�
 | `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppInfoGrid`, `AppListView`, `AppGridView` | Адаптивная и список/сетка layout-обёртки, информационная карточка-сетка |
 | `AppSection`/`AppSectionHeader`, `AppCard`, `AppInkWell` | Секции и поверхности контента |
 | `AppListTile`, `AppListCard`, `AppFormSection` | Строки списков, карточка-группа строк и группировка форм |
+| `AppRevisionItem`, `AppRevisionList` | Append-only список ревизий с diff |
 | `AppNavigationBar`, `AppNavigationDestination`, `AppNavigationBackScope` | Универсальная нижняя навигация с произвольными иконками/destinations/callback |
 | `AppButton`, `AppIconButton`, `AppFloatingActionButton` | Кнопки, icon actions, FAB |
 | `AppDialog`, `AppBottomSheet`, `showAppDialog`, `showAppBottomSheet`, `showAppSnackBar` | Подтверждения, выборы, тосты |
 | `AppSpinner`, `AppSkeleton`, `AppSkeletonList`, `AppProgress` | Loading-состояния |
 | `AppChip`, `AppCategoryChip`, `AppTooltip`, `AppDivider`, `AppBadge`-роли | Бейджи, подсказки, разделители |
 | `AppSwitch`, `AppCheckbox`, `AppRadioListTile`, `AppSegmentedControl` | Переключатели и сегменты |
+| `AppPinDots`, `AppPinKeypad` | Индикатор и цифровая клавиатура PIN-кода |
 | `AppPopupMenu`, `showAppAnchoredPopup` | Anchored-меню и попапы |
 | `AppRefreshIndicator` | Pull-to-refresh |
 | `AppTextField`, `AppSearchField`, `AppAmountField`, `AppDatePickerField` | Поля ввода и даты |

@@ -92,6 +92,8 @@ abstract final class AppSpacing {
   static const double buttonMinWidth = 160;
   static const double contentMaxWidth = 1200;
   static const double formMaxWidth = 640;
+  static const double pinDotSize = 14;
+  static const double pinKeySize = 64;
   static const double dividerThickness = 1;
 }
 
@@ -123,6 +125,8 @@ abstract final class AppRadii {
 - Нижний отступ над плавающим баром — единый `AppBottomInset` (25.5): высота
   бара + SafeArea + запас под FAB текущей страницы + 24dp; `AppListView`
   применяет автоматически, `SingleChildScrollView`/футеры — виджетом.
+- PIN-примитивы: точка индикатора `pinDotSize` 14dp, круглая клавиша
+  `pinKeySize` 64dp (≥48dp) с зазором 8dp (`AppSpacing.xs`).
 - Elevation преимущественно 0; иерархия через surfaceContainer roles и 1dp outlineVariant
   (толщина/ширина разделителей — `AppSpacing.dividerThickness`).
 - FAB — композиция shadcn `PrimaryButton` внутри тела `AppScaffold`

@@ -64,6 +64,12 @@ abstract final class AppSpacing {
   /// Breakpoint адаптивной сетки: `<600dp` — одна колонка, `>=600dp` — две.
   static const double twoColumnBreakpoint = 600;
 
+  /// Диаметр точки индикатора PIN (`AppPinDots`).
+  static const double pinDotSize = 14;
+
+  /// Размер круглой клавиши PIN-клавиатуры (`AppPinKeypad`), ≥ minTouchTarget.
+  static const double pinKeySize = 64;
+
   /// Толщина и ширина разделителей, в том числе вертикальных в сетках (1dp).
   static const double dividerThickness = 1;
 
