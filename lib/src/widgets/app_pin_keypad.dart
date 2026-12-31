@@ -43,7 +43,9 @@ class AppPinKeypad extends StatelessWidget {
 
   Color _foregroundColor(BuildContext context) {
     final scheme = AppTheme.of(context).colorScheme;
-    return enabled ? scheme.onSurface : scheme.onSurfaceVariant;
+    return enabled
+        ? scheme.onSurface
+        : scheme.onSurface.withValues(alpha: 0.38);
   }
 
   Widget _key({

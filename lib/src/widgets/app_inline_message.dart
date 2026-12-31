@@ -74,41 +74,42 @@ class AppInlineMessage extends StatelessWidget {
     final theme = AppTheme.of(context);
     final color = resolveStatusToneColor(context, tone);
     final resolvedIcon = _resolvedIcon;
-    return Semantics(
-      container: true,
-      liveRegion: liveRegion,
-      label: semanticLabel,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          if (resolvedIcon != null) ...<Widget>[
-            Padding(
-              padding: const EdgeInsets.only(top: AppSpacing.xxs),
-              child: AppIcon(resolvedIcon, size: 18, color: color),
-            ),
-            const SizedBox(width: AppSpacing.xs),
-          ],
-          Expanded(
-            child: Wrap(
-              spacing: AppSpacing.xs,
-              runSpacing: AppSpacing.xxs,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: <Widget>[
-                AppText(
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        if (resolvedIcon != null) ...<Widget>[
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.xxs),
+            child: AppIcon(resolvedIcon, size: 18, color: color),
+          ),
+          const SizedBox(width: AppSpacing.xs),
+        ],
+        Expanded(
+          child: Wrap(
+            spacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xxs,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: <Widget>[
+              Semantics(
+                container: true,
+                liveRegion: liveRegion,
+                label: semanticLabel ?? message,
+                excludeSemantics: true,
+                child: AppText(
                   message,
                   style: theme.textTheme.bodySmall.copyWith(color: color),
                 ),
-                if (actionLabel != null)
-                  AppButton(
-                    label: actionLabel!,
-                    variant: AppButtonVariant.text,
-                    onPressed: onAction,
-                  ),
-              ],
-            ),
+              ),
+              if (actionLabel != null)
+                AppButton(
+                  label: actionLabel!,
+                  variant: AppButtonVariant.text,
+                  onPressed: onAction,
+                ),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

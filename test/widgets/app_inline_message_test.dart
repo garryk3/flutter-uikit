@@ -1,5 +1,6 @@
 // ignore_for_file: type=lint
 // Тестовая фикстура: raw Material-виджеты разрешены (зона test/**, CI-гард проверяет только lib/).
+import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:glfuikit/glfuikit.dart';
@@ -150,23 +151,67 @@ void main() {
         ),
       ),
     );
-    final node = tester.getSemantics(find.byType(AppInlineMessage));
-    expect(node.label, contains('Черновик сохранён'));
+    final node = tester.getSemantics(
+      find.bySemanticsLabel('Черновик сохранён'),
+    );
+    expect(node.label, 'Черновик сохранён');
     expect(node.flagsCollection.isLiveRegion, isTrue);
 
     await tester.pumpWidget(
       _message(
         const AppInlineMessage(
           message: 'Черновик сохранён',
-          semanticLabel: 'Статус сохранения: черновик сохранён',
+          semanticLabel: 'Статус сохранения: ок',
         ),
       ),
     );
-    final custom = tester.getSemantics(find.byType(AppInlineMessage));
-    expect(custom.label, contains('Статус сохранения: черновик сохранён'));
+    final custom = tester.getSemantics(
+      find.bySemanticsLabel('Статус сохранения: ок'),
+    );
+    expect(custom.label, 'Статус сохранения: ок');
+    expect(custom.label, isNot(contains('Черновик сохранён')));
     expect(custom.flagsCollection.isLiveRegion, isFalse);
+    expect(find.bySemanticsLabel('Черновик сохранён'), findsNothing);
     handle.dispose();
   });
+
+  testWidgets(
+    'сообщение и действие — отдельные семантические узлы без дублей',
+    (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        _message(
+          AppInlineMessage(
+            message: 'Не удалось сохранить',
+            tone: AppStatusTone.error,
+            actionLabel: 'Повторить',
+            onAction: () {},
+          ),
+        ),
+      );
+
+      final messageNode = tester.getSemantics(
+        find.bySemanticsLabel('Не удалось сохранить'),
+      );
+      expect(messageNode.label, 'Не удалось сохранить');
+      final actionNode = tester.getSemantics(
+        find.bySemanticsLabel('Повторить'),
+      );
+      expect(actionNode.label, 'Повторить');
+      expect(actionNode.flagsCollection.isButton, isTrue);
+      expect(actionNode.flagsCollection.isEnabled.toBoolOrNull(), isTrue);
+      expect(
+        actionNode.getSemanticsData().hasAction(SemanticsAction.tap),
+        isTrue,
+      );
+      expect(
+        find.bySemanticsLabel(RegExp('Не удалось сохранить')),
+        findsOneWidget,
+      );
+      expect(find.bySemanticsLabel('Повторить'), findsOneWidget);
+      handle.dispose();
+    },
+  );
 
   testWidgets('длинный текст с действием на 320dp / 1.3 — без overflow', (
     tester,

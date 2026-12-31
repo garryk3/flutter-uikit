@@ -16,6 +16,14 @@ Widget _pinApp(Widget child, {bool dark = false, double textScale = 1.0}) {
   );
 }
 
+double _contrast(Color a, Color b) {
+  final la = a.computeLuminance();
+  final lb = b.computeLuminance();
+  final hi = la > lb ? la : lb;
+  final lo = la > lb ? lb : la;
+  return (hi + 0.05) / (lo + 0.05);
+}
+
 Finder _key(String label) => find.byWidgetPredicate(
   (widget) => widget is AppInkWell && widget.semanticLabel == label,
 );
@@ -41,7 +49,9 @@ void main() {
       for (var i = 0; i < boxes.length; i++) {
         expect(
           boxes[i].color,
-          i < 2 ? theme.colorScheme.primary : theme.colorScheme.outline,
+          i < 2
+              ? theme.colorScheme.primary
+              : theme.colorScheme.onSurfaceVariant,
         );
       }
       expect(find.bySemanticsLabel('Введено 2 из 4'), findsOneWidget);
@@ -68,6 +78,36 @@ void main() {
         isTrue,
       );
       expect(find.bySemanticsLabel('Неверный PIN'), findsOneWidget);
+    });
+
+    testWidgets('пустые точки контрастны ≥3:1 в светлой и тёмной темах', (
+      tester,
+    ) async {
+      for (final dark in <bool>[false, true]) {
+        await tester.pumpWidget(
+          _pinApp(
+            const AppPinDots(
+              length: 4,
+              filled: 0,
+              semanticsLabel: 'Введено 0 из 4',
+            ),
+            dark: dark,
+          ),
+        );
+        final context = tester.element(find.byType(AppPinDots));
+        final scheme = AppTheme.of(context).colorScheme;
+        final boxes = tester.widgetList<AppBox>(find.byType(AppBox));
+        expect(
+          boxes.every((box) => box.color == scheme.onSurfaceVariant),
+          isTrue,
+        );
+        final ratio = _contrast(scheme.onSurfaceVariant, scheme.surface);
+        expect(
+          ratio,
+          greaterThanOrEqualTo(3),
+          reason: 'dark=$dark: ${ratio.toStringAsFixed(2)}:1',
+        );
+      }
     });
 
     testWidgets('assert на некорректные length/filled', (tester) async {

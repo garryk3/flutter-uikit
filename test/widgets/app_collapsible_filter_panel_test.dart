@@ -369,6 +369,78 @@ void main() {
     expect(midSize.height, lessThan(finalSize.height));
   });
 
+  testWidgets('свёрнутая панель сохраняет состояние неконтролируемого поля', (
+    tester,
+  ) async {
+    var expanded = false;
+    late StateSetter setState;
+    await tester.pumpWidget(
+      testApp(
+        StatefulBuilder(
+          builder: (context, setter) {
+            setState = setter;
+            return buildPanel(
+              expanded: expanded,
+              onExpandedChanged: (value) => setState(() => expanded = value),
+              child: const AppTextField(label: 'Поиск'),
+            );
+          },
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Показать все фильтры'));
+    await tester.pumpAndSettle();
+    final editable = find.descendant(
+      of: find.byType(AppTextField),
+      matching: find.byType(EditableText),
+    );
+    await tester.enterText(editable, 'продукты');
+    await tester.pump();
+    expect(find.text('продукты'), findsOneWidget);
+
+    await tester.tap(find.text('Скрыть фильтры'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppTextField), findsNothing);
+
+    await tester.tap(find.text('Показать все фильтры'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppTextField), findsOneWidget);
+    expect(find.text('продукты'), findsOneWidget);
+  });
+
+  testWidgets(
+    'короткий экран: раскрытая панель не сжимается до нулевой высоты',
+    (tester) async {
+      harness.setTestSurface(tester, const Size(320, 150));
+      await tester.pumpWidget(
+        testApp(
+          SizedBox(
+            height: 150,
+            child: buildPanel(
+              expanded: true,
+              minContentExtent: 120,
+              onExpandedChanged: (_) {},
+              child: const SizedBox(
+                height: 200,
+                child: AppText('Поле фильтра'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      final scroll = find.descendant(
+        of: find.byType(AppCollapsibleFilterPanel),
+        matching: find.byType(SingleChildScrollView),
+      );
+      expect(scroll, findsOneWidget);
+      expect(tester.getSize(scroll).height, greaterThan(0));
+    },
+  );
+
   testWidgets('светлая и тёмная темы рендерятся без ошибок', (tester) async {
     for (final dark in <bool>[false, true]) {
       await tester.pumpWidget(

@@ -131,7 +131,11 @@ class AppChip extends StatelessWidget {
       );
     }
     final Widget chip = onSelected == null
-        ? Chip(child: Text(label), leading: leading)
+        ? Semantics(
+            label: label,
+            excludeSemantics: true,
+            child: Chip(child: Text(label), leading: leading),
+          )
         : Chip(
             onPressed: () => onSelected!(!selected),
             style: selected ? ButtonStyle.primary() : ButtonStyle.outline(),

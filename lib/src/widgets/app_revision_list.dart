@@ -63,6 +63,9 @@ class AppRevisionList extends StatelessWidget {
       );
     }
     final bodySmall = theme.textTheme.bodySmall;
+    final linesStyle = bodySmall.copyWith(
+      fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+    );
     final mutedStyle = bodySmall.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
@@ -81,7 +84,7 @@ class AppRevisionList extends StatelessWidget {
                   if (items[i].subtitle != null)
                     AppText(items[i].subtitle!, style: mutedStyle),
                   for (final line in items[i].lines)
-                    AppText(line, style: bodySmall),
+                    AppText(line, style: linesStyle),
                 ],
               ),
             ),

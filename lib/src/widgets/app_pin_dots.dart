@@ -9,7 +9,8 @@ import 'package:glfuikit/src/widgets/app_box.dart';
 /// Индикатор ввода PIN: [length] точек, из которых [filled] заполнено.
 ///
 /// Заполненные точки окрашены в `primary` (или `error` при [hasError]),
-/// пустые — в `outline`. Состояние ошибки не передаётся только цветом:
+/// пустые — в `onSurfaceVariant` (контраст ≥3:1 на surface в обеих темах).
+/// Состояние ошибки не передаётся только цветом:
 /// потребитель показывает текст ошибки и передаёт готовую строку
 /// [semanticsLabel]. Точки [length] должны быть больше нуля, [filled] — в
 /// диапазоне `0..length`; виджет также ограничивает значение при сборке.
@@ -57,7 +58,7 @@ class AppPinDots extends StatelessWidget {
                 width: AppSpacing.pinDotSize,
                 height: AppSpacing.pinDotSize,
                 borderRadius: BorderRadius.circular(AppSpacing.pinDotSize / 2),
-                color: i < filledCount ? filledColor : scheme.outline,
+                color: i < filledCount ? filledColor : scheme.onSurfaceVariant,
               ),
           ],
         ),

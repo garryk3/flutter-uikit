@@ -145,10 +145,13 @@ class AppButton extends StatelessWidget {
     // как до 24.2; в свободных Row/Wrap остаётся intrinsic ≥ buttonMinWidth.
     return AppShadcnLocalTheme(
       child: Semantics(
+        container: true,
         label: semanticLabel ?? label,
         button: true,
         enabled: callback != null,
         value: pending ? pendingLabel : null,
+        onTap: callback,
+        excludeSemantics: true,
         child: LayoutBuilder(
           builder: (context, constraints) {
             final fillWidth =

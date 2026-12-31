@@ -5,7 +5,7 @@ Flutter-пакет дизайн-системы). Это контекст пак�
 
 ## Что это
 
-- `glfuikit` 0.3.x — переиспользуемый Flutter-пакет дизайн-системы,
+- `glfuikit` 0.4.x — переиспользуемый Flutter-пакет дизайн-системы,
   извлечённый из FinanseApp: тема на `shadcn_flutter` (Zinc-пресеты + seed),
   примитивы, inputs/selects, overlays, feedback, charts, finance-виджеты.
 - Публичный вход: **`package:glfuikit/glfuikit.dart`** (barrel

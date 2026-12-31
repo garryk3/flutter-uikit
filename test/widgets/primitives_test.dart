@@ -35,6 +35,22 @@ void main() {
       expect(taps, 1);
     });
 
+    testWidgets('Semantics label не дублируется и содержит tap-action', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        testApp(AppButton(label: 'Сохранить', onPressed: () {})),
+      );
+      final finder = find.bySemanticsLabel('Сохранить');
+      expect(finder, findsOneWidget);
+      final node = tester.getSemantics(finder);
+      expect(node.label, 'Сохранить');
+      expect(node.flagsCollection.isButton, isTrue);
+      expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+      handle.dispose();
+    });
+
     testWidgets(
       'визуальная высота 36dp, хит-зона 48dp и тап по полосе срабатывает (24.2)',
       (tester) async {
@@ -495,6 +511,20 @@ void main() {
   group('AppChip', () {
     testWidgets('onDeleted без deleteTooltip падает assert', (tester) async {
       expect(() => AppChip(label: 'x', onDeleted: () {}), throwsAssertionError);
+    });
+
+    testWidgets('статический бейдж: label в Semantics без tap/focus-action', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(testApp(const AppChip(label: 'Архив')));
+      final finder = find.bySemanticsLabel('Архив');
+      expect(finder, findsOneWidget);
+      final node = tester.getSemantics(finder);
+      expect(node.label, 'Архив');
+      expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isFalse);
+      expect(node.getSemanticsData().hasAction(SemanticsAction.focus), isFalse);
+      handle.dispose();
     });
   });
 

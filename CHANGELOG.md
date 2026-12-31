@@ -41,8 +41,19 @@
   `AppPeriodSelection` and `showAppPeriodDialog`: a period filter field that
   shows an exact `start–end` range and opens a dialog with Month / Year / All
   time presets and a custom date range. Date formatting is delegated to the
-  consumer via `formatDate`; presets and range fields stack on narrow widths
-  and large text scale; dialog title uses `titleLarge`.
+  consumer via `formatDate`; custom picks are bounded by `earliest` and
+  `today`; `onSelected` and `onChanged` are optional (one required), trigger
+  and disabled state expose proper semantics, and `from`/`to` labels default
+  via `UIKitStrings.periodFrom/periodTo`. Presets and range fields stack on
+  narrow widths and large text scale; dialog title uses `titleLarge`.
+- Added `AppSpacing.dividerThickness` (1dp), used by `AppDivider` and
+  `AppInfoGrid`; `AppPinDots` empty dots use `onSurfaceVariant` for ≥3:1
+  non-text contrast, and `AppInlineMessage` exposes message and action as
+  separate semantic nodes. `AppFilterField` gained `enabled` (disabled
+  styling/semantics without tap action) and `placeholderAsValue`;
+  `AppButton`/`AppChip` no longer duplicate labels or add false tap actions
+  in Semantics. Added `UIKitStrings.periodFrom/periodTo` for period dialog
+  range labels.
 
 ## 0.3.1
 
