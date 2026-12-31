@@ -1,5 +1,9 @@
 ## 0.4.0
 
+- Added `AppListCard`: a card that groups list rows (`AppListTile`) in a
+  single `AppCard` with zero padding, a stretched column and dividers only
+  between adjacent children with matching `dividerIndent`; an empty list
+  renders nothing and a single row has no divider.
 - Added `AppCollapsibleFilterPanel`: a collapsible filter section with an
   `AppButton` toggle (`Semantics(expanded:)`), optional `leading` block and
   active-filter count via `countLabelBuilder`. The expanded panel is limited

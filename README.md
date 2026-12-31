@@ -189,7 +189,7 @@ All public APIs are exported by `package:glfuikit/glfuikit.dart`.
 
 | Area | Key components |
 |---|---|
-| Layout and content | `AppScaffold`, `AppTopAppBar`, `AppBreadcrumbs`, `AppListView`, `AppGridView`, `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppSection`, `AppCard`, `AppListTile`, `AppDivider`, `AppBox`, `AppText`, `AppIcon`, `AppImage` |
+| Layout and content | `AppScaffold`, `AppTopAppBar`, `AppBreadcrumbs`, `AppListView`, `AppGridView`, `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppSection`, `AppCard`, `AppListTile`, `AppListCard`, `AppDivider`, `AppBox`, `AppText`, `AppIcon`, `AppImage` |
 | Actions and controls | `AppButton` (`filled`/`tonal`/`outlined`/`text`/`destructive`), `AppIconButton`, `AppFloatingActionButton`, `AppSwitch`, `AppCheckbox`, `AppRadioListTile`, `AppSegmentedControl`, `AppChip`, `AppFilterChip`, `AppCategoryChip`, `AppTooltip` |
 | Inputs and filters | `AppTextField`, `AppSearchField`, `AppAmountField`, `AppDatePickerField`, `AppPeriodField` (+ `AppDateRange`, `showAppPeriodDialog`), `AppSelect`, `AppMultiSelect`, `AppSelectField`, `AppFormSection`, `AppFilterBar`, `AppFilterField`, `AppCollapsibleFilterPanel`, `AppColorPicker` |
 | Finance selects and money | `AppCurrencySelect`, `AppCategorySelect`, `AppAssetSelect`, `AppMoneyText`, `AppMoneyDelta`, `AppExchangeRateText`, `AppAmountBlur`, `AppMoneyVisibility`, `AppMetric`, `AppSummaryCard`, `AppCashflowSummary`, `AppGoalCard`, `AppAssetListTile`, `AppOperationListTile`, `AppDateHeader` |

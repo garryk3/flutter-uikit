@@ -242,7 +242,7 @@ All public APIs are exported from `package:glfuikit/glfuikit.dart`.
 |---|---|
 | `AppScaffold`, `AppTopAppBar`, `AppBreadcrumbs`, `AppBottomInset` | Screen shell, top app bar, breadcrumb trail, bottom inset helpers |
 | `AppListView`, `AppGridView.builder`, `AppAdaptiveGrid`, `AppEqualHeightRow` | Lists, lazy grids, responsive 1/2-column grid, equal-height rows |
-| `AppSection`, `AppSectionHeader`, `AppCard`, `AppDivider`, `AppBox` | Content grouping, cards and small layout helpers |
+| `AppSection`, `AppSectionHeader`, `AppCard`, `AppListCard`, `AppDivider`, `AppBox` | Content grouping, cards, grouped list rows and small layout helpers |
 | `AppScrollAwareArea`/`Header`/`Section`, `AppScrollAwareController` | Hide-on-scroll headers with measured content inset and focus hold |
 | `AppCollapsibleFilterPanel` | Collapsible filter panel with active-filter count and height-limited inner scroll |
 | `AppText`, `AppIcon`, `AppImage` | Themed text/icon/image wrappers (semantic labels handled) |
@@ -481,6 +481,31 @@ The expanded panel is capped to the available height minus `minContentExtent`
 (default 120dp) and scrolls internally; in unbounded parents it grows to its
 content. When placing it inside `AppSection`, pass `panelPadding:
 EdgeInsets.zero` to avoid doubled horizontal padding.
+
+
+### 6.8 Grouped list rows in a card
+
+`AppListCard` wraps list rows in one `AppCard(padding: EdgeInsets.zero)` with
+dividers only between adjacent children, each indented by `dividerIndent`
+(default `AppSpacing.md`) on both sides. An empty list renders nothing; a single
+row has no divider.
+
+```dart
+AppListCard(
+  children: [
+    AppListTile(
+      title: 'Profile',
+      leading: const AppIcon(LucideIcons.user),
+      onTap: () {},
+    ),
+    AppListTile(
+      title: 'Security',
+      leading: const AppIcon(LucideIcons.shield),
+      onTap: () {},
+    ),
+  ],
+)
+```
 
 ## 7. Documentation map
 

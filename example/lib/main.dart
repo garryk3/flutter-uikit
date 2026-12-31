@@ -277,6 +277,42 @@ class _GalleryScreenState extends State<GalleryScreen> {
     ),
     const SizedBox(height: AppSpacing.lg),
     AppSection(
+      header: 'Карточка списка',
+      child: AppListCard(
+        children: [
+          AppListTile(
+            key: const Key('list-card-profile'),
+            title: 'Профиль',
+            subtitle: 'Имя и аватар',
+            leading: const AppIcon(LucideIcons.user),
+            trailing: const AppIcon(LucideIcons.chevronRight),
+            onTap: () => _toast('Открыт профиль'),
+          ),
+          AppListTile(
+            key: const Key('list-card-security'),
+            title: 'Безопасность',
+            subtitle: 'PIN и биометрия',
+            leading: const AppIcon(LucideIcons.shield),
+            trailing: AppPopupMenu<String>(
+              tooltip: 'Действия',
+              items: const <AppPopupMenuItem<String>>[
+                AppPopupMenuItem<String>(value: 'edit', label: 'Изменить'),
+                AppPopupMenuItem<String>(value: 'archive', label: 'В архив'),
+              ],
+              onSelected: (value) => _toast('Выбрано: $value'),
+            ),
+          ),
+          AppListTile(
+            title: 'Уведомления',
+            subtitle: 'Push и письма',
+            leading: const AppIcon(LucideIcons.bell),
+            onTap: () => _toast('Открыты уведомления'),
+          ),
+        ],
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
       header: 'Пустое состояние',
       child: AppEmptyState(
         title: 'Пока пусто',
