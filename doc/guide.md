@@ -273,7 +273,7 @@ All public APIs are exported from `package:glfuikit/glfuikit.dart`.
 | `AppPopupMenu`, `showAppAnchoredPopup`, `showAppPopupMenuFrom` | Anchored menus/popups |
 | `showAppSnackBar` | Floating toast above navigation bar/FAB |
 | `AppSkeleton`, `AppProgress`, `AppSpinner` | Loading placeholders (skeleton excluded from semantics) |
-| `AppEmptyState`, `AppErrorState`, `AppWarningBanner` | Empty, error/retry and warning states |
+| `AppEmptyState`, `AppErrorState`, `AppWarningBanner`, `AppInlineMessage` | Empty, error/retry, warning and inline status states |
 
 ### 5.4 Charts and finance cards
 
@@ -573,6 +573,27 @@ Column(
       enabled: !busy,
     ),
   ],
+)
+```
+
+### 6.10 Inline status message
+
+`AppInlineMessage` renders a compact inline status/error/hint line without a
+banner container, for use inside forms and sections. Text and icon use
+`resolveStatusToneColor`; without an explicit `icon`, `error` and `warning`
+show a leading default icon so meaning never relies on color alone. Action
+label and callback are passed as a pair and render as a text `AppButton` with a
+≥48dp target; set `liveRegion: true` for dynamic statuses. Use
+`AppWarningBanner` for a bordered banner or `AppErrorState` for a full error
+state with retry.
+
+```dart
+AppInlineMessage(
+  message: 'Could not save the backup',
+  tone: AppStatusTone.error,
+  liveRegion: true,
+  actionLabel: 'Retry',
+  onAction: retryBackup,
 )
 ```
 

@@ -1,5 +1,9 @@
 ## 0.4.0
 
+- Added `AppInlineMessage`: a compact inline status/error/hint line without a
+  banner container, with `AppStatusTone` coloring via `resolveStatusToneColor`,
+  tone-default leading icons for error/warning, optional paired text action
+  (`AppButton` with ≥48dp target), `liveRegion` and `semanticLabel` support.
 - Added `AppPinDots` and `AppPinKeypad`: a PIN dots indicator (`length`,
   `filled`, `semanticsLabel`, `hasError`) and a 0–9/backspace keypad whose
   digit/backspace keys are individual semantic buttons with ≥48dp targets and
