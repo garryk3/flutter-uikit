@@ -11,6 +11,12 @@ void main() {
     final ColorScheme scheme = light.colorScheme;
     final Typography typography = light.typography;
     final AppThemeTokens tokens = AppThemeTokens.fromShadcn(light);
+    final AppDateRange range = AppDateRange(
+      start: DateTime(2026, 12, 1),
+      end: DateTime(2026, 12, 30),
+    );
+    expect(range.start, DateTime(2026, 12, 1));
+    expect(AppPeriodPreset.values, contains(AppPeriodPreset.month));
 
     expect(scheme.brightness, Brightness.light);
     expect(typography, isNotNull);

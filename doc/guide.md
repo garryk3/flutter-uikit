@@ -37,7 +37,7 @@ passes ready-to-render strings, values and callbacks.
 
 ```yaml
 dependencies:
-  glfuikit: ^0.3.1
+  glfuikit: ^0.4.0
 ```
 
 ## 3. First run
@@ -253,7 +253,7 @@ All public APIs are exported from `package:glfuikit/glfuikit.dart`.
 | `AppButton` (`AppButtonVariant.filled/tonal/outlined/text/destructive`), `AppIconButton`, `AppFloatingActionButton`, `AppTapRegion` | Actions with pending/disabled/semantic states |
 | `AppSwitch`, `AppCheckbox`, `AppRadioListTile`, `AppSegmentedControl` | Toggles and single-choice controls |
 | `AppChip`, `AppFilterChip`, `AppCategoryChip`, `AppTooltip` | Chips, removable/selectable chips, category chip, tooltips |
-| `AppTextField`, `AppSearchField`, `AppAmountField`, `AppDatePickerField` | Text, search, amount and date inputs (label/helper/error) |
+| `AppTextField`, `AppSearchField`, `AppAmountField`, `AppDatePickerField`, `AppPeriodField` | Text, search, amount, date and period-range inputs (label/helper/error) |
 | `AppSelect`, `AppMultiSelect`, `AppSelectField`, `AppSelectControl` | Anchored single/multi selects, searchable popups |
 | `AppFormSection` | Labeled form section with subtitle/error |
 | `AppFilterBar`, `AppFilterField` | Collapsible filter chips and filter popover field |
