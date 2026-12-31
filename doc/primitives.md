@@ -145,6 +145,11 @@ class AppAdaptiveGrid extends StatelessWidget {
   final double maxWidth;
 }
 
+class AppInfoGrid extends StatelessWidget {
+  const AppInfoGrid({super.key, required this.children});
+  final List<Widget> children;
+}
+
 class AppTapRegion extends StatelessWidget {
   const AppTapRegion({
     super.key, required this.child, this.onTap, this.semanticLabel,
@@ -225,6 +230,50 @@ fallback-детей; область исходной суммы и layout при
 (например, `AppAmountBlur` при скрытых суммах), поэтому не использует
 `IntrinsicHeight`. При одном блоке занимает всю ширину; используется в группе
 «Информация» и целях Главной.
+
+`AppInfoGrid` — информационная карточка-сетка из одной `AppCard(padding:
+EdgeInsets.zero)` с переданными ячейками `List<Widget>`. Пустой список
+рендерит `SizedBox.shrink()` без карточки. Ширина измеряется `LayoutBuilder`
+по фактическим ограничениям контейнера, а не по ширине окна: `<
+AppSpacing.twoColumnBreakpoint` (600dp) — одна колонка с горизонтальными
+`AppDivider`, `>=` — две равные по высоте колонки в строке (`AppEqualHeightRow`)
+с вертикальным разделителем `AppSpacing.dividerThickness` цвета
+`outlineVariant`; нечётная последняя ячейка занимает всю ширину строки.
+Разделители стоят только между ячейками/строками, после последней не
+рисуются. Ячейки задают собственные внутренние отступы; семантика ячеек
+сохраняется в порядке чтения (сверху вниз, слева направо). Сетка не добавляет
+собственных подписей и работает в светлой/тёмной темах.
+
+```dart
+AppInfoGrid(
+  children: [
+    Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: const [
+          AppText('Капитал'),
+          AppMoneyText('1 250 000,00 ₽'),
+        ],
+      ),
+    ),
+    Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: const [AppText('Доход'), AppMoneyText('120 000,00 ₽')],
+      ),
+    ),
+    Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: const [AppText('Расход'), AppMoneyText('80 500,00 ₽')],
+      ),
+    ),
+  ],
+)
+```
 
 
 

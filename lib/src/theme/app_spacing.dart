@@ -64,6 +64,9 @@ abstract final class AppSpacing {
   /// Breakpoint адаптивной сетки: `<600dp` — одна колонка, `>=600dp` — две.
   static const double twoColumnBreakpoint = 600;
 
+  /// Толщина и ширина разделителей, в том числе вертикальных в сетках (1dp).
+  static const double dividerThickness = 1;
+
   /// Горизонтальный padding экрана: compact 16, expanded 24.
   static double screenPadding(double width) =>
       width >= twoColumnBreakpoint ? lg : md;

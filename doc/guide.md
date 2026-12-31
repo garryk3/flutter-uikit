@@ -241,7 +241,7 @@ All public APIs are exported from `package:glfuikit/glfuikit.dart`.
 | Component | Purpose |
 |---|---|
 | `AppScaffold`, `AppTopAppBar`, `AppBreadcrumbs`, `AppBottomInset` | Screen shell, top app bar, breadcrumb trail, bottom inset helpers |
-| `AppListView`, `AppGridView.builder`, `AppAdaptiveGrid`, `AppEqualHeightRow` | Lists, lazy grids, responsive 1/2-column grid, equal-height rows |
+| `AppListView`, `AppGridView.builder`, `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppInfoGrid` | Lists, lazy grids, responsive 1/2-column grid, equal-height rows, info card grid |
 | `AppSection`, `AppSectionHeader`, `AppCard`, `AppDivider`, `AppBox` | Content grouping, cards and small layout helpers |
 | `AppScrollAwareArea`/`Header`/`Section`, `AppScrollAwareController` | Hide-on-scroll headers with measured content inset and focus hold |
 | `AppCollapsibleFilterPanel` | Collapsible filter panel with active-filter count and height-limited inner scroll |
@@ -481,6 +481,46 @@ The expanded panel is capped to the available height minus `minContentExtent`
 (default 120dp) and scrolls internally; in unbounded parents it grows to its
 content. When placing it inside `AppSection`, pass `panelPadding:
 EdgeInsets.zero` to avoid doubled horizontal padding.
+
+### 6.8 Info card grid
+
+`AppInfoGrid` groups read-only info cells in a single `AppCard` with dividers.
+It adapts to the width of its container: one column below
+`AppSpacing.twoColumnBreakpoint` (600dp), two equal-height columns with a
+vertical divider at or above it, and an odd last cell spans the full row.
+
+```dart
+AppInfoGrid(
+  children: [
+    Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: const [
+          AppText('Capital'),
+          AppMoneyText('1 250 000,00 ₽'),
+        ],
+      ),
+    ),
+    Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: const [AppText('Income'), AppMoneyText('120 000,00 ₽')],
+      ),
+    ),
+    Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: const [AppText('Expense'), AppMoneyText('80 500,00 ₽')],
+      ),
+    ),
+  ],
+)
+```
+
+An empty list renders nothing (no card); cells provide their own inner padding.
 
 ## 7. Documentation map
 
