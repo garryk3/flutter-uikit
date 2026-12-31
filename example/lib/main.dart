@@ -63,6 +63,14 @@ class _GalleryScreenState extends State<GalleryScreen> {
   int _selectedIndex = 0;
   bool _notifications = true;
   String _currency = 'RUB';
+  late AppDateRange _period = AppDateRange(
+    start: DateTime(DateTime.now().year, DateTime.now().month, 1),
+    end: DateTime.now(),
+  );
+
+  static String _formatDate(DateTime date) =>
+      '${date.day.toString().padLeft(2, '0')}.'
+      '${date.month.toString().padLeft(2, '0')}.${date.year}';
 
   static const _titles = <String>[
     'Компоненты',
@@ -184,6 +192,15 @@ class _GalleryScreenState extends State<GalleryScreen> {
               AppSelectItem(value: 'USD', label: 'Доллар США'),
               AppSelectItem(value: 'EUR', label: 'Евро'),
             ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          AppPeriodField(
+            label: 'Период',
+            value: _period,
+            today: DateTime.now(),
+            earliest: DateTime(2020, 1, 1),
+            formatDate: _formatDate,
+            onChanged: (range) => setState(() => _period = range),
           ),
         ],
       ),

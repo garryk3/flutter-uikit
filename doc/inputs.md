@@ -147,6 +147,66 @@ Date picker (shadcn `DatePicker` внутри `AppDatePickerField`) возвра
 (сначала сокращается padding диалога, затем scaling), чтобы все 7 столбцов дат
 оставались в границах `CalendarGrid` и правый столбец был кликабелен.
 
+### AppPeriodField (period / date range filter)
+
+```dart
+enum AppPeriodPreset { month, year, all, custom }
+
+final class AppDateRange {
+  AppDateRange({required DateTime start, required DateTime end});
+  factory AppDateRange.between(DateTime a, DateTime b);
+  final DateTime start, end; // date-only, inclusive, start <= end
+  bool contains(DateTime date);
+}
+
+final class AppPeriodSelection {
+  const AppPeriodSelection({required this.range, required this.preset});
+  final AppDateRange range;
+  final AppPeriodPreset preset;
+}
+
+class AppPeriodField extends StatelessWidget {
+  const AppPeriodField({
+    super.key, required this.value, required this.today, this.earliest,
+    required this.formatDate, required this.onChanged, this.onSelected,
+    this.label, this.enabled = true,
+    this.fromLabel = 'С', this.toLabel = 'По',
+  });
+  final AppDateRange value;
+  final DateTime today;
+  final DateTime? earliest;
+  final String Function(DateTime date) formatDate;
+  final ValueChanged<AppDateRange> onChanged;
+  final ValueChanged<AppPeriodSelection>? onSelected;
+  final String? label;
+  final bool enabled;
+  final String fromLabel, toLabel;
+}
+
+Future<AppPeriodSelection?> showAppPeriodDialog(
+  BuildContext context, {
+  required AppDateRange value,
+  required DateTime today,
+  DateTime? earliest,
+  required String Function(DateTime date) formatDate,
+  double? anchorLeft,
+  String fromLabel = 'С',
+  String toLabel = 'По',
+});
+```
+
+Поле показывает точный диапазон «дата–дата» (готовые строки через
+`formatDate`; компонент не форматирует бизнес-даты сам) и по тапу открывает
+диалог: пресеты «Месяц» (1-е число текущего месяца…`today`), «Год» (1 января…`today`),
+«Всё время» (`earliest`…`today`, без `earliest` — `today`…`today`) и произвольный
+диапазон из двух `AppDatePickerField`. Границы `AppDateRange` включительные и
+нормализуются `AppDateRange.between`; выбор пресета сразу возвращает
+`AppPeriodSelection` и закрывает диалог, «Готово» возвращает `custom` с черновиком.
+Заголовок диалога — `titleLarge`; на ширине <300dp или text scale >1.15 пресеты
+складываются в столбец, а поля диапазона — в столбец при ширине <340dp
+или text scale >1.15, чтобы подписи не обрезались. Триггер — `AppFilterField`
+с семантикой «подпись/диапазон»; `enabled: false` не открывает диалог.
+
 Generic select — композиция поверх shadcn `Select` (`AppSelectControl`: триггер,
 попап `SelectItemButton` без `follow` — трекинг якоря ломает `pumpAndSettle` в тестах;
 адаптивная конверсия в mobile-шторку `DrawerConfiguration` отключена

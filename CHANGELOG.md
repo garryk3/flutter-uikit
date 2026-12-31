@@ -1,3 +1,12 @@
+## 0.4.0
+
+- Added `AppPeriodField`, `AppDateRange`, `AppPeriodPreset`,
+  `AppPeriodSelection` and `showAppPeriodDialog`: a period filter field that
+  shows an exact `start–end` range and opens a dialog with Month / Year / All
+  time presets and a custom date range. Date formatting is delegated to the
+  consumer via `formatDate`; presets and range fields stack on narrow widths
+  and large text scale; dialog title uses `titleLarge`.
+
 ## 0.3.1
 
 - `AppDatePickerField`: fixed the date picker dialog overflowing narrow mobile
