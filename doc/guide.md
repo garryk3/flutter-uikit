@@ -273,7 +273,7 @@ All public APIs are exported from `package:glfuikit/glfuikit.dart`.
 | `AppPopupMenu`, `showAppAnchoredPopup`, `showAppPopupMenuFrom` | Anchored menus/popups |
 | `showAppSnackBar` | Floating toast above navigation bar/FAB |
 | `AppSkeleton`, `AppSkeletonList`, `AppProgress`, `AppSpinner` | Loading placeholders (skeletons excluded from semantics) |
-| `AppEmptyState`, `AppErrorState`, `AppWarningBanner` | Empty, error/retry and warning states |
+| `AppEmptyState`, `AppErrorState`, `AppWarningBanner`, `AppInlineMessage` | Empty, error/retry, warning and inline status states |
 
 ### 5.4 Charts and finance cards
 
@@ -575,25 +575,7 @@ Column(
 )
 ```
 
-### 6.11 Loading skeleton list
-
-`AppSkeletonList` renders a standard list loading placeholder: `itemCount`
-(default 4) full-width `AppSkeleton` blocks of `itemHeight` (default 56) with
-`spacing` (default `AppSpacing.sm`) and outer `padding` (default
-`EdgeInsets.all(AppSpacing.md)`). Blocks are static and excluded from
-semantics; `itemCount: 0` renders nothing. Use `AppSkeleton` directly for
-custom summary/chart structures.
-
-```dart
-const AppSkeletonList(
-  itemCount: 4,
-  itemHeight: 56,
-  spacing: AppSpacing.sm,
-  padding: EdgeInsets.all(AppSpacing.md),
-)
-```
-
-### 6.12 Revision history list
+### 6.11 Revision history list
 
 `AppRevisionList` renders an append-only list of revisions with a title,
 optional subtitle and diff lines per item, dividers only between items, and a
@@ -614,6 +596,45 @@ AppRevisionList(
       subtitle: '30.12.2026 · 09:00',
     ),
   ],
+)
+```
+
+### 6.12 Loading skeleton list
+
+`AppSkeletonList` renders a standard list loading placeholder: `itemCount`
+(default 4) full-width `AppSkeleton` blocks of `itemHeight` (default 56) with
+`spacing` (default `AppSpacing.sm`) and outer `padding` (default
+`EdgeInsets.all(AppSpacing.md)`). Blocks are static and excluded from
+semantics; `itemCount: 0` renders nothing. Use `AppSkeleton` directly for
+custom summary/chart structures.
+
+```dart
+const AppSkeletonList(
+  itemCount: 4,
+  itemHeight: 56,
+  spacing: AppSpacing.sm,
+  padding: EdgeInsets.all(AppSpacing.md),
+)
+```
+
+### 6.13 Inline status message
+
+`AppInlineMessage` renders a compact inline status/error/hint line without a
+banner container, for use inside forms and sections. Text and icon use
+`resolveStatusToneColor`; without an explicit `icon`, `error` and `warning`
+show a leading default icon so meaning never relies on color alone. Action
+label and callback are passed as a pair and render as a text `AppButton` with a
+≥48dp target; set `liveRegion: true` for dynamic statuses. Use
+`AppWarningBanner` for a bordered banner or `AppErrorState` for a full error
+state with retry.
+
+```dart
+AppInlineMessage(
+  message: 'Could not save the backup',
+  tone: AppStatusTone.error,
+  liveRegion: true,
+  actionLabel: 'Retry',
+  onAction: retryBackup,
 )
 ```
 

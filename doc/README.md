@@ -92,7 +92,7 @@ API и дизайн-правила для разработчиков пакет�
 | `AppMoneyText`, `AppMoneyDelta`, `AppExchangeRateText`, `AppAmountBlur`, `AppMoneyVisibility` | Денежные presentation-виджеты |
 | `AppMetric`, `AppSummaryCard`, `AppCashflowSummary` | Метрики и сводки |
 | `AppAssetListTile`, `AppOperationListTile`, `AppDateHeader`, `AppGoalCard` | Строки и карточки финансовых сущностей |
-| `AppEmptyState`, `AppErrorState`, `AppWarningBanner`, `AppConfirmDialog` | Состояния и подтверждения |
+| `AppEmptyState`, `AppErrorState`, `AppWarningBanner`, `AppInlineMessage`, `AppConfirmDialog` | Состояния, inline-сообщения и подтверждения |
 | `AppChartFrame`, `AppChartLegend`, `AppChartTooltip`, `AppLineChart`, `AppCashflowChart`, `AppPieChart` | Графики и доступная альтернатива |
 
 ## Общие тестовые фикстуры

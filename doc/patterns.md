@@ -36,6 +36,29 @@ class AppConfirmDialog extends StatelessWidget {
   final VoidCallback onConfirm, onCancel;
   final bool destructive, pending;
 }
+
+class AppInlineMessage extends StatelessWidget {
+  const AppInlineMessage({
+    super.key,
+    required this.message,
+    this.tone = AppStatusTone.neutral,
+    this.icon,
+    this.actionLabel,
+    this.onAction,
+    this.liveRegion = false,
+    this.semanticLabel,
+  }) : assert(
+         (actionLabel == null) == (onAction == null),
+         'actionLabel и onAction задаются вместе',
+       );
+  final String message;
+  final AppStatusTone tone;
+  final IconData? icon;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+  final bool liveRegion;
+  final String? semanticLabel;
+}
 ```
 
 Empty/error занимают доступную высоту без unbounded constraints и могут скроллиться с
@@ -46,6 +69,27 @@ Confirm destructive использует error только для подтве�
 Pending блокирует оба действия и закрытие по barrier там, где отмена невозможна; обычное
 delete pending не блокирует Cancel до начала commit. Dialog не выполняет async команду
 сам: View владеет mounted check и последовательностью.
+
+`AppInlineMessage` — компактная inline-строка статуса/ошибки/подсказки без
+контейнера-плашки, внутри формы или секции. В отличие от `AppWarningBanner`
+(плашка с рамкой и фоном) и `AppErrorState` (полноценное состояние с
+заголовком/retry), это одна строка: тон `AppStatusTone`, опциональная иконка и
+опциональное текстовое действие. Цвет текста и иконки — из
+`resolveStatusToneColor`; если `icon` не задан, для `error`/`warning`
+показывается ведущая иконка по умолчанию (смысл не только цветом), для
+остальных тонов иконки нет. `actionLabel`/`onAction` задаются только парой,
+действие — `AppButton` text с touch target ≥48dp. Для динамических статусов
+включите `liveRegion`; `semanticLabel` переопределяет ярлык для screen reader.
+
+```dart
+AppInlineMessage(
+  message: 'Не удалось сохранить резервную копию',
+  tone: AppStatusTone.error,
+  liveRegion: true,
+  actionLabel: 'Повторить',
+  onAction: retryBackup,
+)
+```
 
 ## 1a. Скролл и закреплённые фильтры (24.9)
 

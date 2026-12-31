@@ -63,6 +63,7 @@ export 'package:glfuikit/src/widgets/app_icon.dart';
 export 'package:glfuikit/src/widgets/app_icon_button.dart';
 export 'package:glfuikit/src/widgets/app_image.dart';
 export 'package:glfuikit/src/widgets/app_info_grid.dart';
+export 'package:glfuikit/src/widgets/app_inline_message.dart';
 export 'package:glfuikit/src/widgets/app_ink_well.dart';
 export 'package:glfuikit/src/widgets/app_line_chart.dart';
 export 'package:glfuikit/src/widgets/app_list_card.dart';

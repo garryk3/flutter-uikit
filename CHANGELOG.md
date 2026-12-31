@@ -4,6 +4,10 @@
   renders `itemCount` (default 4) full-width `AppSkeleton` blocks of
   `itemHeight` (default 56) with token-driven `spacing` and `padding`,
   `itemCount: 0` renders nothing, and blocks stay excluded from semantics.
+- Added `AppInlineMessage`: a compact inline status/error/hint line without a
+  banner container, with `AppStatusTone` coloring via `resolveStatusToneColor`,
+  tone-default leading icons for error/warning, optional paired text action
+  (`AppButton` with ≥48dp target), `liveRegion` and `semanticLabel` support.
 - Added `AppRevisionItem` and `AppRevisionList`: an append-only revision
   history list with title/subtitle/diff lines per item, dividers between
   items, one merged semantic node per item, and an optional empty-state text.
