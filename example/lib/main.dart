@@ -62,6 +62,9 @@ class GalleryScreen extends StatefulWidget {
 class _GalleryScreenState extends State<GalleryScreen> {
   int _selectedIndex = 0;
   bool _notifications = true;
+  bool _filtersExpanded = false;
+  String _filterKind = 'all';
+  String _filterQuery = '';
   String _currency = 'RUB';
   late AppDateRange _period = AppDateRange(
     start: DateTime(DateTime.now().year, DateTime.now().month, 1),
@@ -203,6 +206,46 @@ class _GalleryScreenState extends State<GalleryScreen> {
             onChanged: (range) => setState(() => _period = range),
           ),
         ],
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
+      header: 'Сворачиваемые фильтры',
+      child: AppCollapsibleFilterPanel(
+        expanded: _filtersExpanded,
+        onExpandedChanged: (value) => setState(() => _filtersExpanded = value),
+        showLabel: 'Показать все фильтры',
+        hideLabel: 'Скрыть фильтры',
+        activeCount:
+            (_filterQuery.isNotEmpty ? 1 : 0) + (_filterKind != 'all' ? 1 : 0),
+        countLabelBuilder: (count) => 'Показать все фильтры ($count)',
+        panelPadding: EdgeInsets.zero,
+        leading: AppSegmentedControl<String>(
+          segments: const [
+            AppSegment(value: 'all', label: 'Все'),
+            AppSegment(value: 'income', label: 'Доходы'),
+            AppSegment(value: 'expense', label: 'Расходы'),
+          ],
+          selected: {_filterKind},
+          onSelectionChanged: (values) =>
+              setState(() => _filterKind = values.first),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AppTextField(
+              label: 'Поиск по операциям',
+              hint: 'Например, продукты',
+              onChanged: (value) => setState(() => _filterQuery = value),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            AppText(
+              _filterKind == 'all'
+                  ? 'Вид операции: все'
+                  : 'Вид операции: $_filterKind',
+            ),
+          ],
+        ),
       ),
     ),
   ];

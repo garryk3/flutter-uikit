@@ -1,5 +1,14 @@
 ## 0.4.0
 
+- Added `AppCollapsibleFilterPanel`: a collapsible filter section with an
+  `AppButton` toggle (`Semantics(expanded:)`), optional `leading` block and
+  active-filter count via `countLabelBuilder`. The expanded panel is limited
+  to the available height minus `minContentExtent`, scrolls internally without
+  leaking scroll notifications to `AppScrollAwareArea`, and skips its size
+  animation under reduced motion.
+- `AppScrollAwareSection` now keeps its header visible while focus is inside
+  it (OR-ing that with external `forceVisible`) and bounds the header to the
+  section height so nested collapsible filter panels can limit their scroll.
 - Added `AppPeriodField`, `AppDateRange`, `AppPeriodPreset`,
   `AppPeriodSelection` and `showAppPeriodDialog`: a period filter field that
   shows an exact `start–end` range and opens a dialog with Month / Year / All

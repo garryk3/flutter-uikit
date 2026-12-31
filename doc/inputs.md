@@ -385,6 +385,25 @@ class AppFilterBar extends StatelessWidget {
   final int activeCount;
 }
 
+class AppCollapsibleFilterPanel extends StatelessWidget {
+  const AppCollapsibleFilterPanel({
+    super.key, required this.expanded, required this.onExpandedChanged,
+    required this.showLabel, required this.hideLabel, this.activeCount = 0,
+    this.countLabelBuilder, this.leading, this.minContentExtent = 120,
+    this.panelPadding = const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+    required this.child,
+  });
+  final bool expanded;
+  final ValueChanged<bool> onExpandedChanged;
+  final String showLabel, hideLabel;
+  final int activeCount;
+  final String Function(int activeCount)? countLabelBuilder;
+  final Widget? leading;
+  final double minContentExtent;
+  final EdgeInsetsGeometry panelPadding;
+  final Widget child;
+}
+
 class AppFormSection extends StatelessWidget {
   const AppFormSection({
     super.key, required this.title, required this.children,
@@ -412,6 +431,73 @@ FormSection задаёт компактный rhythm 12dp, errors не сдви�
 периодом/активами. Счётчик на свёрнутой кнопке включает вид операции и остальные
 активные фильтры; «Все» — non-null sentinel, сбрасывающий фильтр (ранее вид операции
 был сегментом под табами, 23.3).
+
+### AppCollapsibleFilterPanel
+
+Сворачиваемая панель фильтров объединяет необязательный `leading` (табы/сегменты
+над переключателем), кнопку `AppButton` с иконкой `chevronDown/chevronUp` и
+раскрываемый `child` — готовые поля фильтров потребителя. Переключатель обёрнут
+в `MergeSemantics` + `Semantics(expanded: expanded)`; при `activeCount > 0` и
+заданном `countLabelBuilder` подпись свёрнутой кнопки берётся из него, иначе
+используется `showLabel`; раскрытая кнопка всегда показывает `hideLabel`.
+`onExpandedChanged(!expanded)` вызывается один раз на тап.
+
+В ограниченном по высоте контексте (`AppScrollAwareSection`, тело экрана)
+`LayoutBuilder` + `Flexible` ограничивают раскрытую панель остатком высоты после
+`leading`/переключателя минус `minContentExtent`, сохраняя минимальную высоту для
+контента под шапкой; панель прокручивается внутри через `SingleChildScrollView`
+с `panelPadding`, а её `ScrollNotification` гасятся и не всплывают к
+`AppScrollAwareArea`. В неограниченном контексте (например, внутри `AppListView`)
+панель не ограничивает высоту и растёт по содержимому. Анимация `AnimatedSize`
+отключается при `MediaQuery.disableAnimationsOf` (рендерится без `AnimatedSize`).
+В паре с `AppScrollAwareSection` передавайте `forceVisible: expanded`, чтобы
+раскрытая панель не скрывалась при скролле списка (фокус внутри шапки
+удерживается секцией автоматически).
+
+Пример:
+
+```dart
+AppScrollAwareSection(
+  forceVisible: filtersExpanded,
+  header: AppCollapsibleFilterPanel(
+    expanded: filtersExpanded,
+    onExpandedChanged: (value) => setState(() => filtersExpanded = value),
+    showLabel: 'Show all filters',
+    hideLabel: 'Hide filters',
+    activeCount: activeFilters,
+    countLabelBuilder: (count) => 'Show all filters ($count)',
+    leading: AppSegmentedControl<String>(
+      segments: const [
+        AppSegment(value: 'all', label: 'All'),
+        AppSegment(value: 'transactions', label: 'Transactions'),
+      ],
+      selected: {kind},
+      onSelectionChanged: (values) => setState(() => kind = values.first),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppSelect<String>(
+          label: 'Type',
+          value: selectedType,
+          items: typeItems,
+          onChanged: setSelectedType,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        AppSearchField(
+          controller: searchController,
+          label: 'Search',
+          onChanged: setQuery,
+        ),
+      ],
+    ),
+  ),
+  child: AppListView(children: rows),
+)
+```
+
+Если панель живёт внутри `AppSection` (который уже даёт горизонтальные отступы),
+передайте `panelPadding: EdgeInsets.zero`, чтобы не удваивать inset.
 
 ## 5. Input tests
 
