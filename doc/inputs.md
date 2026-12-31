@@ -206,6 +206,35 @@ Future<AppPeriodSelection?> showAppPeriodDialog(
 складываются в столбец, а поля диапазона — в столбец при ширине <340dp
 или text scale >1.15, чтобы подписи не обрезались. Триггер — `AppFilterField`
 с семантикой «подпись/диапазон»; `enabled: false` не открывает диалог.
+Если задан `onSelected`, вызывается только он и получает и диапазон, и пресет
+(`AppPeriodSelection`); `onChanged` в этом случае не вызывается.
+
+Пример использования (диапазон и пресет хранятся в состоянии экрана):
+
+```dart
+AppPeriodField(
+  label: 'Период',
+  value: period.range,
+  today: DateTime.now(),
+  earliest: DateTime(2020, 1, 1),
+  formatDate: (date) =>
+      '${date.day.toString().padLeft(2, '0')}.'
+      '${date.month.toString().padLeft(2, '0')}.${date.year}',
+  onChanged: (_) {}, // не вызывается, потому что передан onSelected
+  onSelected: (selection) => setState(() => period = selection),
+)
+```
+
+Если пресет не нужен, достаточно `onChanged`:
+
+```dart
+AppPeriodField(
+  value: range,
+  today: DateTime.now(),
+  formatDate: formatDate,
+  onChanged: (next) => setState(() => range = next),
+)
+```
 
 Generic select — композиция поверх shadcn `Select` (`AppSelectControl`: триггер,
 попап `SelectItemButton` без `follow` — трекинг якоря ломает `pumpAndSettle` в тестах;
