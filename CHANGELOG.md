@@ -1,5 +1,8 @@
 ## 0.4.0
 
+- Added `AppRevisionItem` and `AppRevisionList`: an append-only revision
+  history list with title/subtitle/diff lines per item, dividers between
+  items, one merged semantic node per item, and an optional empty-state text.
 - Added `AppInfoGrid`: a single `AppCard` info grid that switches between one
   column and two equal-height columns with dividers based on its container
   width (600dp breakpoint), spans an odd last cell across the row, and renders

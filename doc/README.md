@@ -74,6 +74,7 @@ API и дизайн-правила для разработчиков пакет�
 | `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppInfoGrid`, `AppListView`, `AppGridView` | Адаптивная и список/сетка layout-обёртки, информационная карточка-сетка |
 | `AppSection`/`AppSectionHeader`, `AppCard`, `AppInkWell` | Секции и поверхности контента |
 | `AppListTile`, `AppFormSection` | Строки списков и группировка форм |
+| `AppRevisionItem`, `AppRevisionList` | Append-only список ревизий с diff |
 | `AppNavigationBar`, `AppNavigationDestination`, `AppNavigationBackScope` | Универсальная нижняя навигация с произвольными иконками/destinations/callback |
 | `AppButton`, `AppIconButton`, `AppFloatingActionButton` | Кнопки, icon actions, FAB |
 | `AppDialog`, `AppBottomSheet`, `showAppDialog`, `showAppBottomSheet`, `showAppSnackBar` | Подтверждения, выборы, тосты |

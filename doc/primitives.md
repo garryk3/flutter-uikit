@@ -150,6 +150,23 @@ class AppInfoGrid extends StatelessWidget {
   final List<Widget> children;
 }
 
+class AppRevisionItem {
+  const AppRevisionItem({
+    required this.title, this.subtitle, this.lines = const <String>[],
+  });
+  final String title;
+  final String? subtitle;
+  final List<String> lines;
+}
+
+class AppRevisionList extends StatelessWidget {
+  const AppRevisionList({
+    super.key, required this.items, this.emptyText,
+  });
+  final List<AppRevisionItem> items;
+  final String? emptyText;
+}
+
 class AppTapRegion extends StatelessWidget {
   const AppTapRegion({
     super.key, required this.child, this.onTap, this.semanticLabel,
@@ -276,6 +293,33 @@ AppInfoGrid(
 ```
 
 
+
+`AppRevisionList` — append-only список ревизий (`AppRevisionItem`: `title`,
+`subtitle`, `lines`) с вертикальным отступом `AppSpacing.sm` у элемента и
+`AppDivider` только между соседними элементами. Заголовок — `titleSmall`,
+подзаголовок — `bodySmall` цветом `onSurfaceVariant`, строки diff — `bodySmall`.
+Каждый элемент объединён `MergeSemantics`, поэтому заголовок, подзаголовок и
+строки читаются по порядку без дублирования. Пустой список показывает
+`emptyText` (если задан) стилем `bodySmall`/`onSurfaceVariant` или
+`SizedBox.shrink()`. Diff, форматирование даты/денег и локализация готовятся
+потребителем.
+
+```dart
+AppRevisionList(
+  emptyText: 'Ревизий пока нет',
+  items: const [
+    AppRevisionItem(
+      title: 'Ревизия 2 · Изменение',
+      subtitle: '31.12.2026 · 10:15',
+      lines: ['Сумма: 100,00 ₽ → 120,00 ₽'],
+    ),
+    AppRevisionItem(
+      title: 'Ревизия 1 · Создание',
+      subtitle: '30.12.2026 · 09:00',
+    ),
+  ],
+)
+```
 
 `AppScrollAwareArea`/`AppScrollAwareHeader`/`AppScrollAwareSection` —
 scroll-hide/reveal overlay-шапки фильтров (24.9, 26.5): вертикальный скролл
@@ -666,6 +710,10 @@ class AppColorPicker extends StatelessWidget {
   (не дефолтный topCenter shadcn Basic, 22.12); группы пунктов меню
   («Ещё», Настройки) оборачиваются в `AppCard(padding: zero)` —
   в тёмной теме голые строки сливались с фоном.
+- AppRevisionList: пустой список с/без `emptyText`, один/несколько элементов,
+  разделители только между элементами, `MergeSemantics` читает
+  заголовок/подзаголовок/строки без дублей, длинные строки 320dp/1.3 без
+  overflow, светлая/тёмная темы.
 - Light/dark screenshots для filled/tonal/destructive, Card, Dialog, Switch/Checkbox/Radio;
   расходный AppButton destructive в тестах специально запрещён по semantics variant.
 - Radio selection по label и клавиатуре, disabled state, target ≥48dp и Semantics selected value

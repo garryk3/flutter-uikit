@@ -300,6 +300,23 @@ class _GalleryScreenState extends State<GalleryScreen> {
     ),
     const SizedBox(height: AppSpacing.lg),
     AppSection(
+      header: 'История ревизий',
+      child: const AppRevisionList(
+        items: [
+          AppRevisionItem(
+            title: 'Ревизия 2 · Изменение',
+            subtitle: '31.12.2026 · 10:15',
+            lines: ['Сумма: 100,00 ₽ → 120,00 ₽', 'Комментарий: обед → ужин'],
+          ),
+          AppRevisionItem(
+            title: 'Ревизия 1 · Создание',
+            subtitle: '30.12.2026 · 09:00',
+          ),
+        ],
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
       header: 'Пустое состояние',
       child: AppEmptyState(
         title: 'Пока пусто',
