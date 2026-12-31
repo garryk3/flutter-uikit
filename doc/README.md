@@ -80,6 +80,7 @@ API и дизайн-правила для разработчиков пакет�
 | `AppSpinner`, `AppSkeleton`, `AppProgress` | Loading-состояния |
 | `AppChip`, `AppCategoryChip`, `AppTooltip`, `AppDivider`, `AppBadge`-роли | Бейджи, подсказки, разделители |
 | `AppSwitch`, `AppCheckbox`, `AppRadioListTile`, `AppSegmentedControl` | Переключатели и сегменты |
+| `AppPinDots`, `AppPinKeypad` | Индикатор и цифровая клавиатура PIN-кода |
 | `AppPopupMenu`, `showAppAnchoredPopup` | Anchored-меню и попапы |
 | `AppRefreshIndicator` | Pull-to-refresh |
 | `AppTextField`, `AppSearchField`, `AppAmountField`, `AppDatePickerField` | Поля ввода и даты |

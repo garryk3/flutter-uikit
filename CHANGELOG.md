@@ -1,5 +1,10 @@
 ## 0.4.0
 
+- Added `AppPinDots` and `AppPinKeypad`: a PIN dots indicator (`length`,
+  `filled`, `semanticsLabel`, `hasError`) and a 0–9/backspace keypad whose
+  digit/backspace keys are individual semantic buttons with ≥48dp targets and
+  ≥8dp gaps, disabled callbacks when `enabled: false`, and token-driven
+  `AppSpacing.pinDotSize`/`AppSpacing.pinKeySize` sizing.
 - Added `AppListCard`: a card that groups list rows (`AppListTile`) in a
   single `AppCard` with zero padding, a stretched column and dividers only
   between adjacent children with matching `dividerIndent`; an empty list
