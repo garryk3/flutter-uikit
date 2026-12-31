@@ -277,7 +277,7 @@
   (сигнатура, пример), `doc/README.md`, `doc/guide.md`, `README.md`,
   `example/lib/main.dart`, `CHANGELOG.md`.
 
-### 1.7 AppSkeletonList — [ ]
+### 1.7 AppSkeletonList — [x] 2026-12-31
 
 - **Суть:** стандартный список заглушек первичной загрузки вместо
   повторяющегося цикла `for (i < 4) AppSkeleton(width: infinity, height: 56)
