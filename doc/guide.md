@@ -255,6 +255,7 @@ All public APIs are exported from `package:glfuikit/glfuikit.dart`.
 | `AppSwitch`, `AppCheckbox`, `AppRadioListTile`, `AppSegmentedControl` | Toggles and single-choice controls |
 | `AppChip`, `AppFilterChip`, `AppCategoryChip`, `AppTooltip` | Chips, removable/selectable chips, category chip, tooltips |
 | `AppTextField`, `AppSearchField`, `AppAmountField`, `AppDatePickerField`, `AppPeriodField` | Text, search, amount, date and period-range inputs (label/helper/error) |
+| `AppPinDots`, `AppPinKeypad` | PIN dots indicator and digits/backspace keypad |
 | `AppSelect`, `AppMultiSelect`, `AppSelectField`, `AppSelectControl` | Anchored single/multi selects, searchable popups |
 | `AppFormSection` | Labeled form section with subtitle/error |
 | `AppFilterBar`, `AppFilterField` | Collapsible filter chips and filter popover field |
@@ -481,6 +482,34 @@ The expanded panel is capped to the available height minus `minContentExtent`
 (default 120dp) and scrolls internally; in unbounded parents it grows to its
 content. When placing it inside `AppSection`, pass `panelPadding:
 EdgeInsets.zero` to avoid doubled horizontal padding.
+
+### 6.9 PIN dots and keypad
+
+`AppPinDots` renders `length` dots with `filled` filled (`primary`, or `error`
+when `hasError`) and exposes the consumer's `semanticsLabel`. `AppPinKeypad`
+renders digits 0–9 and backspace as 64dp semantic buttons with 8dp gaps;
+`backspaceLabel` names the backspace button. Both are presentation-only: PIN
+logic, lockout and biometrics stay in the app.
+
+```dart
+Column(
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    AppPinDots(
+      length: 4,
+      filled: pin.length,
+      semanticsLabel: 'Entered ${pin.length} of 4',
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppPinKeypad(
+      onDigit: (digit) => setState(() => pin += digit),
+      onBackspace: () => setState(() => pin = pin.substring(0, pin.length - 1)),
+      backspaceLabel: 'Delete',
+      enabled: !busy,
+    ),
+  ],
+)
+```
 
 ## 7. Documentation map
 

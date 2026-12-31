@@ -64,6 +64,12 @@ abstract final class AppSpacing {
   /// Breakpoint адаптивной сетки: `<600dp` — одна колонка, `>=600dp` — две.
   static const double twoColumnBreakpoint = 600;
 
+  /// Диаметр точки индикатора PIN (`AppPinDots`).
+  static const double pinDotSize = 14;
+
+  /// Размер круглой клавиши PIN-клавиатуры (`AppPinKeypad`), ≥ minTouchTarget.
+  static const double pinKeySize = 64;
+
   /// Горизонтальный padding экрана: compact 16, expanded 24.
   static double screenPadding(double width) =>
       width >= twoColumnBreakpoint ? lg : md;

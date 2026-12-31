@@ -183,7 +183,7 @@
   `doc/README.md`, `doc/guide.md` (каталог + пример), `README.md`,
   `example/lib/main.dart`, `CHANGELOG.md`.
 
-### 1.5 AppPinDots и AppPinKeypad — [ ]
+### 1.5 AppPinDots и AppPinKeypad — [x] 2026-12-31
 
 - **Суть:** presentation-примитивы PIN-экрана: индикатор точек и цифровая
   клавиатура 0–9 + стирание. Логика PIN, lockout, биометрия и длина кода
