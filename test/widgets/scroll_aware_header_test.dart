@@ -283,4 +283,115 @@ void main() {
     expect(backgrounds.any((box) => box.color == surface), isTrue);
     expect(tester.getRect(find.byKey(const ValueKey('state'))).top, 40);
   });
+
+  testWidgets(
+    'фокус в шапке удерживает её при скролле и отпускает после ухода',
+    (tester) async {
+      final focusNode = FocusNode();
+      addTearDown(focusNode.dispose);
+
+      await tester.pumpWidget(
+        testApp(
+          AppScrollAwareSection(
+            header: Padding(
+              padding: const EdgeInsets.all(AppSpacing.sm),
+              child: AppTextField(
+                label: 'Поиск',
+                focusNode: focusNode,
+                onChanged: (_) {},
+              ),
+            ),
+            child: listWithRows(),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.byType(AppScrollAwareHeader).hitTestable(), findsOneWidget);
+
+      focusNode.requestFocus();
+      await tester.pump();
+      expect(focusNode.hasFocus, isTrue);
+
+      await tester.drag(find.byType(ListView), const Offset(0, -300));
+      await tester.pumpAndSettle();
+      expect(
+        find.byType(AppScrollAwareHeader).hitTestable(),
+        findsOneWidget,
+        reason: 'фокус в поле шапки удерживает её видимой',
+      );
+      expect(
+        tester
+            .state<ScrollableState>(
+              find.descendant(
+                of: find.byType(ListView),
+                matching: find.byType(Scrollable),
+              ),
+            )
+            .position
+            .pixels,
+        greaterThan(200),
+      );
+
+      focusNode.unfocus();
+      await tester.pumpAndSettle();
+      expect(find.byType(AppScrollAwareHeader).hitTestable(), findsOneWidget);
+
+      await tester.drag(find.byType(ListView), const Offset(0, -300));
+      await tester.pumpAndSettle();
+      expect(
+        find.byType(AppScrollAwareHeader).hitTestable(),
+        findsNothing,
+        reason: 'после ухода фокуса шапка снова скрывается скроллом',
+      );
+    },
+  );
+
+  testWidgets('внешний forceVisible и фокус объединяются по OR', (
+    tester,
+  ) async {
+    final focusNode = FocusNode();
+    addTearDown(focusNode.dispose);
+    final force = ValueNotifier<bool>(true);
+    addTearDown(force.dispose);
+
+    await tester.pumpWidget(
+      testApp(
+        ValueListenableBuilder<bool>(
+          valueListenable: force,
+          builder: (context, forced, _) => AppScrollAwareSection(
+            forceVisible: forced,
+            header: Padding(
+              padding: const EdgeInsets.all(AppSpacing.sm),
+              child: AppTextField(
+                label: 'Поиск',
+                focusNode: focusNode,
+                onChanged: (_) {},
+              ),
+            ),
+            child: listWithRows(),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    focusNode.requestFocus();
+    await tester.pump();
+    await tester.drag(find.byType(ListView), const Offset(0, -300));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppScrollAwareHeader).hitTestable(), findsOneWidget);
+
+    // Снимаем внешний force, но фокус всё ещё внутри шапки.
+    force.value = false;
+    await tester.pump();
+    await tester.drag(find.byType(ListView), const Offset(0, -150));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppScrollAwareHeader).hitTestable(), findsOneWidget);
+
+    focusNode.unfocus();
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView), const Offset(0, -200));
+    await tester.pumpAndSettle();
+    expect(find.byType(AppScrollAwareHeader).hitTestable(), findsNothing);
+  });
 }

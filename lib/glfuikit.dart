@@ -40,6 +40,7 @@ export 'package:glfuikit/src/widgets/app_chart_tooltip.dart';
 export 'package:glfuikit/src/widgets/app_checkbox.dart';
 export 'package:glfuikit/src/widgets/app_chip.dart';
 export 'package:glfuikit/src/widgets/app_color_picker.dart';
+export 'package:glfuikit/src/widgets/app_collapsible_filter_panel.dart';
 export 'package:glfuikit/src/widgets/app_confirm_dialog.dart';
 export 'package:glfuikit/src/widgets/app_currency_select.dart';
 export 'package:glfuikit/src/widgets/app_date_header.dart';
