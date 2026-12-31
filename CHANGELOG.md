@@ -5,6 +5,14 @@
   digit/backspace keys are individual semantic buttons with ≥48dp targets and
   ≥8dp gaps, disabled callbacks when `enabled: false`, and token-driven
   `AppSpacing.pinDotSize`/`AppSpacing.pinKeySize` sizing.
+- Added `AppListCard`: a card that groups list rows (`AppListTile`) in a
+  single `AppCard` with zero padding, a stretched column and dividers only
+  between adjacent children with matching `dividerIndent`; an empty list
+  renders nothing and a single row has no divider.
+- Added `AppInfoGrid`: a single `AppCard` info grid that switches between one
+  column and two equal-height columns with dividers based on its container
+  width (600dp breakpoint), spans an odd last cell across the row, and renders
+  nothing for an empty list.
 - Added `AppCollapsibleFilterPanel`: a collapsible filter section with an
   `AppButton` toggle (`Semantics(expanded:)`), optional `leading` block and
   active-filter count via `countLabelBuilder`. The expanded panel is limited

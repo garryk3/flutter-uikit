@@ -241,8 +241,8 @@ All public APIs are exported from `package:glfuikit/glfuikit.dart`.
 | Component | Purpose |
 |---|---|
 | `AppScaffold`, `AppTopAppBar`, `AppBreadcrumbs`, `AppBottomInset` | Screen shell, top app bar, breadcrumb trail, bottom inset helpers |
-| `AppListView`, `AppGridView.builder`, `AppAdaptiveGrid`, `AppEqualHeightRow` | Lists, lazy grids, responsive 1/2-column grid, equal-height rows |
-| `AppSection`, `AppSectionHeader`, `AppCard`, `AppDivider`, `AppBox` | Content grouping, cards and small layout helpers |
+| `AppListView`, `AppGridView.builder`, `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppInfoGrid` | Lists, lazy grids, responsive 1/2-column grid, equal-height rows, info card grid |
+| `AppSection`, `AppSectionHeader`, `AppCard`, `AppListCard`, `AppDivider`, `AppBox` | Content grouping, cards, grouped list rows and small layout helpers |
 | `AppScrollAwareArea`/`Header`/`Section`, `AppScrollAwareController` | Hide-on-scroll headers with measured content inset and focus hold |
 | `AppCollapsibleFilterPanel` | Collapsible filter panel with active-filter count and height-limited inner scroll |
 | `AppText`, `AppIcon`, `AppImage` | Themed text/icon/image wrappers (semantic labels handled) |
@@ -483,7 +483,72 @@ The expanded panel is capped to the available height minus `minContentExtent`
 content. When placing it inside `AppSection`, pass `panelPadding:
 EdgeInsets.zero` to avoid doubled horizontal padding.
 
-### 6.9 PIN dots and keypad
+### 6.8 Info card grid
+
+`AppInfoGrid` groups read-only info cells in a single `AppCard` with dividers.
+It adapts to the width of its container: one column below
+`AppSpacing.twoColumnBreakpoint` (600dp), two equal-height columns with a
+vertical divider at or above it, and an odd last cell spans the full row.
+
+```dart
+AppInfoGrid(
+  children: [
+    Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: const [
+          AppText('Capital'),
+          AppMoneyText('1 250 000,00 ₽'),
+        ],
+      ),
+    ),
+    Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: const [AppText('Income'), AppMoneyText('120 000,00 ₽')],
+      ),
+    ),
+    Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: const [AppText('Expense'), AppMoneyText('80 500,00 ₽')],
+      ),
+    ),
+  ],
+)
+```
+
+An empty list renders nothing (no card); cells provide their own inner padding.
+
+### 6.9 Grouped list rows in a card
+
+`AppListCard` wraps list rows in one `AppCard(padding: EdgeInsets.zero)` with
+dividers only between adjacent children, each indented by `dividerIndent`
+(default `AppSpacing.md`) on both sides. An empty list renders nothing; a single
+row has no divider.
+
+```dart
+AppListCard(
+  children: [
+    AppListTile(
+      title: 'Profile',
+      leading: const AppIcon(LucideIcons.user),
+      onTap: () {},
+    ),
+    AppListTile(
+      title: 'Security',
+      leading: const AppIcon(LucideIcons.shield),
+      onTap: () {},
+    ),
+  ],
+)
+```
+
+
+### 6.10 PIN dots and keypad
 
 `AppPinDots` renders `length` dots with `filled` filled (`primary`, or `error`
 when `hasError`) and exposes the consumer's `semanticsLabel`. `AppPinKeypad`

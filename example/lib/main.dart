@@ -132,6 +132,18 @@ class _GalleryScreenState extends State<GalleryScreen> {
 
   void _toast(String message) => showAppSnackBar(context, message: message);
 
+  Widget _infoCell(String title, String value) => Padding(
+    padding: const EdgeInsets.all(AppSpacing.sm),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AppText(title),
+        const SizedBox(height: AppSpacing.xxs),
+        AppMoneyText(value),
+      ],
+    ),
+  );
+
   List<Widget> _componentsTab() => [
     AppSection(
       header: 'Кнопки',
@@ -174,6 +186,17 @@ class _GalleryScreenState extends State<GalleryScreen> {
             ),
           ],
         ),
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
+      header: 'Информационная сетка',
+      child: AppInfoGrid(
+        children: [
+          _infoCell('Капитал', '1 250 000,00 ₽'),
+          _infoCell('Доход', '120 000,00 ₽'),
+          _infoCell('Расход', '80 500,00 ₽'),
+        ],
       ),
     ),
     const SizedBox(height: AppSpacing.lg),
@@ -297,6 +320,42 @@ class _GalleryScreenState extends State<GalleryScreen> {
             leading: const AppIcon(LucideIcons.wallet),
             trailing: const AppMoneyText('5 000,00 ₽'),
             onTap: () => _toast('Открыты наличные'),
+          ),
+        ],
+      ),
+    ),
+    const SizedBox(height: AppSpacing.lg),
+    AppSection(
+      header: 'Карточка списка',
+      child: AppListCard(
+        children: [
+          AppListTile(
+            key: const Key('list-card-profile'),
+            title: 'Профиль',
+            subtitle: 'Имя и аватар',
+            leading: const AppIcon(LucideIcons.user),
+            trailing: const AppIcon(LucideIcons.chevronRight),
+            onTap: () => _toast('Открыт профиль'),
+          ),
+          AppListTile(
+            key: const Key('list-card-security'),
+            title: 'Безопасность',
+            subtitle: 'PIN и биометрия',
+            leading: const AppIcon(LucideIcons.shield),
+            trailing: AppPopupMenu<String>(
+              tooltip: 'Действия',
+              items: const <AppPopupMenuItem<String>>[
+                AppPopupMenuItem<String>(value: 'edit', label: 'Изменить'),
+                AppPopupMenuItem<String>(value: 'archive', label: 'В архив'),
+              ],
+              onSelected: (value) => _toast('Выбрано: $value'),
+            ),
+          ),
+          AppListTile(
+            title: 'Уведомления',
+            subtitle: 'Push и письма',
+            leading: const AppIcon(LucideIcons.bell),
+            onTap: () => _toast('Открыты уведомления'),
           ),
         ],
       ),

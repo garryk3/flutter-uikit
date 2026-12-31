@@ -93,6 +93,15 @@ class AppListTile extends StatelessWidget {
   final String? semanticLabel;
 }
 
+class AppListCard extends StatelessWidget {
+  const AppListCard({
+    super.key, required this.children,
+    this.dividerIndent = AppSpacing.md,
+  });
+  final List<Widget> children;
+  final double dividerIndent;
+}
+
 class AppListView extends StatelessWidget {
   const AppListView({
     super.key, required this.children, this.padding, this.shrinkWrap = false,
@@ -145,6 +154,11 @@ class AppAdaptiveGrid extends StatelessWidget {
   final double maxWidth;
 }
 
+class AppInfoGrid extends StatelessWidget {
+  const AppInfoGrid({super.key, required this.children});
+  final List<Widget> children;
+}
+
 class AppTapRegion extends StatelessWidget {
   const AppTapRegion({
     super.key, required this.child, this.onTap, this.semanticLabel,
@@ -169,6 +183,31 @@ class AppImage extends StatelessWidget {
   final BoxFit? fit;
   final String? semanticLabel;
 }
+```
+
+`AppListCard` — группа строк списка в одной `AppCard(padding: EdgeInsets.zero)`
+с `Column(crossAxisAlignment: CrossAxisAlignment.stretch)` и разделителями
+`AppDivider(indent: dividerIndent, endIndent: dividerIndent)` только между
+соседними детьми. Пустой `children` рендерит `SizedBox.shrink()` без карточки,
+один ребёнок — без разделителей. Карточка не добавляет собственных подписей,
+сохраняет семантику строк в порядке `children` и работает в светлой/тёмной
+темах; строки должны сами обеспечивать перенос длинного текста.
+
+```dart
+AppListCard(
+  children: [
+    AppListTile(
+      title: 'Профиль',
+      leading: const AppIcon(LucideIcons.user),
+      onTap: () {},
+    ),
+    AppListTile(
+      title: 'Безопасность',
+      leading: const AppIcon(LucideIcons.shield),
+      onTap: () {},
+    ),
+  ],
+)
 ```
 
 `AppListView`/`.builder` — разные constructors, неиспользуемые fields имеют private/default
@@ -225,6 +264,50 @@ fallback-детей; область исходной суммы и layout при
 (например, `AppAmountBlur` при скрытых суммах), поэтому не использует
 `IntrinsicHeight`. При одном блоке занимает всю ширину; используется в группе
 «Информация» и целях Главной.
+
+`AppInfoGrid` — информационная карточка-сетка из одной `AppCard(padding:
+EdgeInsets.zero)` с переданными ячейками `List<Widget>`. Пустой список
+рендерит `SizedBox.shrink()` без карточки. Ширина измеряется `LayoutBuilder`
+по фактическим ограничениям контейнера, а не по ширине окна: `<
+AppSpacing.twoColumnBreakpoint` (600dp) — одна колонка с горизонтальными
+`AppDivider`, `>=` — две равные по высоте колонки в строке (`AppEqualHeightRow`)
+с вертикальным разделителем `AppSpacing.dividerThickness` цвета
+`outlineVariant`; нечётная последняя ячейка занимает всю ширину строки.
+Разделители стоят только между ячейками/строками, после последней не
+рисуются. Ячейки задают собственные внутренние отступы; семантика ячеек
+сохраняется в порядке чтения (сверху вниз, слева направо). Сетка не добавляет
+собственных подписей и работает в светлой/тёмной темах.
+
+```dart
+AppInfoGrid(
+  children: [
+    Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: const [
+          AppText('Капитал'),
+          AppMoneyText('1 250 000,00 ₽'),
+        ],
+      ),
+    ),
+    Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: const [AppText('Доход'), AppMoneyText('120 000,00 ₽')],
+      ),
+    ),
+    Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: const [AppText('Расход'), AppMoneyText('80 500,00 ₽')],
+      ),
+    ),
+  ],
+)
+```
 
 
 
@@ -670,8 +753,12 @@ class AppColorPicker extends StatelessWidget {
 - AppListTile и Card onTap имеют 48dp, keyboard activation и label.
 - AppListTile центрирует leading/trailing по вертикали на ось текста
   (не дефолтный topCenter shadcn Basic, 22.12); группы пунктов меню
-  («Ещё», Настройки) оборачиваются в `AppCard(padding: zero)` —
-  в тёмной теме голые строки сливались с фоном.
+  («Ещё», Настройки) собираются через `AppListCard` (одна
+  `AppCard(padding: zero)` + `Column(stretch)` + `AppDivider` с одинаковым
+  `dividerIndent`), потому что в тёмной теме голые строки сливались с фоном.
+- AppListCard: пустой список — `SizedBox.shrink` без карточки; один ребёнок —
+  без разделителя; разделители только между соседними детьми с отступом
+  `dividerIndent` слева и справа; семантика строк в порядке `children`.
 - AppPinDots: `length` точек, `filled` цветом `primary`, `hasError` — `error`,
   пустые — `outline`, `Semantics(label: semanticsLabel)`, assert на
   `length <= 0`/`filled` вне диапазона, перенос на 320dp/1.3, светлая/тёмная темы.
