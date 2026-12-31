@@ -234,7 +234,7 @@
   примитивов с сигнатурами и примером), `doc/README.md`, `doc/guide.md`,
   `README.md`, `example/lib/main.dart`, `CHANGELOG.md`.
 
-### 1.6 AppRevisionList — [ ]
+### 1.6 AppRevisionList — [x] 2026-12-31
 
 - **Суть:** append-only список ревизий с заголовком, подзаголовком и строками
   diff; presentation-модель вместо доменных `Revision`/`LocalDate`/`Money`.

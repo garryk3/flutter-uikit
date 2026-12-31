@@ -1,5 +1,8 @@
 ## 0.4.0
 
+- Added `AppRevisionItem` and `AppRevisionList`: an append-only revision
+  history list with title/subtitle/diff lines per item, dividers between
+  items, one merged semantic node per item, and an optional empty-state text.
 - Added `AppPinDots` and `AppPinKeypad`: a PIN dots indicator (`length`,
   `filled`, `semanticsLabel`, `hasError`) and a 0–9/backspace keypad whose
   digit/backspace keys are individual semantic buttons with ≥48dp targets and
