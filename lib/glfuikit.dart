@@ -77,6 +77,8 @@ export 'package:glfuikit/src/widgets/app_navigation_bar.dart';
 export 'package:glfuikit/src/widgets/app_operation_list_tile.dart';
 export 'package:glfuikit/src/widgets/app_period_field.dart';
 export 'package:glfuikit/src/widgets/app_pie_chart.dart';
+export 'package:glfuikit/src/widgets/app_pin_dots.dart';
+export 'package:glfuikit/src/widgets/app_pin_keypad.dart';
 export 'package:glfuikit/src/widgets/app_popup_menu.dart';
 export 'package:glfuikit/src/widgets/app_progress.dart';
 export 'package:glfuikit/src/widgets/app_radio_list_tile.dart';
