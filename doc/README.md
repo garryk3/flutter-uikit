@@ -93,7 +93,7 @@ API и дизайн-правила для разработчиков пакет�
 | `AppMetric`, `AppSummaryCard`, `AppCashflowSummary` | Метрики и сводки |
 | `AppAssetListTile`, `AppOperationListTile`, `AppDateHeader`, `AppGoalCard` | Строки и карточки финансовых сущностей |
 | `AppBreakdownItem`, `AppBreakdownGroup`, `AppBreakdownSection` | Разбивка сумм по категориям с кольцевой диаграммой и строками |
-| `AppEmptyState`, `AppErrorState`, `AppWarningBanner`, `AppConfirmDialog` | Состояния и подтверждения |
+| `AppEmptyState`, `AppErrorState`, `AppWarningBanner`, `AppInlineMessage`, `AppConfirmDialog` | Состояния, inline-сообщения и подтверждения |
 | `AppChartFrame`, `AppChartLegend`, `AppChartTooltip`, `AppLineChart`, `AppCashflowChart`, `AppPieChart` | Графики и доступная альтернатива |
 
 ## Общие тестовые фикстуры

@@ -315,7 +315,7 @@
   (сигнатура и пример в loading-состоянии), `doc/README.md`, `doc/guide.md`,
   `README.md`, `example/lib/main.dart`, `CHANGELOG.md`.
 
-### 1.8 AppInlineMessage — [ ]
+### 1.8 AppInlineMessage — [x] 2026-12-31
 
 - **Суть:** компактная inline-строка статуса/ошибки/подсказки без
   контейнера-плашки: тон `AppStatusTone`, опциональная иконка, опциональное

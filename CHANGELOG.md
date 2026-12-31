@@ -4,6 +4,10 @@
   titled category breakdown with optional donut chart per group, colored
   badge/icon and label/percent, optional badge chip, tone-aware right-aligned
   amounts, merged row semantics and narrow-width stacking.
+- Added `AppInlineMessage`: a compact inline status/error/hint line without a
+  banner container, with `AppStatusTone` coloring via `resolveStatusToneColor`,
+  tone-default leading icons for error/warning, optional paired text action
+  (`AppButton` with ≥48dp target), `liveRegion` and `semanticLabel` support.
 - Added `AppRevisionItem` and `AppRevisionList`: an append-only revision
   history list with title/subtitle/diff lines per item, dividers between
   items, one merged semantic node per item, and an optional empty-state text.
