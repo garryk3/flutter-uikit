@@ -84,6 +84,7 @@ export 'package:glfuikit/src/widgets/app_popup_menu.dart';
 export 'package:glfuikit/src/widgets/app_progress.dart';
 export 'package:glfuikit/src/widgets/app_radio_list_tile.dart';
 export 'package:glfuikit/src/widgets/app_refresh_indicator.dart';
+export 'package:glfuikit/src/widgets/app_revision_list.dart';
 export 'package:glfuikit/src/widgets/app_scaffold.dart';
 export 'package:glfuikit/src/widgets/app_scroll_aware_header.dart';
 export 'package:glfuikit/src/widgets/app_search_field.dart';

@@ -242,7 +242,7 @@ All public APIs are exported from `package:glfuikit/glfuikit.dart`.
 |---|---|
 | `AppScaffold`, `AppTopAppBar`, `AppBreadcrumbs`, `AppBottomInset` | Screen shell, top app bar, breadcrumb trail, bottom inset helpers |
 | `AppListView`, `AppGridView.builder`, `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppInfoGrid` | Lists, lazy grids, responsive 1/2-column grid, equal-height rows, info card grid |
-| `AppSection`, `AppSectionHeader`, `AppCard`, `AppListCard`, `AppDivider`, `AppBox` | Content grouping, cards, grouped list rows and small layout helpers |
+| `AppSection`, `AppSectionHeader`, `AppCard`, `AppListCard`, `AppRevisionList`, `AppDivider`, `AppBox` | Content grouping, cards, grouped list rows, revision history lists and small layout helpers |
 | `AppScrollAwareArea`/`Header`/`Section`, `AppScrollAwareController` | Hide-on-scroll headers with measured content inset and focus hold |
 | `AppCollapsibleFilterPanel` | Collapsible filter panel with active-filter count and height-limited inner scroll |
 | `AppText`, `AppIcon`, `AppImage` | Themed text/icon/image wrappers (semantic labels handled) |
@@ -576,7 +576,7 @@ Column(
 )
 ```
 
-### 6.10 Inline status message
+### 6.11 Inline status message
 
 `AppInlineMessage` renders a compact inline status/error/hint line without a
 banner container, for use inside forms and sections. Text and icon use
@@ -594,6 +594,30 @@ AppInlineMessage(
   liveRegion: true,
   actionLabel: 'Retry',
   onAction: retryBackup,
+)
+```
+
+### 6.12 Revision history list
+
+`AppRevisionList` renders an append-only list of revisions with a title,
+optional subtitle and diff lines per item, dividers only between items, and a
+single semantic node per item. Pass ready-formatted strings; the package does
+not format dates, money or diffs.
+
+```dart
+AppRevisionList(
+  emptyText: 'No revisions yet',
+  items: const [
+    AppRevisionItem(
+      title: 'Revision 2 · Edited',
+      subtitle: '31.12.2026 · 10:15',
+      lines: ['Amount: 100.00 ₽ → 120.00 ₽'],
+    ),
+    AppRevisionItem(
+      title: 'Revision 1 · Created',
+      subtitle: '30.12.2026 · 09:00',
+    ),
+  ],
 )
 ```
 
