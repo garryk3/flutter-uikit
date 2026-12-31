@@ -73,7 +73,7 @@ API и дизайн-правила для разработчиков пакет�
 | `AppScrollAwareArea`/`AppScrollAwareHeader`, `AppScrollAwareSection`, `AppCollapsibleFilterPanel` | Закреплённые фильтры/табы, скрывающиеся при скролле; сворачиваемая панель фильтров с внутренним скроллом |
 | `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppInfoGrid`, `AppListView`, `AppGridView` | Адаптивная и список/сетка layout-обёртки, информационная карточка-сетка |
 | `AppSection`/`AppSectionHeader`, `AppCard`, `AppInkWell` | Секции и поверхности контента |
-| `AppListTile`, `AppFormSection` | Строки списков и группировка форм |
+| `AppListTile`, `AppListCard`, `AppFormSection` | Строки списков, карточка-группа строк и группировка форм |
 | `AppRevisionItem`, `AppRevisionList` | Append-only список ревизий с diff |
 | `AppNavigationBar`, `AppNavigationDestination`, `AppNavigationBackScope` | Универсальная нижняя навигация с произвольными иконками/destinations/callback |
 | `AppButton`, `AppIconButton`, `AppFloatingActionButton` | Кнопки, icon actions, FAB |

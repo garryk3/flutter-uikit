@@ -152,7 +152,7 @@
   `doc/README.md`, `doc/guide.md` (каталог + пример), `README.md`,
   `example/lib/main.dart`, `CHANGELOG.md`.
 
-### 1.4 AppListCard — [ ]
+### 1.4 AppListCard — [x] 2026-12-31
 
 - **Суть:** группа строк списка в одной карточке: `AppCard(padding:
   EdgeInsets.zero)` + `Column(stretch)` + `AppDivider` с одинаковым
