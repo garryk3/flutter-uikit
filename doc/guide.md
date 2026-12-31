@@ -401,6 +401,38 @@ Wrap the relevant subtree with `AppMoneyVisibility` (or use
 amounts mask consistently in light and dark themes and semantics hides the
 hidden value. `AppMoneyDelta` and `AppGoalCard` keep their height when hidden.
 
+### 6.6 Period filter with presets and custom range
+
+`AppPeriodField` shows the current date range and opens a dialog with
+Month/Year/All-time presets plus a custom start–end range. Dates are formatted
+by the app through `formatDate`, and `onSelected` reports both the `AppDateRange`
+and which `AppPeriodPreset` was chosen.
+
+```dart
+AppPeriodSelection period = AppPeriodSelection(
+  range: AppDateRange(
+    start: DateTime(2026, 12, 1),
+    end: DateTime(2026, 12, 31),
+  ),
+  preset: AppPeriodPreset.month,
+);
+
+AppPeriodField(
+  label: 'Period',
+  value: period.range,
+  today: DateTime.now(),
+  earliest: DateTime(2020, 1, 1),
+  formatDate: (date) =>
+      '${date.day.toString().padLeft(2, '0')}.'
+      '${date.month.toString().padLeft(2, '0')}.${date.year}',
+  onChanged: (_) {},
+  onSelected: (selection) => setState(() => period = selection),
+)
+```
+
+Use `onChanged` alone when only the range matters; `showAppPeriodDialog` can be
+called directly to open the picker and await an `AppPeriodSelection?`.
+
 ## 7. Documentation map
 
 - [doc/README.md](README.md) — contract index and shared rules.
