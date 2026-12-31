@@ -70,7 +70,7 @@ API и дизайн-правила для разработчиков пакет�
 |---|---|
 | `AppScaffold`, `AppTopAppBar`, `AppBreadcrumbs` | Каркас экрана, шапка, хлебные крошки |
 | `AppBottomInset`, `AppBottomSheet` | Единый нижний отступ над плавающим баром/FAB; шторка |
-| `AppScrollAwareArea`/`AppScrollAwareHeader`, `AppScrollAwareSection` | Закреплённые фильтры/табы, скрывающиеся при скролле |
+| `AppScrollAwareArea`/`AppScrollAwareHeader`, `AppScrollAwareSection`, `AppCollapsibleFilterPanel` | Закреплённые фильтры/табы, скрывающиеся при скролле; сворачиваемая панель фильтров с внутренним скроллом |
 | `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppInfoGrid`, `AppListView`, `AppGridView` | Адаптивная и список/сетка layout-обёртки, информационная карточка-сетка |
 | `AppSection`/`AppSectionHeader`, `AppCard`, `AppInkWell` | Секции и поверхности контента |
 | `AppListTile`, `AppFormSection` | Строки списков и группировка форм |

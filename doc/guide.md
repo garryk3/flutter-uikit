@@ -243,7 +243,8 @@ All public APIs are exported from `package:glfuikit/glfuikit.dart`.
 | `AppScaffold`, `AppTopAppBar`, `AppBreadcrumbs`, `AppBottomInset` | Screen shell, top app bar, breadcrumb trail, bottom inset helpers |
 | `AppListView`, `AppGridView.builder`, `AppAdaptiveGrid`, `AppEqualHeightRow`, `AppInfoGrid` | Lists, lazy grids, responsive 1/2-column grid, equal-height rows, info card grid |
 | `AppSection`, `AppSectionHeader`, `AppCard`, `AppDivider`, `AppBox` | Content grouping, cards and small layout helpers |
-| `AppScrollAwareArea`/`Header`/`Section`, `AppScrollAwareController` | Hide-on-scroll headers with measured content inset |
+| `AppScrollAwareArea`/`Header`/`Section`, `AppScrollAwareController` | Hide-on-scroll headers with measured content inset and focus hold |
+| `AppCollapsibleFilterPanel` | Collapsible filter panel with active-filter count and height-limited inner scroll |
 | `AppText`, `AppIcon`, `AppImage` | Themed text/icon/image wrappers (semantic labels handled) |
 
 ### 5.2 Buttons, selections and inputs
@@ -433,7 +434,55 @@ AppPeriodField(
 Use `onChanged` alone when only the range matters; `showAppPeriodDialog` can be
 called directly to open the picker and await an `AppPeriodSelection?`.
 
-### 6.7 Info card grid
+### 6.7 Collapsible filters in a scroll-aware header
+
+Use `AppCollapsibleFilterPanel` inside `AppScrollAwareSection.header` to show a
+toggle with an active-filter count and expandable filter fields. Pass
+`forceVisible: expanded` so a list scroll cannot hide the open panel; the
+header also stays visible while focus is inside it.
+
+```dart
+bool expanded = false;
+
+AppScrollAwareSection(
+  forceVisible: expanded,
+  header: AppCollapsibleFilterPanel(
+    expanded: expanded,
+    onExpandedChanged: (value) => setState(() => expanded = value),
+    showLabel: 'Show all filters',
+    hideLabel: 'Hide filters',
+    activeCount: activeFilters,
+    countLabelBuilder: (count) => 'Show all filters ($count)',
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppSearchField(
+          controller: searchController,
+          label: 'Search',
+          onChanged: setQuery,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        AppPeriodField(
+          label: 'Period',
+          value: period.range,
+          today: DateTime.now(),
+          formatDate: formatDate,
+          onChanged: (_) {},
+          onSelected: (selection) => setState(() => period = selection),
+        ),
+      ],
+    ),
+  ),
+  child: AppListView(children: rows),
+)
+```
+
+The expanded panel is capped to the available height minus `minContentExtent`
+(default 120dp) and scrolls internally; in unbounded parents it grows to its
+content. When placing it inside `AppSection`, pass `panelPadding:
+EdgeInsets.zero` to avoid doubled horizontal padding.
+
+### 6.8 Info card grid
 
 `AppInfoGrid` groups read-only info cells in a single `AppCard` with dividers.
 It adapts to the width of its container: one column below

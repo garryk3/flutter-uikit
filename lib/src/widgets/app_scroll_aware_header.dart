@@ -147,12 +147,13 @@ class _AppScrollAwareAreaState extends State<AppScrollAwareArea> {
 /// Overlay-шапка (табы/фильтры/кнопки): лежит поверх скролла, уезжает вверх
 /// при скролле вниз и возвращается при скролле вверх (24.9, 26.5).
 ///
-/// Управляется [controller]. При [forceVisible] (фокус/раскрытая панель)
-/// блок всегда видим. Скрытая шапка вне семантики и не ловит тапы; при
-/// `MediaQuery.disableAnimations` анимация отключается. Место шапки в
-/// скроллируемом контенте резервирует [AppScrollAwareSection] через
-/// [AppScrollAwareHeaderExtent] — у скрытой шапки нет фиксированной пустой
-/// полосы над списком.
+/// Управляется [controller]. При [forceVisible] (раскрытая панель или
+/// внешнее удержание) блок всегда видим; [AppScrollAwareSection] также
+/// удерживает шапку, пока фокус находится внутри её содержимого. Скрытая
+/// шапка вне семантики и не ловит тапы; при `MediaQuery.disableAnimations`
+/// анимация отключается. Место шапки в скроллируемом контенте резервирует
+/// [AppScrollAwareSection] через [AppScrollAwareHeaderExtent] — у скрытой
+/// шапки нет фиксированной пустой полосы над списком.
 class AppScrollAwareHeader extends StatelessWidget {
   const AppScrollAwareHeader({
     super.key,
@@ -228,6 +229,11 @@ class AppScrollAwarePadded extends StatelessWidget {
 /// [child], а её измеренная высота передаётся внутрь скролла
 /// ([AppScrollAwareHeaderExtent]) как верхний отступ — место шапки
 /// прокручивается вместе с контентом.
+///
+/// Фокус внутри [header] автоматически удерживает шапку видимой и
+/// объединяется по OR с внешним [forceVisible]; после ухода фокуса контроллер
+/// не оставляет шапку скрытой. Шапка получает ограничение по высоте секции,
+/// чтобы вложенная сворачиваемая панель могла ограничить свой скролл.
 class AppScrollAwareSection extends StatefulWidget {
   const AppScrollAwareSection({
     super.key,
@@ -247,6 +253,9 @@ class AppScrollAwareSection extends StatefulWidget {
 class _AppScrollAwareSectionState extends State<AppScrollAwareSection> {
   final GlobalKey _headerKey = GlobalKey();
   double _headerHeight = 0;
+  bool _headerFocused = false;
+
+  bool get _forceVisible => widget.forceVisible || _headerFocused;
 
   void _scheduleMeasure() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -259,6 +268,11 @@ class _AppScrollAwareSectionState extends State<AppScrollAwareSection> {
     });
   }
 
+  void _handleHeaderFocusChange(bool focused) {
+    if (_headerFocused == focused) return;
+    setState(() => _headerFocused = focused);
+  }
+
   @override
   Widget build(BuildContext context) {
     _scheduleMeasure();
@@ -267,29 +281,47 @@ class _AppScrollAwareSectionState extends State<AppScrollAwareSection> {
         _scheduleMeasure();
         return true;
       },
-      child: AppScrollAwareArea(
-        forceVisible: widget.forceVisible,
-        builder: (context, scroll) => Stack(
-          fit: StackFit.expand,
-          children: <Widget>[
-            AppScrollAwareHeaderExtent(
-              height: _headerHeight,
-              child: widget.child,
-            ),
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: AppScrollAwareHeader(
-                controller: scroll,
-                forceVisible: widget.forceVisible,
-                child: SizeChangedLayoutNotifier(
-                  child: KeyedSubtree(key: _headerKey, child: widget.header),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final maxHeaderHeight = constraints.hasBoundedHeight
+              ? constraints.maxHeight
+              : double.infinity;
+          return AppScrollAwareArea(
+            forceVisible: _forceVisible,
+            builder: (context, scroll) => Stack(
+              fit: StackFit.expand,
+              children: <Widget>[
+                AppScrollAwareHeaderExtent(
+                  height: _headerHeight,
+                  child: widget.child,
                 ),
-              ),
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(maxHeight: maxHeaderHeight),
+                    child: AppScrollAwareHeader(
+                      controller: scroll,
+                      forceVisible: _forceVisible,
+                      child: Focus(
+                        canRequestFocus: false,
+                        skipTraversal: true,
+                        onFocusChange: _handleHeaderFocusChange,
+                        child: SizeChangedLayoutNotifier(
+                          child: KeyedSubtree(
+                            key: _headerKey,
+                            child: widget.header,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
