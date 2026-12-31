@@ -1,5 +1,9 @@
 ## 0.4.0
 
+- Added `AppBreakdownSection` (`AppBreakdownGroup`, `AppBreakdownItem`): a
+  titled category breakdown with optional donut chart per group, colored
+  badge/icon and label/percent, optional badge chip, tone-aware right-aligned
+  amounts, merged row semantics and narrow-width stacking.
 - Added `AppSkeletonList`: a standard primary-loading placeholder list that
   renders `itemCount` (default 4) full-width `AppSkeleton` blocks of
   `itemHeight` (default 56) with token-driven `spacing` and `padding`,

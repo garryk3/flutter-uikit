@@ -363,7 +363,7 @@
   `AppWarningBanner`/`AppErrorState`, сигнатура, пример), `doc/README.md`,
   `doc/guide.md`, `README.md`, `example/lib/main.dart`, `CHANGELOG.md`.
 
-### 1.9 AppBreakdownSection — [ ] (опционально, после проектирования API)
+### 1.9 AppBreakdownSection — [x] 2026-12-31
 
 - **Суть:** секция разбивки сумм по категориям: заголовок, опциональная
   кольцевая диаграмма и строки с цветным бейджем/иконкой, подписью, долей/
@@ -374,7 +374,7 @@
   существующие пакетные `AppPieChart`, `appPieChartSummary`, `AppMoneyText`,
   `AppChip`, `AppSection`, `resolveCategoryPaletteColor`,
   `contrastOnEntityColor`.
-- **Проект API (нужна финализация в контракте до кода):**
+- **API (финализирован в `doc/finance.md` §2a):**
   ```dart
   final class AppBreakdownItem {
     const AppBreakdownItem({
@@ -438,5 +438,4 @@
 - **Документация/пример:** `doc/charts.md` или `doc/finance.md` (сигнатура,
   модель, пример), `doc/README.md`, `doc/guide.md`, `README.md`,
   `example/lib/main.dart`, `CHANGELOG.md`.
-- **Примечание:** если API не проходит ревью или не нужен потребителям —
-  зафиксировать решение в этой секции и не добавлять компонент.
+- **Статус:** компонент добавлен и задокументирован в `doc/finance.md` §2a.

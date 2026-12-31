@@ -284,6 +284,7 @@ All public APIs are exported from `package:glfuikit/glfuikit.dart`.
 | `AppChartPoint`, `AppLineChartSeries`, `AppCashflowBarGroup`, `AppChartLegendItem`, `AppPieSlice` | Presentation models |
 | `AppSummaryCard`, `AppCashflowSummary`, `AppMetric`, `AppGoalCard` | Summary and metric cards |
 | `AppAssetListTile`, `AppOperationListTile`, `AppDateHeader` | Finance list rows and date group headers |
+| `AppBreakdownSection`, `AppBreakdownGroup`, `AppBreakdownItem` | Category breakdown section with pie chart and rows |
 
 ## 6. Common recipes
 
@@ -635,6 +636,49 @@ AppInlineMessage(
   liveRegion: true,
   actionLabel: 'Retry',
   onAction: retryBackup,
+)
+```
+
+### 6.14 Category breakdown section
+
+`AppBreakdownSection` renders a titled section of breakdown groups. Each group
+can show a donut `AppPieChart` (with `centerLabel`, accessible summary and
+reduced-motion support) and rows with a colored badge/icon, label with percent,
+optional `badgeLabel` chip, and right-aligned `AppMoneyText` with `tone`.
+Grouping, sorting and formatting stay in the app; pass ready strings and a
+`share` for slice geometry. Empty groups render nothing unless `emptyText` is
+provided.
+
+```dart
+AppBreakdownSection(
+  title: 'Cashflow breakdown',
+  groups: [
+    AppBreakdownGroup(
+      id: 'expense',
+      title: 'Expenses',
+      centerLabel: 'Expenses',
+      items: const [
+        AppBreakdownItem(
+          id: 1,
+          label: 'Transport',
+          amountText: '3 000,00 ₽',
+          share: 0.75,
+          percentText: '75%',
+          icon: LucideIcons.car,
+          tone: AppMoneyTone.expense,
+        ),
+        AppBreakdownItem(
+          id: 2,
+          label: 'Groceries',
+          amountText: '1 000,00 ₽',
+          share: 0.25,
+          percentText: '25%',
+          icon: LucideIcons.shoppingCart,
+          tone: AppMoneyTone.expense,
+        ),
+      ],
+    ),
+  ],
 )
 ```
 
