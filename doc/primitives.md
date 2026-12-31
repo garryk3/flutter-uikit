@@ -93,6 +93,15 @@ class AppListTile extends StatelessWidget {
   final String? semanticLabel;
 }
 
+class AppListCard extends StatelessWidget {
+  const AppListCard({
+    super.key, required this.children,
+    this.dividerIndent = AppSpacing.md,
+  });
+  final List<Widget> children;
+  final double dividerIndent;
+}
+
 class AppListView extends StatelessWidget {
   const AppListView({
     super.key, required this.children, this.padding, this.shrinkWrap = false,
@@ -174,6 +183,31 @@ class AppImage extends StatelessWidget {
   final BoxFit? fit;
   final String? semanticLabel;
 }
+```
+
+`AppListCard` — группа строк списка в одной `AppCard(padding: EdgeInsets.zero)`
+с `Column(crossAxisAlignment: CrossAxisAlignment.stretch)` и разделителями
+`AppDivider(indent: dividerIndent, endIndent: dividerIndent)` только между
+соседними детьми. Пустой `children` рендерит `SizedBox.shrink()` без карточки,
+один ребёнок — без разделителей. Карточка не добавляет собственных подписей,
+сохраняет семантику строк в порядке `children` и работает в светлой/тёмной
+темах; строки должны сами обеспечивать перенос длинного текста.
+
+```dart
+AppListCard(
+  children: [
+    AppListTile(
+      title: 'Профиль',
+      leading: const AppIcon(LucideIcons.user),
+      onTap: () {},
+    ),
+    AppListTile(
+      title: 'Безопасность',
+      leading: const AppIcon(LucideIcons.shield),
+      onTap: () {},
+    ),
+  ],
+)
 ```
 
 `AppListView`/`.builder` — разные constructors, неиспользуемые fields имеют private/default
@@ -664,8 +698,12 @@ class AppColorPicker extends StatelessWidget {
 - AppListTile и Card onTap имеют 48dp, keyboard activation и label.
 - AppListTile центрирует leading/trailing по вертикали на ось текста
   (не дефолтный topCenter shadcn Basic, 22.12); группы пунктов меню
-  («Ещё», Настройки) оборачиваются в `AppCard(padding: zero)` —
-  в тёмной теме голые строки сливались с фоном.
+  («Ещё», Настройки) собираются через `AppListCard` (одна
+  `AppCard(padding: zero)` + `Column(stretch)` + `AppDivider` с одинаковым
+  `dividerIndent`), потому что в тёмной теме голые строки сливались с фоном.
+- AppListCard: пустой список — `SizedBox.shrink` без карточки; один ребёнок —
+  без разделителя; разделители только между соседними детьми с отступом
+  `dividerIndent` слева и справа; семантика строк в порядке `children`.
 - Light/dark screenshots для filled/tonal/destructive, Card, Dialog, Switch/Checkbox/Radio;
   расходный AppButton destructive в тестах специально запрещён по semantics variant.
 - Radio selection по label и клавиатуре, disabled state, target ≥48dp и Semantics selected value
